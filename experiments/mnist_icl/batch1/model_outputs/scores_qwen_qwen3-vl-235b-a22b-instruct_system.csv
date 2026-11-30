@@ -1,0 +1,61 @@
+qid,task,rule,answer,choice,correct,chosen_kind,reasoning_tokens,cost,raw
+M00,mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": null}",B,A,False,mirror top-bottom,0,0.00037781,A
+M01,mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": null}",D,D,True,mirror left-right,0,0.00037781,D
+M02,mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": null}",A,D,False,mirror top-bottom,0,0.00037077,D
+M03,mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": null}",C,B,False,rotate 180,0,0.00037077,B
+M04,mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": null}",B,B,True,mirror left-right,0,0.00037077,B
+M05,mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": null}",C,D,False,mirror top-bottom,0,0.00037077,D
+M06,mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": null}",D,B,False,rotate 180,0,0.00037781,B
+M07,mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": null}",A,B,False,mirror top-bottom,0,0.00037781,B
+M08,mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": null}",B,A,False,rotate 180,0,0.00037077,A
+M09,mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": null}",A,D,False,mirror top-bottom,0,0.00037077,D
+R00,rotation,"{""rot"": 90, ""mirror"": null, ""move"": null}",D,C,False,rotate 270,0,0.00037077,C
+R01,rotation,"{""rot"": -90, ""mirror"": null, ""move"": null}",A,C,False,rotate 90,0,0.00037781,C
+R02,rotation,"{""rot"": 180, ""mirror"": null, ""move"": null}",B,C,False,rotate 270,0,0.00037077,C
+R03,rotation,"{""rot"": 90, ""mirror"": null, ""move"": null}",B,B,True,rotate 90,0,0.00037077,B
+R04,rotation,"{""rot"": -90, ""mirror"": null, ""move"": null}",D,D,True,rotate 270,0,0.00037077,D
+R05,rotation,"{""rot"": 180, ""mirror"": null, ""move"": null}",A,A,True,rotate 180,0,0.00037077,A
+R06,rotation,"{""rot"": 90, ""mirror"": null, ""move"": null}",C,C,True,rotate 90,0,0.00037077,C
+R07,rotation,"{""rot"": -90, ""mirror"": null, ""move"": null}",A,A,True,rotate 270,0,0.00037077,A
+R08,rotation,"{""rot"": 180, ""mirror"": null, ""move"": null}",B,B,True,rotate 180,0,0.00037077,B
+R09,rotation,"{""rot"": 90, ""mirror"": null, ""move"": null}",C,C,True,rotate 90,0,0.00037077,C
+RM00,rotation+mirror,"{""rot"": 90, ""mirror"": ""h"", ""move"": null}",D,C,False,other rotation only,0,0.00037077,C
+RM01,rotation+mirror,"{""rot"": -90, ""mirror"": ""h"", ""move"": null}",B,C,False,mirror only (rotation dropped),0,0.00037077,C
+RM02,rotation+mirror,"{""rot"": 90, ""mirror"": ""h"", ""move"": null}",A,B,False,other rotation then mirror (= mirror first: wrong order),0,0.00037077,B
+RM03,rotation+mirror,"{""rot"": -90, ""mirror"": ""h"", ""move"": null}",C,C,True,rotate then mirror,0,0.00037077,C
+RM04,rotation+mirror,"{""rot"": 90, ""mirror"": ""h"", ""move"": null}",B,D,False,rotate only (mirror dropped),0,0.00037077,D
+RM05,rotation+mirror,"{""rot"": -90, ""mirror"": ""h"", ""move"": null}",C,C,True,rotate then mirror,0,0.00037077,C
+RM06,rotation+mirror,"{""rot"": 90, ""mirror"": ""h"", ""move"": null}",D,C,False,other rotation only,0,0.00037077,C
+RM07,rotation+mirror,"{""rot"": -90, ""mirror"": ""h"", ""move"": null}",B,C,False,rotate then top-bottom mirror,0,0.00037077,C
+RM08,rotation+mirror,"{""rot"": 90, ""mirror"": ""h"", ""move"": null}",A,D,False,rotate only (mirror dropped),0,0.00037077,D
+RM09,rotation+mirror,"{""rot"": -90, ""mirror"": ""h"", ""move"": null}",A,B,False,mirror only (rotation dropped),0,0.00037077,B
+RT00,rotation+translation,"{""rot"": 90, ""mirror"": null, ""move"": ""left""}",A,D,False,other rotation + move,0,0.00037077,D
+RT01,rotation+translation,"{""rot"": -90, ""mirror"": null, ""move"": ""left""}",A,A,True,rotate + move,0,0.00037077,A
+RT02,rotation+translation,"{""rot"": 90, ""mirror"": null, ""move"": ""right""}",B,A,False,other rotation + move,0,0.00037077,A
+RT03,rotation+translation,"{""rot"": -90, ""mirror"": null, ""move"": ""right""}",C,C,True,rotate + move,0,0.00037077,C
+RT04,rotation+translation,"{""rot"": 90, ""mirror"": null, ""move"": ""up""}",D,C,False,rotate only (move dropped),0,0.00037077,C
+RT05,rotation+translation,"{""rot"": -90, ""mirror"": null, ""move"": ""up""}",D,D,True,rotate + move,0,0.00037077,D
+RT06,rotation+translation,"{""rot"": 90, ""mirror"": null, ""move"": ""down""}",B,D,False,rotate only (move dropped),0,0.00037077,D
+RT07,rotation+translation,"{""rot"": -90, ""mirror"": null, ""move"": ""down""}",A,C,False,rotate + opposite move,0,0.00037077,C
+RT08,rotation+translation,"{""rot"": 90, ""mirror"": null, ""move"": ""left""}",C,C,True,rotate + move,0,0.00037077,C
+RT09,rotation+translation,"{""rot"": -90, ""mirror"": null, ""move"": ""left""}",B,B,True,rotate + move,0,0.00037077,B
+T00,translation,"{""rot"": 0, ""mirror"": null, ""move"": ""left""}",C,C,True,move left,0,0.00037077,C
+T01,translation,"{""rot"": 0, ""mirror"": null, ""move"": ""right""}",D,D,True,move right,0,0.00037077,D
+T02,translation,"{""rot"": 0, ""mirror"": null, ""move"": ""up""}",A,A,True,move up,0,0.00037077,A
+T03,translation,"{""rot"": 0, ""mirror"": null, ""move"": ""down""}",A,A,True,move down,0,0.00037077,A
+T04,translation,"{""rot"": 0, ""mirror"": null, ""move"": ""left""}",C,C,True,move left,0,0.00037077,C
+T05,translation,"{""rot"": 0, ""mirror"": null, ""move"": ""right""}",A,A,True,move right,0,0.00037077,A
+T06,translation,"{""rot"": 0, ""mirror"": null, ""move"": ""up""}",B,B,True,move up,0,0.00037077,B
+T07,translation,"{""rot"": 0, ""mirror"": null, ""move"": ""down""}",D,D,True,move down,0,0.00037077,D
+T08,translation,"{""rot"": 0, ""mirror"": null, ""move"": ""left""}",B,B,True,move left,0,0.00037077,B
+T09,translation,"{""rot"": 0, ""mirror"": null, ""move"": ""right""}",B,B,True,move right,0,0.00037077,B
+TM00,translation+mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": ""left""}",D,D,True,mirror + move,0,0.00037077,D
+TM01,translation+mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": ""left""}",C,A,False,top-bottom mirror + move,0,0.00037077,A
+TM02,translation+mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": ""right""}",B,B,True,mirror + move,0,0.00037077,B
+TM03,translation+mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": ""right""}",B,B,True,mirror + move,0,0.00037077,B
+TM04,translation+mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": ""up""}",C,B,False,mirror + opposite move,0,0.00037077,B
+TM05,translation+mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": ""up""}",B,C,False,mirror only (move dropped),0,0.00037077,C
+TM06,translation+mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": ""down""}",A,B,False,mirror + opposite move,0,0.00037077,B
+TM07,translation+mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": ""down""}",A,D,False,mirror only (move dropped),0,0.00037077,D
+TM08,translation+mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": ""left""}",A,D,False,mirror + opposite move,0,0.00037077,D
+TM09,translation+mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": ""left""}",D,A,False,mirror only (move dropped),0,0.00037077,A

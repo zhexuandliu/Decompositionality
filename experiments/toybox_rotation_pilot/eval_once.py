@@ -48,7 +48,12 @@ def parse_choice(text):
     if re.fullmatch(r"[ABCD]\.?", t):
         return t[0]
     m = re.findall(r"\b([ABCD])\b", t)
-    return m[-1] if len(set(m)) == 1 else None      # ambiguous if several different letters appear
+    if len(set(m)) == 1:
+        return m[-1]
+    # an explanation followed by the letter alone on the last line (e.g. Gemma): take that letter
+    last = [l.strip() for l in t.splitlines() if l.strip()][-1]
+    m2 = re.fullmatch(r"[*_(\[]*(?:answer:?\s*)?([ABCD])[*_)\].]*", last, re.I)
+    return m2.group(1).upper() if m2 else None      # otherwise ambiguous
 
 
 def main():

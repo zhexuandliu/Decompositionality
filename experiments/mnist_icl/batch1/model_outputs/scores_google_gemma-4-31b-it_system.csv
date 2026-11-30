@@ -1,0 +1,1006 @@
+qid,task,rule,answer,choice,correct,chosen_kind,reasoning_tokens,cost,raw
+M00,mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": null}",B,,False,,0,0.000514155,"The transformation applied in the examples is a horizontal flip (reflection across a vertical axis).
+
+1.  **Example 1:** A ""7""-like shape is flipped horizontally.
+2.  **Example 2:** A ""5""-like shape is flipped horizontally.
+3.  **Example 3:** A ""3""-like shape is flipped horizontally.
+
+Applying a horizontal flip to the query image (which looks like a ""4""):
+- The vertical stroke on the right moves to the left.
+- The horizontal/angled stroke on the left moves to the right.
+
+Comparing this result to the candidates:
+- **Candidate A:** The shapes are shifted, but it is not a clean mirror reflection.
+- **Candidate B:** This is a horizontal flip of the query image.
+- **Candidate C:** This is a distorted version, not a mirror reflection.
+- **Candidate D:** This is the original query image.
+
+Therefore, Candidate B is the correct result of the transformation.
+
+B"
+M01,mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": null}",D,,False,,0,0.00050106,"The transformation in the examples is a horizontal reflection (mirror image) across a vertical axis.
+
+- Example 1: The character '5'-like shape is reflected horizontally.
+- Example 2: The character '2'-like shape is reflected horizontally.
+- Example 3: The character '3' is reflected horizontally.
+
+Applying this transformation to the query image (the digit '4'):
+The query image is a '4' with a vertical stem on the right and a diagonal/horizontal part on the left. Reflecting it horizontally will place the vertical stem on the left and the diagonal/horizontal part on the right.
+
+Looking at the candidates:
+- Candidate A: Not a simple reflection.
+- Candidate B: A horizontal reflection of the query image.
+- Candidate C: Identical to the query image.
+- Candidate D: A rotation or different transformation.
+
+Candidate B represents the horizontal reflection of the query image.
+
+B"
+M02,mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": null}",A,,False,,0,0.00050066,"The transformation applied in each example is a horizontal flip (mirror image) of the white figure.
+
+- Example 1: The number '2' is flipped horizontally.
+- Example 2: The curved shape is flipped horizontally.
+- Example 3: The number '5' is flipped horizontally.
+
+Applying this transformation to the query image:
+The query image is a number '4'. When flipped horizontally, the vertical stem moves from the right side to the left side, and the open side of the '4' faces the right. 
+
+Comparing this to the candidates:
+- Candidate A: The image is flipped horizontally.
+- Candidate B: The image is identical to the query image.
+- Candidate C: The image is modified in a way that isn't a simple horizontal flip.
+- Candidate D: The image is rotated or flipped vertically.
+
+Therefore, Candidate A is the correct result of the horizontal flip.
+
+A"
+M03,mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": null}",C,B,False,rotate 180,0,0.00033896,"The transformation in the examples is a 180-degree rotation.
+
+- Example 1: The shape is rotated 180 degrees.
+- Example 2: The shape is rotated 180 degrees.
+- Example 3: The digit '3' is rotated 180 degrees to look like an epsilon-like shape.
+
+Applying a 180-degree rotation to the query image (which looks like a digit '5') results in the shape seen in Candidate B.
+
+B"
+M04,mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": null}",B,,False,,0,0.000500385,"The transformation observed in the examples is a horizontal flip (reflection across a vertical axis) of the digit images.
+
+- Example 1: '7' reflected horizontally becomes a mirrored '7'.
+- Example 2: '3' reflected horizontally becomes a mirrored '3' (similar to 'ε').
+- Example 3: '5' reflected horizontally becomes a mirrored '5'.
+
+Applying this transformation to the query image '2':
+A horizontal reflection of the digit '2' results in a shape that is mirrored across the vertical axis, looking like a reversed '2'.
+
+Comparing this to the candidates:
+- Candidate A is a mirrored '5'.
+- Candidate B is a horizontal reflection of '2'.
+- Candidate C is a mirrored '7'.
+- Candidate D is the original '2' without transformation.
+
+The correct result is Candidate B.
+
+B"
+M05,mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": null}",C,,False,,0,0.00051066,"The transformation observed in the examples is a horizontal flip (reflection across a vertical axis).
+
+- Example 1: The digit '3' is flipped horizontally to become a mirrored version of '3'.
+- Example 2: The character is flipped horizontally.
+- Example 3: The digit '7' is flipped horizontally.
+
+Applying this transformation to the query image (the character 'if' or a similar glyph):
+The query image shows a vertical stroke leaning right with a small curve/dot to its left. When flipped horizontally, the main stroke will lean left, and the small curve/dot will be on its right.
+
+Comparing the candidates:
+- Candidate A: The stroke leans left and the detail is on the right. This is a horizontal flip of the query.
+- Candidate B: This is an identical copy of the query.
+- Candidate C: This is a rotation or a different transformation.
+- Candidate D: This is a vertical flip or a different rotation.
+
+Therefore, Candidate A is the correct result of the horizontal flip.
+
+A"
+M06,mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": null}",D,,False,,0,0.000593715,"To determine the transformation, let's analyze the example pairs:
+
+1.  **Example 1**: The number '2' is rotated 90 degrees counter-clockwise (or mirrored and rotated). More precisely, it's a reflection across a diagonal axis or a rotation. Looking closer, it appears to be a **90-degree counter-clockwise rotation**.
+2.  **Example 2**: The number '3' is rotated 90 degrees counter-clockwise. The open part of the '3' moves from facing left to facing down/up (depending on the handwriting), effectively rotating the figure.
+3.  **Example 3**: The number '5' is rotated 90 degrees counter-clockwise.
+
+The consistent transformation across all examples is a **90-degree counter-clockwise rotation**.
+
+Now apply this to the query image, which is the number '4':
+-   The vertical stem of the '4' (on the right) will move to the top.
+-   The horizontal cross-bar (at the bottom/middle) will move to the left side.
+-   The left vertical stem will move to the bottom.
+
+Looking at the candidates:
+-   **Candidate A**: Same as the query image (no change).
+-   **Candidate B**: A mirrored or skewed version.
+-   **Candidate C**: The image is rotated 90 degrees counter-clockwise. The stem that was on the right is now on top, and the base is now on the left.
+-   **Candidate D**: The image is rotated 180 degrees or rotated 90 degrees clockwise.
+
+Candidate C represents a 90-degree counter-clockwise rotation of the query image.
+
+C"
+M07,mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": null}",A,A,True,mirror left-right,0,0.00035568,"The transformation observed in the examples is a horizontal reflection (flipping the image across a vertical axis).
+
+- In Example 1, the number '3' is flipped horizontally to become a backward '3' (resembling the Greek letter epsilon 'ε').
+- In Example 2, the number '5' is flipped horizontally to become a backward '5'.
+- In Example 3, the number '4' is flipped horizontally.
+
+Applying this transformation to the query image (the number '1'):
+The query image shows a slanted '1'. Reflecting it horizontally will change the direction of the slant and the top tick. Looking at the candidates, Candidate A is the horizontal reflection of the query image.
+
+Final Answer: A"
+M08,mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": null}",B,,False,,0,0.000431095,"The transformation applied in the examples is a rotation of 180 degrees.
+
+- Example 1: The number '3' is rotated 180 degrees to become a mirrored/upside-down '3' (resembling an epsilon).
+- Example 2: The number '7' is rotated 180 degrees.
+- Example 3: The number '2' is rotated 180 degrees.
+
+Applying this transformation to the query image (the number '5'):
+A 180-degree rotation of '5' results in a character that looks like a '5' flipped both horizontally and vertically. Looking at the candidates, Candidate B represents the number '5' rotated by 180 degrees.
+
+B"
+M09,mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": null}",A,,False,,0,0.000355,"To determine the transformation, let's examine the example pairs:
+- Example 1: The digit '4' is reflected horizontally.
+- Example 2: The digit '3' is reflected horizontally.
+- Example 3: The digit '5' is reflected horizontally.
+
+In each case, the image is flipped across a vertical axis (horizontal reflection).
+
+Now, applying this transformation to the query image:
+The query image shows the digit '7'. Reflecting it horizontally results in the shape shown in Candidate A.
+
+A: Horizontal reflection of '7'.
+B: Vertical reflection of '7'.
+C: No change.
+D: Rotation/Combination.
+
+The correct candidate is A.
+
+A"
+R00,rotation,"{""rot"": 90, ""mirror"": null, ""move"": null}",D,,False,,0,0.000458635,"The transformation applied in each example is a 90-degree clockwise rotation of the digit.
+
+- **Example 1:** The digit '4' is rotated 90 degrees clockwise.
+- **Example 2:** The digit '3' is rotated 90 degrees clockwise.
+- **Example 3:** The digit '7' is rotated 90 degrees clockwise.
+
+Applying a 90-degree clockwise rotation to the query image (the digit '2'):
+The top of the '2' moves to the right, the right side moves to the bottom, and the bottom moves to the left. This results in the digit appearing as if it is lying on its side, facing left.
+
+Looking at the candidates:
+- Candidate A is a reflection or rotation that doesn't match 90 degrees clockwise.
+- Candidate B is the original image.
+- Candidate C is a 90-degree clockwise rotation of the digit '2'.
+- Candidate D is a 270-degree clockwise (or 90-degree counter-clockwise) rotation.
+
+Therefore, Candidate C is the correct result.
+
+C"
+R01,rotation,"{""rot"": -90, ""mirror"": null, ""move"": null}",A,B,False,rotate 180,0,0.000424495,"The transformation applied in the examples is a 90-degree rotation clockwise.
+
+- Example 1: The character '4' is rotated 90 degrees clockwise.
+- Example 2: The character '2' is rotated 90 degrees clockwise.
+- Example 3: The character '7' is rotated 90 degrees clockwise.
+
+Applying a 90-degree clockwise rotation to the query image (the number '5'):
+The top horizontal bar of the '5' moves to the right side, and the bottom curve moves to the left. Looking at the candidates, Candidate B represents the result of rotating the number '5' clockwise by 90 degrees.
+
+Final Answer: B"
+R02,rotation,"{""rot"": 180, ""mirror"": null, ""move"": null}",B,B,True,rotate 180,0,0.0003393,"The transformation applied in the examples is a 180-degree rotation (or a point reflection). 
+
+- In Example 1, the digit '5' is rotated 180 degrees.
+- In Example 2, the digit '4' is rotated 180 degrees.
+- In Example 3, the digit '7' is rotated 180 degrees.
+
+Applying a 180-degree rotation to the query image (the digit '2') results in Candidate B.
+
+B"
+R03,rotation,"{""rot"": 90, ""mirror"": null, ""move"": null}",B,,False,,0,0.00060866,"To identify the transformation, let's examine the example pairs:
+
+- **Example 1**: The digit '2' is rotated 90 degrees counter-clockwise.
+- **Example 2**: The digit '5' is rotated 90 degrees counter-clockwise.
+- **Example 3**: The digit '4' is rotated 90 degrees counter-clockwise.
+
+In each case, the ""After"" image is a 90-degree counter-clockwise rotation of the ""Before"" image.
+
+Applying this same transformation to the **Query** image (the digit '7'):
+Rotating the '7' 90 degrees counter-clockwise will result in the top bar pointing upwards and the stem pointing towards the left.
+
+Comparing this result to the candidates:
+- **Candidate A**: Rotated 90 degrees counter-clockwise from a different orientation.
+- **Candidate B**: Rotated 90 degrees clockwise.
+- **Candidate C**: Rotated 90 degrees counter-clockwise. The top horizontal bar of the '7' becomes a vertical bar on the left, and the diagonal stem points towards the bottom-right (though the angle varies slightly due to the original handwriting, the orientation matches a 90-degree CCW turn).
+- **Candidate D**: Same as the query image.
+
+Looking closer at the rotation of '7':
+- Original: Top bar (horizontal), Stem (diagonal down-left).
+- 90° CCW: Top bar becomes Vertical (left), Stem becomes diagonal (up-right or down-right depending on slant). 
+Wait, let's re-evaluate:
+- Example 1: 2 $\rightarrow$ rotated 90 deg CCW.
+- Example 2: 5 $\rightarrow$ rotated 90 deg CCW.
+- Example 3: 4 $\rightarrow$ rotated 90 deg CCW.
+
+Query '7' rotated 90 degrees CCW: The top horizontal bar moves to the left vertical position, and the stem moves from down-left to down-right/up-right.
+Looking at the candidates again, Candidate C represents this 90-degree counter-clockwise rotation.
+
+C"
+R04,rotation,"{""rot"": -90, ""mirror"": null, ""move"": null}",D,,False,,0,0.000552915,"To determine the shared transformation, let's examine the example pairs:
+
+1.  **Example 1**: The number '2' is rotated 90 degrees counter-clockwise (or 270 degrees clockwise).
+2.  **Example 2**: The number '3' is rotated 90 degrees counter-clockwise.
+3.  **Example 3**: The number '4' is rotated 90 degrees counter-clockwise.
+
+In every instance, the transformation is a 90-degree counter-clockwise rotation.
+
+Now, let's apply this to the **Query Image**:
+The query image shows the number '7'. Rotating a '7' 90 degrees counter-clockwise results in a shape where the horizontal top bar becomes a vertical bar on the left, and the diagonal leg points towards the top right.
+
+Looking at the candidates:
+- Candidate A: Appears to be a rotated '7' (the horizontal bar is now vertical on the left, and the leg extends to the right/up).
+- Candidate B: Looks like a letter 't'.
+- Candidate C: Is identical to the query image (no rotation).
+- Candidate D: Is a different rotation or a different digit.
+
+Candidate A represents the 90-degree counter-clockwise rotation of the '7' in the query image.
+
+A"
+R05,rotation,"{""rot"": 180, ""mirror"": null, ""move"": null}",A,,False,,0,0.000477535,"To determine the transformation, let's analyze the examples:
+
+1.  **Example 1:** The ""Before"" image shows a symbol resembling a cross or a ""+"" sign. The ""After"" image shows the symbol mirrored horizontally (flipped across a vertical axis).
+2.  **Example 2:** The ""Before"" image shows the digit '5'. The ""After"" image shows the digit '5' mirrored horizontally, which looks like a mirrored '5' or a reversed digit.
+3.  **Example 3:** The ""Before"" image shows a symbol resembling a '2' or 'S'. The ""After"" image shows it mirrored horizontally.
+
+In all three examples, the transformation is a **horizontal flip (mirroring across the vertical axis)**.
+
+Now, apply this transformation to the query image:
+The query image shows the digit '3'. A horizontal flip of the digit '3' results in a mirrored '3', which looks like the Greek letter epsilon '$\varepsilon$' or a reversed '3'.
+
+Comparing the candidates:
+- **Candidate A:** Shows a mirrored '3' (horizontal flip).
+- **Candidate B:** Shows a different shape (more like a 'w' or '$\omega$').
+- **Candidate C:** Is identical to the query image.
+- **Candidate D:** Shows a rotated or differently skewed version.
+
+Candidate A is the correct result of a horizontal flip of the digit '3'.
+
+A"
+R06,rotation,"{""rot"": 90, ""mirror"": null, ""move"": null}",C,,False,,0,0.00053212,"To determine the transformation, let's analyze the examples:
+- Example 1: A digit '7' is rotated 90 degrees clockwise.
+- Example 2: A digit '4' is rotated 90 degrees clockwise.
+- Example 3: A digit '3' is rotated 90 degrees clockwise.
+
+The shared transformation is a 90-degree clockwise rotation of the object in the image.
+
+Applying this to the query image (the digit '2'):
+A 90-degree clockwise rotation of '2' results in a shape that looks like a stylized 'N' or a 'z' lying on its side, where the top horizontal bar of the '2' becomes a vertical bar on the right, and the base becomes a vertical bar on the left (with the diagonal connecting them).
+
+Looking at the candidates:
+- Candidate A: Appears to be a 90-degree clockwise rotation of the '2'.
+- Candidate B: Identical to the query image.
+- Candidate C: Appears to be a rotation, but not a clean 90-degree clockwise turn.
+- Candidate D: Appears to be a different distortion or a different angle.
+
+Candidate A correctly represents the 90-degree clockwise rotation of the '2'.
+
+A"
+R07,rotation,"{""rot"": -90, ""mirror"": null, ""move"": null}",A,,False,,0,0.000421775,"The transformation observed in the examples is a 90-degree clockwise rotation.
+
+*   Example 1: A ""3"" is rotated 90 degrees clockwise to look like a ""w"".
+*   Example 2: A ""7"" is rotated 90 degrees clockwise.
+*   Example 3: A ""2"" is rotated 90 degrees clockwise.
+
+Applying a 90-degree clockwise rotation to the query image (the number ""5""):
+- The top horizontal bar moves to the right vertical position.
+- The curved bottom moves to the left.
+- This results in the image shown in Candidate B.
+
+Correct Answer: B"
+R08,rotation,"{""rot"": 180, ""mirror"": null, ""move"": null}",B,D,False,rotate 270,0,0.0003584,"The transformation in each example involves rotating the white digit/symbol by 90 degrees counter-clockwise.
+
+- Example 1: The digit '2' is rotated 90° CCW, resembling an 'e' or a stylized character.
+- Example 2: The digit '7' is rotated 90° CCW, becoming a '<' shape.
+- Example 3: The digit '4' is rotated 90° CCW, resulting in a character resembling the katakana 'カ'.
+
+Applying a 90° counter-clockwise rotation to the query image (the digit '3') results in the shape shown in Candidate D (resembling the Greek letter 'ω' or a rounded 'm' shape).
+
+Final Answer: D"
+R09,rotation,"{""rot"": 90, ""mirror"": null, ""move"": null}",C,B,False,rotate 180,0,0.0003376,"The transformation applied in the examples is a 90-degree clockwise rotation.
+
+- Example 1: The digit '7' is rotated 90 degrees clockwise.
+- Example 2: The digit '4' is rotated 90 degrees clockwise.
+- Example 3: The digit '3' is rotated 90 degrees clockwise.
+
+Applying a 90-degree clockwise rotation to the query image (the digit '5') results in the image shown in Candidate B.
+
+B"
+RM00,rotation+mirror,"{""rot"": 90, ""mirror"": ""h"", ""move"": null}",D,,False,,0,0.000448635,"The transformation applied in each example is a 90-degree clockwise rotation.
+
+- Example 1: The digit '4' is rotated 90 degrees clockwise.
+- Example 2: The digit '3' is rotated 90 degrees clockwise.
+- Example 3: The digit '2' is rotated 90 degrees clockwise.
+
+Applying a 90-degree clockwise rotation to the query image (the digit '5'):
+The digit '5' rotated 90 degrees clockwise results in a shape where the top horizontal bar becomes a vertical line on the right, and the curve of the 5 faces upwards. 
+
+Looking at the candidates:
+- Candidate A: Not a 90-degree clockwise rotation of 5.
+- Candidate B: This is a 90-degree clockwise rotation of the digit '5'.
+- Candidate C: This is a 180-degree rotation or a mirror image.
+- Candidate D: Not a 90-degree clockwise rotation of 5.
+
+B"
+RM01,rotation+mirror,"{""rot"": -90, ""mirror"": ""h"", ""move"": null}",B,,False,,0,0.00039886,"To determine the transformation, let's analyze the ""Before"" and ""After"" image pairs:
+
+- **Example 1:** The digit '7' is rotated 90 degrees clockwise.
+- **Example 2:** The digit '2' is rotated 90 degrees clockwise.
+- **Example 3:** The digit '4' is rotated 90 degrees clockwise.
+
+In each example, the white digit/character is rotated 90 degrees clockwise relative to its original position.
+
+Now, apply this transformation to the query image:
+- **Query:** The digit '5'.
+- Rotating '5' 90 degrees clockwise would move the top horizontal bar to the right side and the bottom curve to the left, facing upwards.
+
+Comparing this to the candidates:
+- **Candidate A:** Looks like a '2' rotated or a distorted shape.
+- **Candidate B:** This shape corresponds to a '5' rotated 90 degrees clockwise (the top bar of the 5 is now on the right, and the belly of the 5 is on the left).
+- **Candidate C:** This is the same image as the query (digit '5').
+- **Candidate D:** This is a digit '2'.
+
+Candidate B is the result of rotating the query image 90 degrees clockwise.
+
+B"
+RM02,rotation+mirror,"{""rot"": 90, ""mirror"": ""h"", ""move"": null}",A,,False,,0,0.000469035,"To determine the shared transformation, let's analyze the example pairs:
+
+1.  **Example 1:** The image shows a digit '6' (or similar shape) rotated approximately 90 degrees clockwise.
+2.  **Example 2:** The image shows a digit '7' rotated approximately 90 degrees clockwise.
+3.  **Example 3:** The image shows a digit '4' rotated approximately 90 degrees clockwise.
+
+In each case, the ""After"" image is the ""Before"" image rotated 90 degrees clockwise.
+
+Now, apply this transformation to the query image (a digit '2'):
+- Rotating the digit '2' 90 degrees clockwise results in a shape where the top curve moves to the right and the base line moves to the left/bottom, effectively turning the '2' on its side.
+- Looking at the candidates:
+    - Candidate A is a mirror/different shape.
+    - Candidate B is a rotation but not exactly 90 degrees or an incorrect shape.
+    - Candidate C shows the digit '2' rotated 90 degrees clockwise.
+    - Candidate D shows the digit '2' rotated 180 degrees or flipped.
+
+Comparing the query image to Candidate C, the orientation has shifted exactly 90 degrees clockwise.
+
+C"
+RM03,rotation+mirror,"{""rot"": -90, ""mirror"": ""h"", ""move"": null}",C,,False,,0,0.00039744,"To determine the transformation, let's analyze the examples:
+
+- **Example 1:** The digit '4' is rotated by approximately 90 degrees clockwise.
+- **Example 2:** The digit '7' (or similar mark) is rotated by approximately 90 degrees clockwise.
+- **Example 3:** The digit '3' is rotated by approximately 90 degrees clockwise (resulting in a shape resembling a 'w').
+
+The consistent transformation across all examples is a **90-degree clockwise rotation**.
+
+Applying this transformation to the **Query Image** (the digit '2'):
+Rotating the digit '2' 90 degrees clockwise will move the top curve to the right and the horizontal base to the left, pointing upwards. 
+
+Looking at the candidates:
+- **Candidate A:** This looks like a mirrored or differently distorted version.
+- **Candidate B:** This is a rotation, but doesn't align correctly with a simple 90-degree turn.
+- **Candidate C:** This appears to be a different digit or distortion.
+- **Candidate D:** This is a clear 90-degree clockwise rotation of the digit '2'. The top curve of the '2' is now on the right, and the flat base is now on the left facing up.
+
+The correct candidate is D.
+
+D"
+RM04,rotation+mirror,"{""rot"": 90, ""mirror"": ""h"", ""move"": null}",B,,False,,0,0.00049746,"The transformation applied across the examples is a 90-degree clockwise rotation.
+
+1.  **Example 1**: The character 'S' rotated 90 degrees clockwise becomes a wavy line resembling a 'v' or 'u'.
+2.  **Example 2**: The character '2' rotated 90 degrees clockwise results in a shape resembling a 'S' or '5' lying on its side.
+3.  **Example 3**: The character '7' rotated 90 degrees clockwise becomes a shape resembling a '^' or 'A' without the crossbar.
+
+Applying a 90-degree clockwise rotation to the query image (the character '4'):
+The vertical stem of the '4' becomes a horizontal line, and the top part of the '4' rotates to the right. This results in the shape shown in Candidate B.
+
+Final Answer: B"
+RM05,rotation+mirror,"{""rot"": -90, ""mirror"": ""h"", ""move"": null}",C,,False,,0,0.000670655,"To determine the transformation, let's analyze the example pairs:
+
+1.  **Example 1**: Before is '5', After is '2'. (Numerically: $5 - 3 = 2$)
+2.  **Example 2**: Before is '2', After is '4'. (Numerically: $2 + 2 = 4$, but let's look for a more consistent pattern)
+3.  **Example 3**: Before is '4', After is '7'. (Numerically: $4 + 3 = 7$)
+
+Wait, looking at the visual patterns:
+Example 1: 5 becomes 2.
+Example 2: 2 becomes 4.
+Example 3: 4 becomes 7.
+The sequence of digits is $5 \rightarrow 2 \rightarrow 4 \rightarrow 7$.
+This looks like a mapping: $f(5)=2, f(2)=4, f(4)=7$. 
+If the sequence is $2 \rightarrow 4 \rightarrow 7 \rightarrow \dots$, and we need to find $f(3)$, we should look for a pattern in the digit transformations.
+
+Actually, let's look at the digit sequence $2, 3, 4, 5, 6, 7$.
+Example 1: $5 \rightarrow 2$
+Example 2: $2 \rightarrow 4$
+Example 3: $4 \rightarrow 7$
+This is a sequence of jumps: $+2$ ($2 \rightarrow 4$), then $+3$ ($4 \rightarrow 7$). 
+If we follow the trend of increasing the jump size: $3 \rightarrow (3+1) = 4$ or $3 \rightarrow (3+2) = 5$?
+Let's look at the options for the query image '3'.
+Candidate A: Looks like a mirrored/rotated digit or a stylized '3' or '8'.
+Candidate B: Looks like '6' or '0'.
+Candidate C: Looks like 'w' or '3' rotated.
+Candidate D: Looks like '5'.
+
+If the pattern is $x \rightarrow (x + 2)$ for 2, then $(x + 3)$ for 4, then $(x + ?)$ for 3... that's inconsistent.
+Let's re-examine:
+Ex 1: $5 \rightarrow 2$
+Ex 2: $2 \rightarrow 4$
+Ex 3: $4 \rightarrow 7$
+The cycle is $2 \rightarrow 4 \rightarrow 7 \rightarrow \dots$ and $5 \rightarrow 2$.
+This suggests a mapping: $5 \rightarrow 2 \rightarrow 4 \rightarrow 7 \rightarrow \dots$
+If the query is '3', and the pattern is $x \rightarrow x+2 \rightarrow x+3 \dots$
+Wait, let's check the candidates again. Candidate D is '5'.
+If $3 \rightarrow 5$, then the map is $3 \rightarrow 5 \rightarrow 2 \rightarrow 4 \rightarrow 7$.
+This is a consistent chain where each image's ""After"" is the next digit in the sequence.
+$3 \xrightarrow{+2} 5 \xrightarrow{-3} 2 \xrightarrow{+2} 4 \xrightarrow{+3} 7$.
+The pattern of offsets is $+2, -3, +2, +3$. This isn't quite it.
+
+Let's look at the candidates visually.
+Query is '3'. Candidate D is '5'.
+In the examples:
+$5 \rightarrow 2$
+$2 \rightarrow 4$
+$4 \rightarrow 7$
+The numbers are $2, 4, 5, 7$. The missing one in this set is $3$ and $6$.
+If $3 \rightarrow 5$, the chain is $3 \rightarrow 5 \rightarrow 2 \rightarrow 4 \rightarrow 7$.
+
+D"
+RM06,rotation+mirror,"{""rot"": 90, ""mirror"": ""h"", ""move"": null}",D,,False,,0,0.00053786,"To determine the transformation, let's analyze the example pairs:
+
+1.  **Example 1**: A digit '2' is rotated approximately 90 degrees clockwise (or mirrored and rotated).
+2.  **Example 2**: A digit '7' is rotated approximately 90 degrees clockwise.
+3.  **Example 3**: A digit '4' is rotated approximately 90 degrees clockwise.
+
+In each case, the digit is rotated 90 degrees clockwise. 
+
+Now, let's apply a 90-degree clockwise rotation to the query image, which is the digit '5'.
+-   The top horizontal bar of the '5' will become a vertical bar on the right side.
+-   The vertical stem on the left will become a horizontal bar on the top.
+-   The curved bottom part will curve towards the left and then up.
+
+Comparing this to the candidates:
+-   Candidate A: Looks like a modified 's' or a slightly shifted '5'.
+-   Candidate B: Looks like a mirrored 's'.
+-   Candidate C: Looks like a '5' rotated 90 degrees clockwise.
+-   Candidate D: Looks like a '5' rotated 180 degrees.
+
+Candidate C most accurately represents a 90-degree clockwise rotation of the query image '5'.
+
+C"
+RM07,rotation+mirror,"{""rot"": -90, ""mirror"": ""h"", ""move"": null}",B,A,False,mirror only (rotation dropped),0,0.00036412,"The transformation in the examples is a 90-degree clockwise rotation of the image.
+
+1.  **Example 1:** The digit '3' is rotated 90° clockwise, resulting in a shape similar to 'm' or 'ω'.
+2.  **Example 2:** The digit '5' is rotated 90° clockwise, resulting in a shape similar to 'w'.
+3.  **Example 3:** The digit '7' is rotated 90° clockwise, resulting in a shape like an 'L' or an angle.
+
+Applying this transformation to the **Query image** (which is the digit '2'):
+Rotating the digit '2' 90 degrees clockwise results in a shape that looks like a mirrored 'S' or a curved shape facing left with a flat bottom, matching the image in **Candidate A**.
+
+A"
+RM08,rotation+mirror,"{""rot"": 90, ""mirror"": ""h"", ""move"": null}",A,C,False,other rotation only,0,0.000460845,"The transformation applied to the images in the examples is a 90-degree counter-clockwise rotation.
+
+- Example 1: The character is rotated 90 degrees counter-clockwise.
+- Example 2: The character is rotated 90 degrees counter-clockwise.
+- Example 3: The digit '2' is rotated 90 degrees counter-clockwise.
+
+Applying a 90-degree counter-clockwise rotation to the query image (the digit '3') results in a shape that matches Candidate C.
+
+C"
+RM09,rotation+mirror,"{""rot"": -90, ""mirror"": ""h"", ""move"": null}",A,A,True,rotate then mirror,0,0.00035256,"The transformation applied in the examples is a 90-degree clockwise rotation.
+
+- Example 1: The character ""5"" is rotated 90 degrees clockwise to look like an ""n"" or ""u"" shape.
+- Example 2: The character ""7"" is rotated 90 degrees clockwise to look like a ""v"" shape.
+- Example 3: The character ""3"" is rotated 90 degrees clockwise to look like an ""m"" or ""w"" shape.
+
+Applying a 90-degree clockwise rotation to the query image (the character ""2"") results in the character appearing as a ""u"" or ""y"" shape, which matches Candidate A.
+
+A"
+RT00,rotation+translation,"{""rot"": 90, ""mirror"": null, ""move"": ""left""}",A,A,True,rotate + move,0,0.000431295,"The transformation in the examples is a 90-degree rotation counter-clockwise.
+
+- Example 1: The digit '5' is rotated 90 degrees counter-clockwise.
+- Example 2: The digit '7' is rotated 90 degrees counter-clockwise.
+- Example 3: The digit '4' is rotated 90 degrees counter-clockwise.
+
+Applying a 90-degree counter-clockwise rotation to the query image (the digit '2'):
+The horizontal lines of the '2' become vertical, and the overall shape shifts from a landscape-oriented figure to a portrait-oriented figure resembling an 'N' or a rotated '2'. Looking at the candidates, Candidate A shows the original shape rotated 90 degrees counter-clockwise.
+
+Final Answer: A"
+RT01,rotation+translation,"{""rot"": -90, ""mirror"": null, ""move"": ""left""}",A,A,True,rotate + move,0,0.00034202,"The shared transformation in the examples is a 90-degree counter-clockwise rotation of the image.
+
+- Example 1: The number '5' is rotated 90° counter-clockwise.
+- Example 2: The number '3' is rotated 90° counter-clockwise.
+- Example 3: The number '4' is rotated 90° counter-clockwise.
+
+Applying a 90-degree counter-clockwise rotation to the query image (the number '2') results in the image shown in Candidate A.
+
+A"
+RT02,rotation+translation,"{""rot"": 90, ""mirror"": null, ""move"": ""right""}",B,,False,,0,0.000523095,"The transformation shown in the examples is a 90-degree clockwise rotation.
+
+- In Example 1, the symbol ""4"" is rotated 90 degrees clockwise.
+- In Example 2, the symbol ""2"" is rotated 90 degrees clockwise.
+- In Example 3, the symbol ""5"" is rotated 90 degrees clockwise.
+
+Applying a 90-degree clockwise rotation to the query image (which looks like a stylized ""7""):
+1. The horizontal-ish top bar of the ""7"" becomes a vertical-ish bar on the right side.
+2. The diagonal stem of the ""7"" becomes a diagonal moving from the top-left towards the bottom-right (or slightly modified depending on the original angle).
+
+Looking at the candidates:
+- Candidate A and C are identical; they show a rotation, but not 90 degrees clockwise from the original orientation of the query image.
+- Candidate B and D are identical; they show the query image rotated 90 degrees clockwise. The ""top"" of the 7 is now on the right, and the ""bottom"" stem is now pointing towards the bottom-left.
+
+Comparing the query image to the candidates:
+Query Image: Horizontal top, diagonal stem going down-left.
+90° Clockwise Rotation: Top becomes right vertical, stem becomes diagonal going bottom-left. This matches Candidates B and D. Between the choices, B is typically the primary selection when duplicates appear, but specifically, the orientation in B/D is the 90-degree rotation.
+
+Wait, looking closer at the query:
+Query is like a '7'.
+Rotated 90 deg CW: The horizontal top moves to the right side. The diagonal stem (pointing down-left) moves to point down-left relative to the new orientation (which would be pointing towards the bottom-left/bottom-center).
+
+Candidate B/D shows exactly this: the ""top"" is now the ""right side"", and the ""stem"" is now pointing leftward/downward.
+
+Final Answer: B"
+RT03,rotation+translation,"{""rot"": -90, ""mirror"": null, ""move"": ""right""}",C,,False,,0,0.00052666,"To find the transformation, let's analyze the example pairs:
+
+1.  **Example 1**: The number '7' is rotated 90 degrees clockwise.
+2.  **Example 2**: The number '3' is rotated 90 degrees clockwise.
+3.  **Example 3**: The number '5' is rotated 90 degrees clockwise.
+
+The consistent transformation is a **90-degree clockwise rotation**.
+
+Applying this to the query image:
+The query image contains the number '4'. Rotating '4' 90 degrees clockwise results in a shape where the vertical stem of the '4' becomes horizontal (pointing right) and the top part points downwards.
+
+Looking at the candidates:
+- **Candidate A**: No rotation.
+- **Candidate B**: Rotated 90 degrees clockwise, but positioned differently.
+- **Candidate C**: Rotated 90 degrees clockwise and shifted to the right.
+- **Candidate D**: Shifted to the right, but not rotated.
+
+Comparing the examples, the rotated images are shifted slightly to the right compared to the originals. Candidate C reflects both the 90-degree clockwise rotation and the positional shift seen in the examples.
+
+Final Answer: C"
+RT04,rotation+translation,"{""rot"": 90, ""mirror"": null, ""move"": ""up""}",D,,False,,0,0.00034576,"The transformation in each example is a rotation of the digit by 90 degrees clockwise.
+
+- Example 1: A '2' is rotated 90 degrees clockwise.
+- Example 2: A '4' is rotated 90 degrees clockwise.
+- Example 3: A '3' is rotated 90 degrees clockwise.
+
+Applying this transformation to the query image (a '7'):
+Rotating the digit '7' 90 degrees clockwise results in the shape seen in Candidate A and Candidate B (which appear to be identical). However, Candidate A is the first correct option provided.
+
+A"
+RT05,rotation+translation,"{""rot"": -90, ""mirror"": null, ""move"": ""up""}",D,D,True,rotate + move,0,0.00034236,"The shared transformation across the examples is a 90-degree clockwise rotation.
+
+1.  **Example 1**: The digit '4' is rotated 90 degrees clockwise.
+2.  **Example 2**: The digit '2' is rotated 90 degrees clockwise.
+3.  **Example 3**: The digit '5' is rotated 90 degrees clockwise.
+
+Applying this transformation to the query image (the digit '7'):
+Rotating the '7' 90 degrees clockwise results in the shape shown in Candidate D.
+
+D"
+RT06,rotation+translation,"{""rot"": 90, ""mirror"": null, ""move"": ""down""}",B,,False,,0,0.00037738,"The transformation applied in the examples is a rotation of the digit by 90 degrees clockwise.
+
+- Example 1: The digit '7' is rotated 90 degrees clockwise.
+- Example 2: The digit '5' is rotated 90 degrees clockwise.
+- Example 3: The digit '4' is rotated 90 degrees clockwise.
+
+Applying this transformation to the query image (the digit '3'):
+Rotating '3' by 90 degrees clockwise results in a shape resembling a 'm' or a sideways '3' facing upwards.
+
+Looking at the candidates:
+- Candidate A: Rotated 90 degrees clockwise but shifted lower.
+- Candidate B: Rotated 90 degrees clockwise and centered.
+- Candidate C: Rotated 90 degrees clockwise but shifted higher.
+- Candidate D: Rotated 90 degrees clockwise and centered, but slightly different shape.
+
+Comparing Candidate B to the others, it most accurately reflects the same relative positioning and rotation seen in the example ""After"" images.
+
+B"
+RT07,rotation+translation,"{""rot"": -90, ""mirror"": null, ""move"": ""down""}",A,,False,,0,0.00036378,"The transformation observed in the three example pairs is a vertical translation: the object is shifted downwards within the frame.
+
+- In Example 1, the white shape is moved from the center-top to the bottom-right.
+- In Example 2, the digit '4' is moved from the center to the bottom.
+- In Example 3, the digit '2' is moved from the center to the bottom.
+
+Applying this transformation to the query image (the digit '7' located in the center), the object should be shifted downwards to the bottom of the frame.
+
+- Candidate A shows a completely different shape.
+- Candidate B shows the object in its original position.
+- Candidate C shows a completely different shape.
+- Candidate D shows the digit '7' shifted to the bottom of the frame.
+
+Therefore, Candidate D is the correct result.
+
+D"
+RT08,rotation+translation,"{""rot"": 90, ""mirror"": null, ""move"": ""left""}",C,,False,,0,0.00053266,"To identify the transformation, let's look at the example pairs:
+- Example 1: A digit '4' is rotated 90 degrees counter-clockwise.
+- Example 2: A digit '2' is rotated 90 degrees counter-clockwise.
+- Example 3: A letter 'S' is rotated 90 degrees counter-clockwise.
+
+In each case, the object in the ""Before"" image is rotated 90 degrees to the left (counter-clockwise) to create the ""After"" image.
+
+Applying this transformation to the query image:
+The query image contains the digit '3'. Rotating the digit '3' 90 degrees counter-clockwise results in a shape that looks like a lowercase 'm' or a sideways '3' with the open side facing down.
+
+Comparing the candidates:
+- Candidate A: Shows the digit '3' rotated 90 degrees counter-clockwise.
+- Candidate B: Shows the digit '3' rotated 180 degrees or flipped.
+- Candidate C: Similar to A, but shifted slightly.
+- Candidate D: Shows a more complex wave shape.
+
+Looking closely at the alignment and rotation of the examples, Candidate A represents the exact 90-degree counter-clockwise rotation of the query image '3'.
+
+A"
+RT09,rotation+translation,"{""rot"": -90, ""mirror"": null, ""move"": ""left""}",B,,False,,0,0.00059946,"To determine the transformation, let's examine the example pairs:
+
+- **Example 1:** A digit ""7"" is rotated 90 degrees counter-clockwise (or flipped and rotated). Looking closer, the image is rotated 90 degrees counter-clockwise.
+- **Example 2:** A digit ""3"" is rotated 90 degrees counter-clockwise.
+- **Example 3:** A digit ""5"" is rotated 90 degrees counter-clockwise.
+
+In each case, the ""After"" image is the ""Before"" image rotated 90 degrees counter-clockwise.
+
+Applying this transformation to the query image:
+The query image contains a handwritten digit ""2"". Rotating it 90 degrees counter-clockwise results in an image where the top of the ""2"" points to the left and the base is on the right, effectively lying on its side.
+
+Comparing this to the candidates:
+- Candidate A: Shifted right.
+- Candidate B: A different character/rotated incorrectly.
+- Candidate C: A different character/rotated incorrectly.
+- Candidate D: Shifted left (no rotation).
+
+Wait, let's re-examine the rotation.
+Example 1: 7 -> rotated 90 deg CCW.
+Example 2: 3 -> rotated 90 deg CCW.
+Example 3: 5 -> rotated 90 deg CCW.
+
+Actually, looking again at the images:
+Example 1: The ""7"" is rotated 90 degrees counter-clockwise.
+Example 2: The ""3"" is rotated 90 degrees counter-clockwise.
+Example 3: The ""5"" is rotated 90 degrees counter-clockwise.
+
+Looking at the candidates for the query image ""2"":
+If we rotate the ""2"" 90 degrees counter-clockwise, the resulting shape matches Candidate B. The top loop of the 2 moves to the left, and the base moves to the right.
+
+Final check:
+Query image ""2"" rotated 90° CCW $\approx$ Candidate B.
+
+B"
+T00,translation,"{""rot"": 0, ""mirror"": null, ""move"": ""left""}",C,C,True,move left,0,0.00034304,"The transformation in all three examples is a shift of the object to the left.
+
+- In Example 1, the number '4' moves from the center toward the left edge.
+- In Example 2, the number '3' moves from the center toward the left edge.
+- In Example 3, the number '5' moves from the center toward the left edge.
+
+Applying this same transformation to the query image (the number '7' in the center) requires shifting it to the left. Candidate C shows the number '7' shifted to the left.
+
+C"
+T01,translation,"{""rot"": 0, ""mirror"": null, ""move"": ""right""}",D,,False,,0,0.00035834,"Based on the examples provided:
+- Example 1: The figure (a digit 2) is shifted to the right.
+- Example 2: The figure (a digit 7) is shifted to the right.
+- Example 3: The figure (a digit 5) is shifted to the right.
+
+In each case, the transformation is a horizontal translation to the right. Applying this same transformation to the query image (the letter H) results in the figure being shifted to the right.
+
+Comparing the candidates:
+- Candidate A is identical to the query image.
+- Candidate B is shifted slightly to the left.
+- Candidate C is shifted upwards.
+- Candidate D is shifted to the right.
+
+Therefore, Candidate D correctly applies the transformation seen in the examples.
+
+D"
+T02,translation,"{""rot"": 0, ""mirror"": null, ""move"": ""up""}",A,,False,,0,0.0003614,"The transformation in the examples is a vertical translation upward. In Example 1, the digit '2' is moved up. In Example 2, the digit '7' is moved up. In Example 3, the digit '5' is moved up.
+
+Applying the same transformation to the query image (a handwritten '4'), the digit should be shifted upwards.
+
+- Candidate A: The digit is in the same position as the query.
+- Candidate B: The digit is shifted down and to the right.
+- Candidate C: The digit is shifted down.
+- Candidate D: The digit is shifted up and slightly to the left.
+
+Comparing the query image to the candidates, Candidate A maintains the position, while Candidates B and C move it down. Candidate D moves the digit upward, matching the transformation seen in the examples.
+
+D"
+T03,translation,"{""rot"": 0, ""mirror"": null, ""move"": ""down""}",A,,False,,0,0.00035902,"The transformation in the examples is a downward vertical shift of the image content.
+
+- Example 1: The digit '7' moves down.
+- Example 2: The digit '5' moves down.
+- Example 3: The digit '4' moves down.
+
+Applying this transformation to the query image (digit '2'), the digit should be shifted downwards.
+
+- Candidate A: No change.
+- Candidate B: Shifted up and slightly left.
+- Candidate C: Shifted down and slightly right.
+- Candidate D: Shifted significantly downwards.
+
+Comparing the magnitude of the shift in the examples, Candidate A is unchanged, and Candidates B and C are not simple downward shifts. Candidate D shows the digit '2' shifted downwards, matching the pattern seen in the examples.
+
+D"
+T04,translation,"{""rot"": 0, ""mirror"": null, ""move"": ""left""}",C,,False,,0,0.0003597,"Based on the provided examples, the transformation consists of shifting the object to the left within the image frame.
+
+- In Example 1, the digit '4' is shifted to the left.
+- In Example 2, the digit '5' is shifted to the left.
+- In Example 3, the digit '2' is shifted to the left.
+
+Applying this same transformation to the query image (which contains a character similar to '7' or 'П'), the object should be shifted to the left.
+
+Looking at the candidates:
+- Candidate A shifts the object to the right.
+- Candidate B shifts the object upward.
+- Candidate C shifts the object to the left.
+- Candidate D shifts the object downward.
+
+Therefore, Candidate C is the correct result of applying the transformation.
+
+C"
+T05,translation,"{""rot"": 0, ""mirror"": null, ""move"": ""right""}",A,,False,,0,0.0003533,"The transformation in the examples is a horizontal shift to the right. 
+- Example 1: The digit '3' is shifted to the right.
+- Example 2: The digit '4' is shifted to the right.
+- Example 3: The digit '7' is shifted to the right.
+
+Applying this same transformation to the query image (the digit '5'), it should be shifted to the right.
+
+- Candidate A shows the digit shifted to the right.
+- Candidate B shows the digit shifted upwards.
+- Candidate C shows the digit shifted to the left.
+- Candidate D shows the digit shifted downwards.
+
+Therefore, Candidate A is the correct result.
+
+A"
+T06,translation,"{""rot"": 0, ""mirror"": null, ""move"": ""up""}",B,,False,,0,0.00034984,"The transformation in the examples is a vertical shift: the object is moved upwards within the frame.
+
+- Example 1: The number '4' is shifted upwards.
+- Example 2: The number '3' is shifted upwards.
+- Example 3: The number '7' is shifted upwards.
+
+Applying this transformation to the query image (a handwritten '2'), the object should be shifted upwards.
+
+- Candidate A shows a shift to the right.
+- Candidate B shows a shift upwards.
+- Candidate C shows a shift to the left.
+- Candidate D shows a shift downwards.
+
+Therefore, Candidate B is the result of the same transformation.
+
+B"
+T07,translation,"{""rot"": 0, ""mirror"": null, ""move"": ""down""}",D,,False,,0,0.00035222,"The transformation applied in each example is a vertical translation downwards. In Example 1, the symbol moves down. In Example 2, the digit '4' moves down. In Example 3, the digit '2' moves down.
+
+Applying this same transformation to the query image (the digit '5') results in the digit '5' being shifted downwards.
+
+- Candidate A: The digit '5' is shifted upwards.
+- Candidate B: The digit '5' remains in roughly the same position.
+- Candidate C: The digit '5' is shifted to the right.
+- Candidate D: The digit '5' is shifted downwards.
+
+Therefore, Candidate D is the correct result.
+
+D"
+T08,translation,"{""rot"": 0, ""mirror"": null, ""move"": ""left""}",B,,False,,0,0.000459175,"To determine the correct transformation, let's analyze the example pairs:
+
+1.  **Example 1:** The digit '4' is shifted slightly to the **left**.
+2.  **Example 2:** The digit '5' is shifted slightly to the **left**.
+3.  **Example 3:** The digit '7' is shifted slightly to the **left**.
+
+In each case, the ""After"" image is a version of the ""Before"" image where the white object (the digit) has moved slightly to the left within the frame.
+
+Now, applying this transformation to the query image (the digit '3'):
+*   The digit '3' is centered in the query image.
+*   Moving it slightly to the left results in an image where the '3' is positioned further to the left side of the frame.
+
+Comparing the candidates:
+*   Candidate A: The digit is shifted upwards.
+*   **Candidate B: The digit is shifted to the left.**
+*   Candidate C: The digit is shifted to the right.
+*   Candidate D: The digit is shifted downwards.
+
+Candidate B correctly applies the ""shift left"" transformation.
+
+B"
+T09,translation,"{""rot"": 0, ""mirror"": null, ""move"": ""right""}",B,,False,,0,0.00048066,"The transformation across the examples is a shift of the image to the right.
+
+- Example 1: The digit ""4"" is shifted slightly to the right.
+- Example 2: The digit ""3"" is shifted slightly to the right.
+- Example 3: The digit ""2"" is shifted slightly to the right.
+
+Applying this same transformation to the query image (the digit ""7"") results in a shift to the right.
+
+- Candidate A: Shifted downwards.
+- Candidate B: Shifted to the right.
+- Candidate C: Shifted upwards.
+- Candidate D: Shifted to the left.
+
+Therefore, Candidate B is the correct result.
+
+B"
+TM00,translation+mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": ""left""}",D,,False,,0,0.00038696,"To determine the transformation, let's analyze the examples:
+1. **Example 1:** The white shape is mirrored horizontally (reflected across a vertical axis).
+2. **Example 2:** The shape ""S"" is mirrored horizontally, resulting in a shape that looks like ""2"" (or a mirrored S).
+3. **Example 3:** The number ""4"" is mirrored horizontally.
+
+In all three examples, the transformation is a **horizontal flip (mirroring)**.
+
+Now, apply this to the query image, which is the number **3**.
+A horizontal flip of the number ""3"" results in a shape that is mirror-reversed (looking like a backwards 3 or a Greek epsilon 'ε').
+
+Looking at the candidates:
+- **Candidate A:** Mirrored and shifted right.
+- **Candidate B:** Same as query.
+- **Candidate C:** Shifted right.
+- **Candidate D:** Mirrored horizontally and centered similarly to the original.
+
+Comparing the examples again, the ""After"" images maintain a similar central position but are reflected. Candidate D is the correct horizontal reflection of the number 3.
+
+Final Answer: D"
+TM01,translation+mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": ""left""}",C,,False,,0,0.00037058,"The transformation in the examples is a horizontal flip (mirror image).
+
+- Example 1: ""2"" becomes a mirrored ""2"" (looking like ""S"").
+- Example 2: ""7"" becomes a mirrored ""7"".
+- Example 3: ""3"" becomes a mirrored ""3"" (looking like ""ε"").
+
+Applying a horizontal flip to the query image (which is an ""S"" shape) results in a mirrored ""S"" shape, which looks like a mirrored ""2"".
+
+Comparing the candidates:
+- Candidate A and D are mirrored versions of the query image, but they are shifted.
+- Candidate B is the mirrored version of the query image, maintaining the relative centered position.
+- Candidate C is also a mirrored version, but slightly different in placement.
+
+Looking closer at the examples, the transformation is a strict horizontal reflection. The query image ""S"" reflected horizontally results in the shape seen in Candidate B.
+
+Final Answer: B"
+TM02,translation+mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": ""right""}",B,,False,,0,0.00036344,"The transformation across the example pairs is a horizontal flip (mirroring) of the digit.
+
+- Example 1: '5' is mirrored horizontally.
+- Example 2: '7' is mirrored horizontally.
+- Example 3: '4' is mirrored horizontally.
+
+Applying this transformation to the query image '3', the digit '3' should be mirrored horizontally.
+
+- Candidate A: Mirrored horizontally and shifted.
+- Candidate B: Mirrored horizontally and shifted.
+- Candidate C: No change.
+- Candidate D: Shifted right.
+
+Looking closer at the candidates, Candidate B shows the mirrored version of the '3' (which looks like the Arabic digit 'ε' or a reverse 3) shifted to the right, similar to how the ""After"" images in the examples were shifted.
+
+Candidate B is the correct result.
+
+B"
+TM03,translation+mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": ""right""}",B,,False,,0,0.000471075,"To determine the transformation, let's analyze the example pairs:
+
+- **Example 1:** The digit '2' is rotated 180 degrees.
+- **Example 2:** The digit '4' is rotated 180 degrees.
+- **Example 3:** The digit '7' is rotated 180 degrees.
+
+The consistent transformation across all examples is a **180-degree rotation** (or a flip across both the x and y axes).
+
+Now, let's apply a 180-degree rotation to the query image (the digit '5'):
+- The top horizontal bar moves to the bottom and faces the opposite direction.
+- The curve at the bottom moves to the top and opens in the opposite direction.
+- The overall shape is inverted upside down and mirrored.
+
+Looking at the candidates:
+- Candidate A: Not rotated 180 degrees.
+- Candidate B: Rotated 180 degrees and shifted slightly.
+- Candidate C: Rotated 180 degrees.
+- Candidate D: Rotated 180 degrees and shifted.
+
+Comparing the rotation of '5' specifically, the resulting shape resembles a lowercase 'r' or an inverted '5'. Candidate C correctly represents the 180-degree rotation of the shape provided in the query image.
+
+C"
+TM04,translation+mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": ""up""}",C,,False,,0,0.00039172,"To determine the shared transformation, let's analyze the example pairs:
+
+1.  **Example 1:** The image of the digit ""2"" is rotated 180 degrees (or flipped both horizontally and vertically).
+2.  **Example 2:** The image of the digit ""3"" is rotated 180 degrees.
+3.  **Example 3:** The image of the digit ""5"" is rotated 180 degrees.
+
+In every example, the transformation is a **180-degree rotation**.
+
+Now, apply this transformation to the query image, which is the digit ""7"".
+*   Rotating ""7"" by 180 degrees results in an upside-down ""7"", where the horizontal bar is at the bottom and the slanted leg points upwards and slightly to the left.
+
+Looking at the candidates:
+*   **Candidate A** is the original image.
+*   **Candidate B** is the image shifted downwards.
+*   **Candidate C** is the digit ""7"" rotated 180 degrees.
+*   **Candidate D** is the image shifted downwards.
+
+Candidate C correctly represents the 180-degree rotation of the query image.
+
+C"
+TM05,translation+mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": ""up""}",B,,False,,0,0.00048346,"The examples demonstrate a translation of the digit in the image upwards.
+- In Example 1, the digit '2' is shifted upwards.
+- In Example 2, the digit '4' is shifted upwards.
+- In Example 3, the digit '3' is shifted upwards.
+
+Applying this same transformation to the query image (the digit '7'), the result should be the digit '7' shifted upwards.
+
+Comparing the candidates:
+- Candidate A shows a different shape.
+- Candidate B shows the digit '7' shifted upwards.
+- Candidate C shows the digit '7' in its original position.
+- Candidate D shows a different shape.
+
+Therefore, Candidate B is the correct result.
+
+B"
+TM06,translation+mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": ""down""}",A,,False,,0,0.00036174,"The transformation shown in the examples is shifting the object vertically downwards. 
+
+- In Example 1, the number '5' is moved from the center to the bottom.
+- In Example 2, the number '4' is moved from the center to the bottom.
+- In Example 3, the number '7' is moved from the center to the bottom.
+
+Applying the same transformation to the query image (the number '3'), the number should be shifted from the center to the bottom of the image.
+
+Looking at the candidates:
+- Candidate A: The number is shifted downwards and slightly modified.
+- Candidate B: The number is shifted upwards.
+- Candidate C: The number is shifted upwards.
+- Candidate D: The number '3' is shifted downwards to the bottom, matching the transformation in the examples.
+
+D"
+TM07,translation+mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": ""down""}",A,,False,,0,0.000519765,"To determine the transformation, let's analyze the examples:
+- **Example 1**: The figure (a curved line) is shifted downward.
+- **Example 2**: The figure (a digit '4') is shifted downward.
+- **Example 3**: The figure (a digit '2') is shifted downward.
+
+The consistent transformation across all examples is a **downward translation** of the object within the image frame.
+
+Applying this transformation to the **Query image** (a digit '3'):
+- The digit '3' should be moved from the center of the frame towards the bottom.
+- Candidate A shows the digit '3' shifted downwards.
+- Candidate B and C show the digit '3' in the center or slightly modified/rotated.
+- Candidate D is a duplicate of Candidate A.
+
+Comparing the candidates, Candidate A (and D) correctly represents the downward shift seen in the examples. Looking closely at the provided options in a standard multiple-choice format, Candidate A is the first correct application of the shift.
+
+A"
+TM08,translation+mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": ""left""}",A,,False,,0,0.00038214,"The transformation observed in the example pairs is a horizontal flip (reflection across a vertical axis).
+
+- Example 1: The digit '7' is flipped horizontally.
+- Example 2: The digit '3' is flipped horizontally.
+- Example 3: The digit '2' is flipped horizontally.
+
+Applying a horizontal flip to the query image, which is the digit '4', results in a mirror image where the vertical stem is on the right and the open part of the digit faces left.
+
+Looking at the candidates:
+- Candidate A: Flipped horizontally and shifted left.
+- Candidate B: Same as the query image.
+- Candidate C: Same as query image, shifted right.
+- Candidate D: Flipped horizontally and shifted right.
+
+While Candidate A and D are flipped, the examples show that the object remains centrally positioned relative to the image frame. Candidate A's shift is slight, but Candidate D's shift is more pronounced. However, looking closer at the examples, the transformation is strictly a horizontal flip. Comparing the query '4' and the candidates, Candidate A is the closest horizontal reflection.
+
+A"
+TM09,translation+mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": ""left""}",D,,False,,0,0.000556215,"To determine the transformation, let's analyze the example pairs:
+- **Example 1**: The digit '7' is transformed into a mirrored version (horizontally flipped) and slightly shifted.
+- **Example 2**: The digit '2' is transformed into a mirrored version (horizontally flipped) and slightly shifted.
+- **Example 3**: The digit '3' is transformed into a mirrored version (horizontally flipped) and slightly shifted.
+
+The shared transformation is a horizontal reflection (mirroring).
+
+Now, let's apply this to the **Query** image, which contains the digit '5':
+- A horizontal reflection of the digit '5' would result in a shape where the top bar extends to the left and the curve opens to the right.
+
+Looking at the candidates:
+- **Candidate A**: Shows a mirrored '5' (horizontally flipped) shifted slightly to the left.
+- **Candidate B**: Shows a '2'.
+- **Candidate C**: Shows a '2'.
+- **Candidate D**: Shows a mirrored '5' but shifted further to the left than the pattern established in the examples.
+
+Comparing the shift in the examples:
+- Example 1: Shifted left.
+- Example 2: Shifted left.
+- Example 3: Shifted left.
+
+Candidate A most accurately reflects the horizontal flip and the corresponding shift seen in the examples.
+
+Final Answer: A"
