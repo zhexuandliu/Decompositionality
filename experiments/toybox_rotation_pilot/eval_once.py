@@ -24,16 +24,21 @@ MODEL = "openai/gpt-6-luna"          # the identifier used throughout this repos
 URL = "https://openrouter.ai/api/v1/chat/completions"
 
 
-def build_request(qdir: Path) -> dict:
-    spec = json.loads((qdir / "inputs.json").read_text())
+def build_request(qdir: Path, inputs_name: str = "inputs.json") -> dict:
+    """One user message: label + image for each of the 11 images, then the instruction. If the inputs file has a
+    "system" field, it is sent first as a system message."""
+    spec = json.loads((qdir / inputs_name).read_text())
     content = []
     for item in spec["images_in_order"]:
         b64 = base64.b64encode((qdir / item["file"]).read_bytes()).decode()
+        mime = "image/png" if item["file"].lower().endswith(".png") else "image/jpeg"
         content.append({"type": "text", "text": item["label"] + ":"})
-        content.append({"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}})
+        content.append({"type": "image_url", "image_url": {"url": f"data:{mime};base64,{b64}"}})
     content.append({"type": "text", "text": spec["prompt"]})
+    messages = ([{"role": "system", "content": spec["system"]}] if spec.get("system") else []) + \
+               [{"role": "user", "content": content}]
     # default inference settings: no temperature / reasoning / max_tokens overrides
-    return {"model": MODEL, "messages": [{"role": "user", "content": content}], "usage": {"include": True}}
+    return {"model": MODEL, "messages": messages, "usage": {"include": True}}
 
 
 def parse_choice(text):

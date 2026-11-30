@@ -35,22 +35,22 @@ def call(body, key):
         return {"error": f"{type(ex).__name__}: {ex}"}
 
 
-def fingerprint(qdir: Path) -> str:
-    """Hash of the exact inputs (prompt, labels and image bytes), so a rebuilt question is never scored with an old
-    response."""
-    h = hashlib.sha256((qdir / "inputs.json").read_bytes())
-    for item in json.loads((qdir / "inputs.json").read_text())["images_in_order"]:
+def fingerprint(qdir: Path, inputs_name: str = "inputs.json") -> str:
+    """Hash of the exact inputs (prompt, system prompt, labels and image bytes), so a rebuilt question is never scored
+    with an old response."""
+    h = hashlib.sha256((qdir / inputs_name).read_bytes())
+    for item in json.loads((qdir / inputs_name).read_text())["images_in_order"]:
         h.update((qdir / item["file"]).read_bytes())
     return h.hexdigest()[:16]
 
 
-def score(batch: Path, out_jsonl: Path):
+def score(batch: Path, out_jsonl: Path, inputs_name: str = "inputs.json"):
     import pandas as pd
     ans = json.loads((batch / "answers.json").read_text())["questions"]
     recs = {}
     for line in out_jsonl.read_text().splitlines():
         r = json.loads(line)
-        if r.get("error") is None and (r.get("inputs_sha") is None or r["inputs_sha"] == fingerprint(batch / r["qid"])):
+        if r.get("error") is None and (r.get("inputs_sha") is None or r["inputs_sha"] == fingerprint(batch / r["qid"], inputs_name)):
             recs[r["qid"]] = r
     rows = []
     for qid, r in recs.items():
@@ -70,22 +70,25 @@ def main():
     ap.add_argument("--model", default="openai/gpt-6-luna")
     ap.add_argument("--workers", default=8, type=int)
     ap.add_argument("--limit", default=None, type=int, help="call at most this many new questions (pilot)")
+    ap.add_argument("--system", action="store_true", help="use inputs_system.json (adds a system prompt)")
     ap.add_argument("--max-tokens", default=None, type=int,
                     help="output cap; some providers default to 16384, which truncates long-reasoning models")
     a = ap.parse_args()
     key = os.environ.get("OPENROUTER_API_KEY")
     if not key:
         raise SystemExit("OPENROUTER_API_KEY is not set; no call made.")
-    out = a.batch / f"responses_{a.model.replace('/', '_')}.jsonl"
+    inputs_name = "inputs_system.json" if a.system else "inputs.json"
+    tag = a.model.replace("/", "_") + ("_system" if a.system else "")
+    out = a.batch / f"responses_{tag}.jsonl"
     done = set()
     if out.exists():
         for l in out.read_text().splitlines():
             r = json.loads(l)
             ok = r.get("error") is None and r.get("finish_reason") != "length"
-            same = r.get("inputs_sha") in (None, fingerprint(a.batch / r["qid"])) if (a.batch / r["qid"]).exists() else False
+            same = r.get("inputs_sha") in (None, fingerprint(a.batch / r["qid"], inputs_name)) if (a.batch / r["qid"]).exists() else False
             if ok and same:
                 done.add(r["qid"])
-    qids = sorted(p.name for p in a.batch.iterdir() if (p / "inputs.json").exists())
+    qids = sorted(p.name for p in a.batch.iterdir() if (p / inputs_name).exists())
     todo = [q for q in qids if q not in done]
     if a.limit is not None:
         todo = todo[:a.limit]
@@ -93,11 +96,12 @@ def main():
     lock = threading.Lock()
 
     def one(qid):
-        body = build_request(a.batch / qid)
+        body = build_request(a.batch / qid, inputs_name)
         body["model"] = a.model
         if a.max_tokens:
             body["max_tokens"] = a.max_tokens
-        rec = {"qid": qid, "inputs_sha": fingerprint(a.batch / qid), "model_requested": a.model, "max_tokens": a.max_tokens,
+        rec = {"qid": qid, "inputs_sha": fingerprint(a.batch / qid, inputs_name), "model_requested": a.model,
+               "system_prompt": a.system, "max_tokens": a.max_tokens,
                "submission_format": "ordered_images_with_labels", **call(body, key)}
         with lock, out.open("a") as fh:
             fh.write(json.dumps(rec) + "\n")
@@ -105,8 +109,8 @@ def main():
 
     with ThreadPoolExecutor(a.workers) as ex:
         list(ex.map(one, todo))
-    df = score(a.batch, out)
-    df.to_csv(a.batch / f"scores_{a.model.replace('/', '_')}.csv", index=False)
+    df = score(a.batch, out, inputs_name)
+    df.to_csv(a.batch / f"scores_{tag}.csv", index=False)
     print(df.groupby("task").correct.agg(["mean", "sum", "size"]))
 
 

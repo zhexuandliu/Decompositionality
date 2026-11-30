@@ -1,0 +1,49 @@
+{
+  "prompt": "The three example pairs show the same transformation applied to different objects. Infer the shared transformation from the examples, then apply it to the query image. Which candidate shows the result? Answer with exactly one letter: A, B, C, or D.",
+  "images_in_order": [
+    {
+      "label": "Example 1 - Before",
+      "file": "images/demo1_before.png"
+    },
+    {
+      "label": "Example 1 - After",
+      "file": "images/demo1_after.png"
+    },
+    {
+      "label": "Example 2 - Before",
+      "file": "images/demo2_before.png"
+    },
+    {
+      "label": "Example 2 - After",
+      "file": "images/demo2_after.png"
+    },
+    {
+      "label": "Example 3 - Before",
+      "file": "images/demo3_before.png"
+    },
+    {
+      "label": "Example 3 - After",
+      "file": "images/demo3_after.png"
+    },
+    {
+      "label": "Query",
+      "file": "images/query.png"
+    },
+    {
+      "label": "Candidate A",
+      "file": "images/candidate_A.png"
+    },
+    {
+      "label": "Candidate B",
+      "file": "images/candidate_B.png"
+    },
+    {
+      "label": "Candidate C",
+      "file": "images/candidate_C.png"
+    },
+    {
+      "label": "Candidate D",
+      "file": "images/candidate_D.png"
+    }
+  ]
+}

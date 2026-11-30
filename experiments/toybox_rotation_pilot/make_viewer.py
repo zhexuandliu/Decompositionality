@@ -13,6 +13,11 @@ ROT = {90: "rotate 90° counter-clockwise", -90: "rotate 90° clockwise", 180: "
 
 def rule(q):
     r = q["rule"]
+    if "rot" in r:                                   # MNIST batch: {"rot", "mirror", "move"}
+        s = [ROT.get(r["rot"], f"rotate {r['rot']}°")] if r["rot"] else []
+        s += [{"h": "mirror left-right", "v": "mirror top-bottom"}[r["mirror"]]] if r.get("mirror") else []
+        s += ["move " + r["move"]] if r.get("move") else []
+        return " then ".join(s) if r.get("rot") and r.get("mirror") else " + ".join(s)
     s = [ROT[r["rotation_deg_ccw"]]] if "rotation_deg_ccw" in r else []
     s += ["move " + r["move"]] if "move" in r else []
     s += ["then mirror left-right"] if "then" in r else (["mirror left-right"] if "mirror" in r else [])
@@ -21,14 +26,14 @@ def rule(q):
 
 cards = []
 for qid, q in a.items():
-    cfg = q.get("config", {})
+    cfg = q.get("config", {"window": "48x48 canvas", "object_shift_px": {"right": [12], "down": [0, 12]}} if "rot" in q["rule"] else {})
     shift = cfg.get("object_shift_px", {})
     cand = "".join(f"<li><b>{c['letter']}</b>: {html.escape(c['kind'])}{' ✅' if c['correct'] else ''}</li>"
                    for c in q["candidates"])
     cards.append(f'''<section id="{qid}"><h2>{qid} <span class="t">{names[q["task"]]}</span></h2>
 <img src="{qid}/composite.jpg" loading="lazy">
 <details><summary>Show answer</summary><p><b>Rule:</b> {rule(q)} &nbsp; <b>Answer:</b> {q["answer"]}<br>
-<b>Demo objects:</b> {", ".join(d["object"] for d in q["demos"])} &nbsp; <b>Query:</b> {q["query"]["object"]} at about {q["query"]["orient"]}°<br>
+<b>Demo objects:</b> {", ".join(str(d.get("object", d.get("digit"))) for d in q["demos"])} &nbsp; <b>Query:</b> {q["query"].get("object", q["query"].get("digit"))}<br>
 <b>Crop:</b> {cfg.get("window")} &nbsp; <b>Shift (px, frame):</b> {shift.get("right", ["?"])[0]} horizontal / {shift.get("down", [0, "?"])[1]} vertical</p>
 <ul>{cand}</ul></details></section>''')
 nav = " ".join(f'<a href="#{k}">{k}</a>' for k in a)

@@ -1,0 +1,3673 @@
+{
+  "prompt": "The three example pairs show the same transformation applied to different objects. Infer the shared transformation from the examples, then apply it to the query image. Which candidate shows the result? Answer with exactly one letter: A, B, C, or D.",
+  "system_prompt": "You are a careful visual reasoning assistant. Each task shows several example pairs of images, a query image and four candidate images. Study the examples closely, work out exactly what changed between each \"Before\" and \"After\" image, and choose the candidate that results from applying the same change to the query image.",
+  "images": {
+    "canvas": 48,
+    "patch": 28,
+    "shift_px": 12,
+    "output_px": 384,
+    "note": "MNIST test digits, white on black; exact rotations/mirrors of the 28x28 patch about its centre, shifts of the patch on the 48x48 canvas (background-filled)"
+  },
+  "questions": {
+    "R00": {
+      "task": "rotation",
+      "rule": {
+        "rot": 90,
+        "mirror": null,
+        "move": null
+      },
+      "demos": [
+        {
+          "mnist_index": 2683,
+          "digit": 4
+        },
+        {
+          "mnist_index": 1384,
+          "digit": 3
+        },
+        {
+          "mnist_index": 1887,
+          "digit": 7
+        }
+      ],
+      "query": {
+        "mnist_index": 4905,
+        "digit": 2
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "rotate 180",
+          "rot": 180,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "rotate 0",
+          "rot": 0,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "rotate 270",
+          "rot": 270,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "rotate 90",
+          "rot": 90,
+          "mirror": null,
+          "move": null,
+          "correct": true
+        }
+      ],
+      "answer": "D"
+    },
+    "R01": {
+      "task": "rotation",
+      "rule": {
+        "rot": -90,
+        "mirror": null,
+        "move": null
+      },
+      "demos": [
+        {
+          "mnist_index": 9350,
+          "digit": 4
+        },
+        {
+          "mnist_index": 6466,
+          "digit": 2
+        },
+        {
+          "mnist_index": 9469,
+          "digit": 7
+        }
+      ],
+      "query": {
+        "mnist_index": 6277,
+        "digit": 5
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "rotate 270",
+          "rot": 270,
+          "mirror": null,
+          "move": null,
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "kind": "rotate 180",
+          "rot": 180,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "rotate 90",
+          "rot": 90,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "rotate 0",
+          "rot": 0,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        }
+      ],
+      "answer": "A"
+    },
+    "R02": {
+      "task": "rotation",
+      "rule": {
+        "rot": 180,
+        "mirror": null,
+        "move": null
+      },
+      "demos": [
+        {
+          "mnist_index": 6206,
+          "digit": 5
+        },
+        {
+          "mnist_index": 4893,
+          "digit": 4
+        },
+        {
+          "mnist_index": 8918,
+          "digit": 7
+        }
+      ],
+      "query": {
+        "mnist_index": 5045,
+        "digit": 2
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "rotate 90",
+          "rot": 90,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "rotate 180",
+          "rot": 180,
+          "mirror": null,
+          "move": null,
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "kind": "rotate 270",
+          "rot": 270,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "rotate 0",
+          "rot": 0,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        }
+      ],
+      "answer": "B"
+    },
+    "R03": {
+      "task": "rotation",
+      "rule": {
+        "rot": 90,
+        "mirror": null,
+        "move": null
+      },
+      "demos": [
+        {
+          "mnist_index": 9798,
+          "digit": 2
+        },
+        {
+          "mnist_index": 9478,
+          "digit": 5
+        },
+        {
+          "mnist_index": 8989,
+          "digit": 4
+        }
+      ],
+      "query": {
+        "mnist_index": 6697,
+        "digit": 7
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "rotate 270",
+          "rot": 270,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "rotate 90",
+          "rot": 90,
+          "mirror": null,
+          "move": null,
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "kind": "rotate 180",
+          "rot": 180,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "rotate 0",
+          "rot": 0,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        }
+      ],
+      "answer": "B"
+    },
+    "R04": {
+      "task": "rotation",
+      "rule": {
+        "rot": -90,
+        "mirror": null,
+        "move": null
+      },
+      "demos": [
+        {
+          "mnist_index": 4632,
+          "digit": 2
+        },
+        {
+          "mnist_index": 8201,
+          "digit": 3
+        },
+        {
+          "mnist_index": 1279,
+          "digit": 4
+        }
+      ],
+      "query": {
+        "mnist_index": 9024,
+        "digit": 7
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "rotate 90",
+          "rot": 90,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "rotate 180",
+          "rot": 180,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "rotate 0",
+          "rot": 0,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "rotate 270",
+          "rot": 270,
+          "mirror": null,
+          "move": null,
+          "correct": true
+        }
+      ],
+      "answer": "D"
+    },
+    "R05": {
+      "task": "rotation",
+      "rule": {
+        "rot": 180,
+        "mirror": null,
+        "move": null
+      },
+      "demos": [
+        {
+          "mnist_index": 5617,
+          "digit": 4
+        },
+        {
+          "mnist_index": 3171,
+          "digit": 5
+        },
+        {
+          "mnist_index": 2374,
+          "digit": 2
+        }
+      ],
+      "query": {
+        "mnist_index": 5625,
+        "digit": 3
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "rotate 180",
+          "rot": 180,
+          "mirror": null,
+          "move": null,
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "kind": "rotate 270",
+          "rot": 270,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "rotate 0",
+          "rot": 0,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "rotate 90",
+          "rot": 90,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        }
+      ],
+      "answer": "A"
+    },
+    "R06": {
+      "task": "rotation",
+      "rule": {
+        "rot": 90,
+        "mirror": null,
+        "move": null
+      },
+      "demos": [
+        {
+          "mnist_index": 7757,
+          "digit": 7
+        },
+        {
+          "mnist_index": 3069,
+          "digit": 4
+        },
+        {
+          "mnist_index": 5912,
+          "digit": 3
+        }
+      ],
+      "query": {
+        "mnist_index": 4709,
+        "digit": 2
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "rotate 270",
+          "rot": 270,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "rotate 0",
+          "rot": 0,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "rotate 90",
+          "rot": 90,
+          "mirror": null,
+          "move": null,
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "kind": "rotate 180",
+          "rot": 180,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        }
+      ],
+      "answer": "C"
+    },
+    "R07": {
+      "task": "rotation",
+      "rule": {
+        "rot": -90,
+        "mirror": null,
+        "move": null
+      },
+      "demos": [
+        {
+          "mnist_index": 4854,
+          "digit": 3
+        },
+        {
+          "mnist_index": 1366,
+          "digit": 7
+        },
+        {
+          "mnist_index": 1642,
+          "digit": 2
+        }
+      ],
+      "query": {
+        "mnist_index": 7679,
+        "digit": 5
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "rotate 270",
+          "rot": 270,
+          "mirror": null,
+          "move": null,
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "kind": "rotate 90",
+          "rot": 90,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "rotate 180",
+          "rot": 180,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "rotate 0",
+          "rot": 0,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        }
+      ],
+      "answer": "A"
+    },
+    "R08": {
+      "task": "rotation",
+      "rule": {
+        "rot": 180,
+        "mirror": null,
+        "move": null
+      },
+      "demos": [
+        {
+          "mnist_index": 5385,
+          "digit": 2
+        },
+        {
+          "mnist_index": 4747,
+          "digit": 7
+        },
+        {
+          "mnist_index": 8797,
+          "digit": 4
+        }
+      ],
+      "query": {
+        "mnist_index": 2086,
+        "digit": 3
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "rotate 0",
+          "rot": 0,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "rotate 180",
+          "rot": 180,
+          "mirror": null,
+          "move": null,
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "kind": "rotate 90",
+          "rot": 90,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "rotate 270",
+          "rot": 270,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        }
+      ],
+      "answer": "B"
+    },
+    "R09": {
+      "task": "rotation",
+      "rule": {
+        "rot": 90,
+        "mirror": null,
+        "move": null
+      },
+      "demos": [
+        {
+          "mnist_index": 7197,
+          "digit": 7
+        },
+        {
+          "mnist_index": 760,
+          "digit": 4
+        },
+        {
+          "mnist_index": 3131,
+          "digit": 3
+        }
+      ],
+      "query": {
+        "mnist_index": 6952,
+        "digit": 5
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "rotate 270",
+          "rot": 270,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "rotate 180",
+          "rot": 180,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "rotate 90",
+          "rot": 90,
+          "mirror": null,
+          "move": null,
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "kind": "rotate 0",
+          "rot": 0,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        }
+      ],
+      "answer": "C"
+    },
+    "T00": {
+      "task": "translation",
+      "rule": {
+        "rot": 0,
+        "mirror": null,
+        "move": "left"
+      },
+      "demos": [
+        {
+          "mnist_index": 8442,
+          "digit": 4
+        },
+        {
+          "mnist_index": 628,
+          "digit": 3
+        },
+        {
+          "mnist_index": 1146,
+          "digit": 5
+        }
+      ],
+      "query": {
+        "mnist_index": 2888,
+        "digit": 7
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "move up",
+          "rot": 0,
+          "mirror": null,
+          "move": "up",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "move right",
+          "rot": 0,
+          "mirror": null,
+          "move": "right",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "move left",
+          "rot": 0,
+          "mirror": null,
+          "move": "left",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "kind": "move down",
+          "rot": 0,
+          "mirror": null,
+          "move": "down",
+          "correct": false
+        }
+      ],
+      "answer": "C"
+    },
+    "T01": {
+      "task": "translation",
+      "rule": {
+        "rot": 0,
+        "mirror": null,
+        "move": "right"
+      },
+      "demos": [
+        {
+          "mnist_index": 3694,
+          "digit": 2
+        },
+        {
+          "mnist_index": 2365,
+          "digit": 7
+        },
+        {
+          "mnist_index": 4310,
+          "digit": 5
+        }
+      ],
+      "query": {
+        "mnist_index": 803,
+        "digit": 4
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "move down",
+          "rot": 0,
+          "mirror": null,
+          "move": "down",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "move left",
+          "rot": 0,
+          "mirror": null,
+          "move": "left",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "move up",
+          "rot": 0,
+          "mirror": null,
+          "move": "up",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "move right",
+          "rot": 0,
+          "mirror": null,
+          "move": "right",
+          "correct": true
+        }
+      ],
+      "answer": "D"
+    },
+    "T02": {
+      "task": "translation",
+      "rule": {
+        "rot": 0,
+        "mirror": null,
+        "move": "up"
+      },
+      "demos": [
+        {
+          "mnist_index": 2353,
+          "digit": 2
+        },
+        {
+          "mnist_index": 9608,
+          "digit": 7
+        },
+        {
+          "mnist_index": 2413,
+          "digit": 5
+        }
+      ],
+      "query": {
+        "mnist_index": 7434,
+        "digit": 4
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "move up",
+          "rot": 0,
+          "mirror": null,
+          "move": "up",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "kind": "move right",
+          "rot": 0,
+          "mirror": null,
+          "move": "right",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "move down",
+          "rot": 0,
+          "mirror": null,
+          "move": "down",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "move left",
+          "rot": 0,
+          "mirror": null,
+          "move": "left",
+          "correct": false
+        }
+      ],
+      "answer": "A"
+    },
+    "T03": {
+      "task": "translation",
+      "rule": {
+        "rot": 0,
+        "mirror": null,
+        "move": "down"
+      },
+      "demos": [
+        {
+          "mnist_index": 5205,
+          "digit": 7
+        },
+        {
+          "mnist_index": 779,
+          "digit": 5
+        },
+        {
+          "mnist_index": 2090,
+          "digit": 4
+        }
+      ],
+      "query": {
+        "mnist_index": 1337,
+        "digit": 2
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "move down",
+          "rot": 0,
+          "mirror": null,
+          "move": "down",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "kind": "move left",
+          "rot": 0,
+          "mirror": null,
+          "move": "left",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "move right",
+          "rot": 0,
+          "mirror": null,
+          "move": "right",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "move up",
+          "rot": 0,
+          "mirror": null,
+          "move": "up",
+          "correct": false
+        }
+      ],
+      "answer": "A"
+    },
+    "T04": {
+      "task": "translation",
+      "rule": {
+        "rot": 0,
+        "mirror": null,
+        "move": "left"
+      },
+      "demos": [
+        {
+          "mnist_index": 5123,
+          "digit": 4
+        },
+        {
+          "mnist_index": 5285,
+          "digit": 5
+        },
+        {
+          "mnist_index": 738,
+          "digit": 2
+        }
+      ],
+      "query": {
+        "mnist_index": 2024,
+        "digit": 7
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "move right",
+          "rot": 0,
+          "mirror": null,
+          "move": "right",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "move up",
+          "rot": 0,
+          "mirror": null,
+          "move": "up",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "move left",
+          "rot": 0,
+          "mirror": null,
+          "move": "left",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "kind": "move down",
+          "rot": 0,
+          "mirror": null,
+          "move": "down",
+          "correct": false
+        }
+      ],
+      "answer": "C"
+    },
+    "T05": {
+      "task": "translation",
+      "rule": {
+        "rot": 0,
+        "mirror": null,
+        "move": "right"
+      },
+      "demos": [
+        {
+          "mnist_index": 8508,
+          "digit": 3
+        },
+        {
+          "mnist_index": 9381,
+          "digit": 4
+        },
+        {
+          "mnist_index": 3329,
+          "digit": 7
+        }
+      ],
+      "query": {
+        "mnist_index": 7918,
+        "digit": 5
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "move right",
+          "rot": 0,
+          "mirror": null,
+          "move": "right",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "kind": "move up",
+          "rot": 0,
+          "mirror": null,
+          "move": "up",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "move left",
+          "rot": 0,
+          "mirror": null,
+          "move": "left",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "move down",
+          "rot": 0,
+          "mirror": null,
+          "move": "down",
+          "correct": false
+        }
+      ],
+      "answer": "A"
+    },
+    "T06": {
+      "task": "translation",
+      "rule": {
+        "rot": 0,
+        "mirror": null,
+        "move": "up"
+      },
+      "demos": [
+        {
+          "mnist_index": 4598,
+          "digit": 4
+        },
+        {
+          "mnist_index": 7543,
+          "digit": 3
+        },
+        {
+          "mnist_index": 1576,
+          "digit": 7
+        }
+      ],
+      "query": {
+        "mnist_index": 6554,
+        "digit": 2
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "move right",
+          "rot": 0,
+          "mirror": null,
+          "move": "right",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "move up",
+          "rot": 0,
+          "mirror": null,
+          "move": "up",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "kind": "move left",
+          "rot": 0,
+          "mirror": null,
+          "move": "left",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "move down",
+          "rot": 0,
+          "mirror": null,
+          "move": "down",
+          "correct": false
+        }
+      ],
+      "answer": "B"
+    },
+    "T07": {
+      "task": "translation",
+      "rule": {
+        "rot": 0,
+        "mirror": null,
+        "move": "down"
+      },
+      "demos": [
+        {
+          "mnist_index": 9644,
+          "digit": 7
+        },
+        {
+          "mnist_index": 3410,
+          "digit": 4
+        },
+        {
+          "mnist_index": 5629,
+          "digit": 2
+        }
+      ],
+      "query": {
+        "mnist_index": 7643,
+        "digit": 5
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "move up",
+          "rot": 0,
+          "mirror": null,
+          "move": "up",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "move left",
+          "rot": 0,
+          "mirror": null,
+          "move": "left",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "move right",
+          "rot": 0,
+          "mirror": null,
+          "move": "right",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "move down",
+          "rot": 0,
+          "mirror": null,
+          "move": "down",
+          "correct": true
+        }
+      ],
+      "answer": "D"
+    },
+    "T08": {
+      "task": "translation",
+      "rule": {
+        "rot": 0,
+        "mirror": null,
+        "move": "left"
+      },
+      "demos": [
+        {
+          "mnist_index": 8582,
+          "digit": 4
+        },
+        {
+          "mnist_index": 7414,
+          "digit": 5
+        },
+        {
+          "mnist_index": 1606,
+          "digit": 7
+        }
+      ],
+      "query": {
+        "mnist_index": 30,
+        "digit": 3
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "move up",
+          "rot": 0,
+          "mirror": null,
+          "move": "up",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "move left",
+          "rot": 0,
+          "mirror": null,
+          "move": "left",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "kind": "move right",
+          "rot": 0,
+          "mirror": null,
+          "move": "right",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "move down",
+          "rot": 0,
+          "mirror": null,
+          "move": "down",
+          "correct": false
+        }
+      ],
+      "answer": "B"
+    },
+    "T09": {
+      "task": "translation",
+      "rule": {
+        "rot": 0,
+        "mirror": null,
+        "move": "right"
+      },
+      "demos": [
+        {
+          "mnist_index": 6553,
+          "digit": 4
+        },
+        {
+          "mnist_index": 4581,
+          "digit": 3
+        },
+        {
+          "mnist_index": 7420,
+          "digit": 2
+        }
+      ],
+      "query": {
+        "mnist_index": 8375,
+        "digit": 7
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "move down",
+          "rot": 0,
+          "mirror": null,
+          "move": "down",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "move right",
+          "rot": 0,
+          "mirror": null,
+          "move": "right",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "kind": "move up",
+          "rot": 0,
+          "mirror": null,
+          "move": "up",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "move left",
+          "rot": 0,
+          "mirror": null,
+          "move": "left",
+          "correct": false
+        }
+      ],
+      "answer": "B"
+    },
+    "RT00": {
+      "task": "rotation+translation",
+      "rule": {
+        "rot": 90,
+        "mirror": null,
+        "move": "left"
+      },
+      "demos": [
+        {
+          "mnist_index": 375,
+          "digit": 5
+        },
+        {
+          "mnist_index": 9869,
+          "digit": 7
+        },
+        {
+          "mnist_index": 3155,
+          "digit": 4
+        }
+      ],
+      "query": {
+        "mnist_index": 6109,
+        "digit": 2
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "rotate + move",
+          "rot": 90,
+          "mirror": null,
+          "move": "left",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "kind": "other rotation only",
+          "rot": -90,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "rotate only (move dropped)",
+          "rot": 90,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "other rotation + move",
+          "rot": -90,
+          "mirror": null,
+          "move": "left",
+          "correct": false
+        }
+      ],
+      "answer": "A"
+    },
+    "RT01": {
+      "task": "rotation+translation",
+      "rule": {
+        "rot": -90,
+        "mirror": null,
+        "move": "left"
+      },
+      "demos": [
+        {
+          "mnist_index": 9584,
+          "digit": 5
+        },
+        {
+          "mnist_index": 7374,
+          "digit": 3
+        },
+        {
+          "mnist_index": 1163,
+          "digit": 4
+        }
+      ],
+      "query": {
+        "mnist_index": 293,
+        "digit": 2
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "rotate + move",
+          "rot": -90,
+          "mirror": null,
+          "move": "left",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "kind": "rotate + opposite move",
+          "rot": -90,
+          "mirror": null,
+          "move": "right",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "opposite move only",
+          "rot": 0,
+          "mirror": null,
+          "move": "right",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "move only (rotation dropped)",
+          "rot": 0,
+          "mirror": null,
+          "move": "left",
+          "correct": false
+        }
+      ],
+      "answer": "A"
+    },
+    "RT02": {
+      "task": "rotation+translation",
+      "rule": {
+        "rot": 90,
+        "mirror": null,
+        "move": "right"
+      },
+      "demos": [
+        {
+          "mnist_index": 7376,
+          "digit": 4
+        },
+        {
+          "mnist_index": 47,
+          "digit": 2
+        },
+        {
+          "mnist_index": 9400,
+          "digit": 5
+        }
+      ],
+      "query": {
+        "mnist_index": 1941,
+        "digit": 7
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "other rotation + move",
+          "rot": -90,
+          "mirror": null,
+          "move": "right",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "rotate + move",
+          "rot": 90,
+          "mirror": null,
+          "move": "right",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "kind": "other rotation only",
+          "rot": -90,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "rotate only (move dropped)",
+          "rot": 90,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        }
+      ],
+      "answer": "B"
+    },
+    "RT03": {
+      "task": "rotation+translation",
+      "rule": {
+        "rot": -90,
+        "mirror": null,
+        "move": "right"
+      },
+      "demos": [
+        {
+          "mnist_index": 3580,
+          "digit": 7
+        },
+        {
+          "mnist_index": 957,
+          "digit": 3
+        },
+        {
+          "mnist_index": 5389,
+          "digit": 5
+        }
+      ],
+      "query": {
+        "mnist_index": 8832,
+        "digit": 4
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "opposite move only",
+          "rot": 0,
+          "mirror": null,
+          "move": "left",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "rotate + opposite move",
+          "rot": -90,
+          "mirror": null,
+          "move": "left",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "rotate + move",
+          "rot": -90,
+          "mirror": null,
+          "move": "right",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "kind": "move only (rotation dropped)",
+          "rot": 0,
+          "mirror": null,
+          "move": "right",
+          "correct": false
+        }
+      ],
+      "answer": "C"
+    },
+    "RT04": {
+      "task": "rotation+translation",
+      "rule": {
+        "rot": 90,
+        "mirror": null,
+        "move": "up"
+      },
+      "demos": [
+        {
+          "mnist_index": 4969,
+          "digit": 2
+        },
+        {
+          "mnist_index": 1222,
+          "digit": 4
+        },
+        {
+          "mnist_index": 6690,
+          "digit": 3
+        }
+      ],
+      "query": {
+        "mnist_index": 6986,
+        "digit": 7
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "other rotation + move",
+          "rot": -90,
+          "mirror": null,
+          "move": "up",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "other rotation only",
+          "rot": -90,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "rotate only (move dropped)",
+          "rot": 90,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "rotate + move",
+          "rot": 90,
+          "mirror": null,
+          "move": "up",
+          "correct": true
+        }
+      ],
+      "answer": "D"
+    },
+    "RT05": {
+      "task": "rotation+translation",
+      "rule": {
+        "rot": -90,
+        "mirror": null,
+        "move": "up"
+      },
+      "demos": [
+        {
+          "mnist_index": 1956,
+          "digit": 4
+        },
+        {
+          "mnist_index": 5024,
+          "digit": 2
+        },
+        {
+          "mnist_index": 6257,
+          "digit": 5
+        }
+      ],
+      "query": {
+        "mnist_index": 6335,
+        "digit": 7
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "opposite move only",
+          "rot": 0,
+          "mirror": null,
+          "move": "down",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "rotate + opposite move",
+          "rot": -90,
+          "mirror": null,
+          "move": "down",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "move only (rotation dropped)",
+          "rot": 0,
+          "mirror": null,
+          "move": "up",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "rotate + move",
+          "rot": -90,
+          "mirror": null,
+          "move": "up",
+          "correct": true
+        }
+      ],
+      "answer": "D"
+    },
+    "RT06": {
+      "task": "rotation+translation",
+      "rule": {
+        "rot": 90,
+        "mirror": null,
+        "move": "down"
+      },
+      "demos": [
+        {
+          "mnist_index": 8767,
+          "digit": 7
+        },
+        {
+          "mnist_index": 4108,
+          "digit": 5
+        },
+        {
+          "mnist_index": 9033,
+          "digit": 4
+        }
+      ],
+      "query": {
+        "mnist_index": 5538,
+        "digit": 3
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "other rotation + move",
+          "rot": -90,
+          "mirror": null,
+          "move": "down",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "rotate + move",
+          "rot": 90,
+          "mirror": null,
+          "move": "down",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "kind": "other rotation only",
+          "rot": -90,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "rotate only (move dropped)",
+          "rot": 90,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        }
+      ],
+      "answer": "B"
+    },
+    "RT07": {
+      "task": "rotation+translation",
+      "rule": {
+        "rot": -90,
+        "mirror": null,
+        "move": "down"
+      },
+      "demos": [
+        {
+          "mnist_index": 1737,
+          "digit": 5
+        },
+        {
+          "mnist_index": 2530,
+          "digit": 4
+        },
+        {
+          "mnist_index": 6519,
+          "digit": 2
+        }
+      ],
+      "query": {
+        "mnist_index": 6791,
+        "digit": 7
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "rotate + move",
+          "rot": -90,
+          "mirror": null,
+          "move": "down",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "kind": "opposite move only",
+          "rot": 0,
+          "mirror": null,
+          "move": "up",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "rotate + opposite move",
+          "rot": -90,
+          "mirror": null,
+          "move": "up",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "move only (rotation dropped)",
+          "rot": 0,
+          "mirror": null,
+          "move": "down",
+          "correct": false
+        }
+      ],
+      "answer": "A"
+    },
+    "RT08": {
+      "task": "rotation+translation",
+      "rule": {
+        "rot": 90,
+        "mirror": null,
+        "move": "left"
+      },
+      "demos": [
+        {
+          "mnist_index": 1509,
+          "digit": 4
+        },
+        {
+          "mnist_index": 2910,
+          "digit": 2
+        },
+        {
+          "mnist_index": 6537,
+          "digit": 5
+        }
+      ],
+      "query": {
+        "mnist_index": 2865,
+        "digit": 3
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "rotate only (move dropped)",
+          "rot": 90,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "other rotation only",
+          "rot": -90,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "rotate + move",
+          "rot": 90,
+          "mirror": null,
+          "move": "left",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "kind": "other rotation + move",
+          "rot": -90,
+          "mirror": null,
+          "move": "left",
+          "correct": false
+        }
+      ],
+      "answer": "C"
+    },
+    "RT09": {
+      "task": "rotation+translation",
+      "rule": {
+        "rot": -90,
+        "mirror": null,
+        "move": "left"
+      },
+      "demos": [
+        {
+          "mnist_index": 9576,
+          "digit": 7
+        },
+        {
+          "mnist_index": 7435,
+          "digit": 3
+        },
+        {
+          "mnist_index": 2670,
+          "digit": 5
+        }
+      ],
+      "query": {
+        "mnist_index": 888,
+        "digit": 2
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "opposite move only",
+          "rot": 0,
+          "mirror": null,
+          "move": "right",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "rotate + move",
+          "rot": -90,
+          "mirror": null,
+          "move": "left",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "kind": "rotate + opposite move",
+          "rot": -90,
+          "mirror": null,
+          "move": "right",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "move only (rotation dropped)",
+          "rot": 0,
+          "mirror": null,
+          "move": "left",
+          "correct": false
+        }
+      ],
+      "answer": "B"
+    },
+    "M00": {
+      "task": "mirror",
+      "rule": {
+        "rot": 0,
+        "mirror": "h",
+        "move": null
+      },
+      "demos": [
+        {
+          "mnist_index": 6871,
+          "digit": 7
+        },
+        {
+          "mnist_index": 1406,
+          "digit": 5
+        },
+        {
+          "mnist_index": 4894,
+          "digit": 3
+        }
+      ],
+      "query": {
+        "mnist_index": 1060,
+        "digit": 4
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "mirror top-bottom",
+          "rot": 0,
+          "mirror": "v",
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "mirror left-right",
+          "rot": 0,
+          "mirror": "h",
+          "move": null,
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "kind": "rotate 180",
+          "rot": 180,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "unchanged",
+          "rot": 0,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        }
+      ],
+      "answer": "B"
+    },
+    "M01": {
+      "task": "mirror",
+      "rule": {
+        "rot": 0,
+        "mirror": "h",
+        "move": null
+      },
+      "demos": [
+        {
+          "mnist_index": 8412,
+          "digit": 5
+        },
+        {
+          "mnist_index": 3048,
+          "digit": 2
+        },
+        {
+          "mnist_index": 9332,
+          "digit": 3
+        }
+      ],
+      "query": {
+        "mnist_index": 1529,
+        "digit": 4
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "mirror top-bottom",
+          "rot": 0,
+          "mirror": "v",
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "rotate 180",
+          "rot": 180,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "unchanged",
+          "rot": 0,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "mirror left-right",
+          "rot": 0,
+          "mirror": "h",
+          "move": null,
+          "correct": true
+        }
+      ],
+      "answer": "D"
+    },
+    "M02": {
+      "task": "mirror",
+      "rule": {
+        "rot": 0,
+        "mirror": "h",
+        "move": null
+      },
+      "demos": [
+        {
+          "mnist_index": 4339,
+          "digit": 2
+        },
+        {
+          "mnist_index": 1216,
+          "digit": 7
+        },
+        {
+          "mnist_index": 4261,
+          "digit": 5
+        }
+      ],
+      "query": {
+        "mnist_index": 49,
+        "digit": 4
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "mirror left-right",
+          "rot": 0,
+          "mirror": "h",
+          "move": null,
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "kind": "unchanged",
+          "rot": 0,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "rotate 180",
+          "rot": 180,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "mirror top-bottom",
+          "rot": 0,
+          "mirror": "v",
+          "move": null,
+          "correct": false
+        }
+      ],
+      "answer": "A"
+    },
+    "M03": {
+      "task": "mirror",
+      "rule": {
+        "rot": 0,
+        "mirror": "h",
+        "move": null
+      },
+      "demos": [
+        {
+          "mnist_index": 4433,
+          "digit": 7
+        },
+        {
+          "mnist_index": 4223,
+          "digit": 4
+        },
+        {
+          "mnist_index": 815,
+          "digit": 3
+        }
+      ],
+      "query": {
+        "mnist_index": 4067,
+        "digit": 5
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "unchanged",
+          "rot": 0,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "rotate 180",
+          "rot": 180,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "mirror left-right",
+          "rot": 0,
+          "mirror": "h",
+          "move": null,
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "kind": "mirror top-bottom",
+          "rot": 0,
+          "mirror": "v",
+          "move": null,
+          "correct": false
+        }
+      ],
+      "answer": "C"
+    },
+    "M04": {
+      "task": "mirror",
+      "rule": {
+        "rot": 0,
+        "mirror": "h",
+        "move": null
+      },
+      "demos": [
+        {
+          "mnist_index": 7230,
+          "digit": 7
+        },
+        {
+          "mnist_index": 1098,
+          "digit": 3
+        },
+        {
+          "mnist_index": 711,
+          "digit": 5
+        }
+      ],
+      "query": {
+        "mnist_index": 512,
+        "digit": 2
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "mirror top-bottom",
+          "rot": 0,
+          "mirror": "v",
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "mirror left-right",
+          "rot": 0,
+          "mirror": "h",
+          "move": null,
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "kind": "rotate 180",
+          "rot": 180,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "unchanged",
+          "rot": 0,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        }
+      ],
+      "answer": "B"
+    },
+    "M05": {
+      "task": "mirror",
+      "rule": {
+        "rot": 0,
+        "mirror": "h",
+        "move": null
+      },
+      "demos": [
+        {
+          "mnist_index": 2555,
+          "digit": 3
+        },
+        {
+          "mnist_index": 4113,
+          "digit": 2
+        },
+        {
+          "mnist_index": 853,
+          "digit": 7
+        }
+      ],
+      "query": {
+        "mnist_index": 9906,
+        "digit": 4
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "rotate 180",
+          "rot": 180,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "unchanged",
+          "rot": 0,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "mirror left-right",
+          "rot": 0,
+          "mirror": "h",
+          "move": null,
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "kind": "mirror top-bottom",
+          "rot": 0,
+          "mirror": "v",
+          "move": null,
+          "correct": false
+        }
+      ],
+      "answer": "C"
+    },
+    "M06": {
+      "task": "mirror",
+      "rule": {
+        "rot": 0,
+        "mirror": "h",
+        "move": null
+      },
+      "demos": [
+        {
+          "mnist_index": 7100,
+          "digit": 2
+        },
+        {
+          "mnist_index": 5623,
+          "digit": 3
+        },
+        {
+          "mnist_index": 9465,
+          "digit": 5
+        }
+      ],
+      "query": {
+        "mnist_index": 1357,
+        "digit": 4
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "unchanged",
+          "rot": 0,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "rotate 180",
+          "rot": 180,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "mirror top-bottom",
+          "rot": 0,
+          "mirror": "v",
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "mirror left-right",
+          "rot": 0,
+          "mirror": "h",
+          "move": null,
+          "correct": true
+        }
+      ],
+      "answer": "D"
+    },
+    "M07": {
+      "task": "mirror",
+      "rule": {
+        "rot": 0,
+        "mirror": "h",
+        "move": null
+      },
+      "demos": [
+        {
+          "mnist_index": 8916,
+          "digit": 3
+        },
+        {
+          "mnist_index": 5874,
+          "digit": 5
+        },
+        {
+          "mnist_index": 5063,
+          "digit": 4
+        }
+      ],
+      "query": {
+        "mnist_index": 6471,
+        "digit": 7
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "mirror left-right",
+          "rot": 0,
+          "mirror": "h",
+          "move": null,
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "kind": "mirror top-bottom",
+          "rot": 0,
+          "mirror": "v",
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "unchanged",
+          "rot": 0,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "rotate 180",
+          "rot": 180,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        }
+      ],
+      "answer": "A"
+    },
+    "M08": {
+      "task": "mirror",
+      "rule": {
+        "rot": 0,
+        "mirror": "h",
+        "move": null
+      },
+      "demos": [
+        {
+          "mnist_index": 7207,
+          "digit": 3
+        },
+        {
+          "mnist_index": 6364,
+          "digit": 7
+        },
+        {
+          "mnist_index": 6311,
+          "digit": 2
+        }
+      ],
+      "query": {
+        "mnist_index": 356,
+        "digit": 5
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "rotate 180",
+          "rot": 180,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "mirror left-right",
+          "rot": 0,
+          "mirror": "h",
+          "move": null,
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "kind": "mirror top-bottom",
+          "rot": 0,
+          "mirror": "v",
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "unchanged",
+          "rot": 0,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        }
+      ],
+      "answer": "B"
+    },
+    "M09": {
+      "task": "mirror",
+      "rule": {
+        "rot": 0,
+        "mirror": "h",
+        "move": null
+      },
+      "demos": [
+        {
+          "mnist_index": 7391,
+          "digit": 4
+        },
+        {
+          "mnist_index": 7211,
+          "digit": 3
+        },
+        {
+          "mnist_index": 9268,
+          "digit": 5
+        }
+      ],
+      "query": {
+        "mnist_index": 9451,
+        "digit": 7
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "mirror left-right",
+          "rot": 0,
+          "mirror": "h",
+          "move": null,
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "kind": "rotate 180",
+          "rot": 180,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "unchanged",
+          "rot": 0,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "mirror top-bottom",
+          "rot": 0,
+          "mirror": "v",
+          "move": null,
+          "correct": false
+        }
+      ],
+      "answer": "A"
+    },
+    "RM00": {
+      "task": "rotation+mirror",
+      "rule": {
+        "rot": 90,
+        "mirror": "h",
+        "move": null
+      },
+      "demos": [
+        {
+          "mnist_index": 3551,
+          "digit": 4
+        },
+        {
+          "mnist_index": 5185,
+          "digit": 3
+        },
+        {
+          "mnist_index": 7492,
+          "digit": 2
+        }
+      ],
+      "query": {
+        "mnist_index": 5964,
+        "digit": 5
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "other rotation then mirror (= mirror first: wrong order)",
+          "rot": -90,
+          "mirror": "h",
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "rotate only (mirror dropped)",
+          "rot": 90,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "other rotation only",
+          "rot": -90,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "rotate then mirror",
+          "rot": 90,
+          "mirror": "h",
+          "move": null,
+          "correct": true
+        }
+      ],
+      "answer": "D"
+    },
+    "RM01": {
+      "task": "rotation+mirror",
+      "rule": {
+        "rot": -90,
+        "mirror": "h",
+        "move": null
+      },
+      "demos": [
+        {
+          "mnist_index": 8608,
+          "digit": 7
+        },
+        {
+          "mnist_index": 4100,
+          "digit": 2
+        },
+        {
+          "mnist_index": 2806,
+          "digit": 4
+        }
+      ],
+      "query": {
+        "mnist_index": 6028,
+        "digit": 5
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "rotate then top-bottom mirror",
+          "rot": -90,
+          "mirror": "v",
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "rotate then mirror",
+          "rot": -90,
+          "mirror": "h",
+          "move": null,
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "kind": "mirror only (rotation dropped)",
+          "rot": 0,
+          "mirror": "h",
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "top-bottom mirror only",
+          "rot": 0,
+          "mirror": "v",
+          "move": null,
+          "correct": false
+        }
+      ],
+      "answer": "B"
+    },
+    "RM02": {
+      "task": "rotation+mirror",
+      "rule": {
+        "rot": 90,
+        "mirror": "h",
+        "move": null
+      },
+      "demos": [
+        {
+          "mnist_index": 9729,
+          "digit": 5
+        },
+        {
+          "mnist_index": 410,
+          "digit": 7
+        },
+        {
+          "mnist_index": 6738,
+          "digit": 4
+        }
+      ],
+      "query": {
+        "mnist_index": 1,
+        "digit": 2
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "rotate then mirror",
+          "rot": 90,
+          "mirror": "h",
+          "move": null,
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "kind": "other rotation then mirror (= mirror first: wrong order)",
+          "rot": -90,
+          "mirror": "h",
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "rotate only (mirror dropped)",
+          "rot": 90,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "other rotation only",
+          "rot": -90,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        }
+      ],
+      "answer": "A"
+    },
+    "RM03": {
+      "task": "rotation+mirror",
+      "rule": {
+        "rot": -90,
+        "mirror": "h",
+        "move": null
+      },
+      "demos": [
+        {
+          "mnist_index": 5047,
+          "digit": 4
+        },
+        {
+          "mnist_index": 5246,
+          "digit": 7
+        },
+        {
+          "mnist_index": 9561,
+          "digit": 3
+        }
+      ],
+      "query": {
+        "mnist_index": 5931,
+        "digit": 2
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "rotate then top-bottom mirror",
+          "rot": -90,
+          "mirror": "v",
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "top-bottom mirror only",
+          "rot": 0,
+          "mirror": "v",
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "rotate then mirror",
+          "rot": -90,
+          "mirror": "h",
+          "move": null,
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "kind": "mirror only (rotation dropped)",
+          "rot": 0,
+          "mirror": "h",
+          "move": null,
+          "correct": false
+        }
+      ],
+      "answer": "C"
+    },
+    "RM04": {
+      "task": "rotation+mirror",
+      "rule": {
+        "rot": 90,
+        "mirror": "h",
+        "move": null
+      },
+      "demos": [
+        {
+          "mnist_index": 2668,
+          "digit": 5
+        },
+        {
+          "mnist_index": 5615,
+          "digit": 2
+        },
+        {
+          "mnist_index": 6724,
+          "digit": 7
+        }
+      ],
+      "query": {
+        "mnist_index": 519,
+        "digit": 4
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "other rotation only",
+          "rot": -90,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "rotate then mirror",
+          "rot": 90,
+          "mirror": "h",
+          "move": null,
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "kind": "other rotation then mirror (= mirror first: wrong order)",
+          "rot": -90,
+          "mirror": "h",
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "rotate only (mirror dropped)",
+          "rot": 90,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        }
+      ],
+      "answer": "B"
+    },
+    "RM05": {
+      "task": "rotation+mirror",
+      "rule": {
+        "rot": -90,
+        "mirror": "h",
+        "move": null
+      },
+      "demos": [
+        {
+          "mnist_index": 4263,
+          "digit": 5
+        },
+        {
+          "mnist_index": 9048,
+          "digit": 2
+        },
+        {
+          "mnist_index": 425,
+          "digit": 4
+        }
+      ],
+      "query": {
+        "mnist_index": 958,
+        "digit": 3
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "top-bottom mirror only",
+          "rot": 0,
+          "mirror": "v",
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "rotate then top-bottom mirror",
+          "rot": -90,
+          "mirror": "v",
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "rotate then mirror",
+          "rot": -90,
+          "mirror": "h",
+          "move": null,
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "kind": "mirror only (rotation dropped)",
+          "rot": 0,
+          "mirror": "h",
+          "move": null,
+          "correct": false
+        }
+      ],
+      "answer": "C"
+    },
+    "RM06": {
+      "task": "rotation+mirror",
+      "rule": {
+        "rot": 90,
+        "mirror": "h",
+        "move": null
+      },
+      "demos": [
+        {
+          "mnist_index": 6340,
+          "digit": 2
+        },
+        {
+          "mnist_index": 2104,
+          "digit": 7
+        },
+        {
+          "mnist_index": 7169,
+          "digit": 4
+        }
+      ],
+      "query": {
+        "mnist_index": 6165,
+        "digit": 5
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "rotate only (mirror dropped)",
+          "rot": 90,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "other rotation then mirror (= mirror first: wrong order)",
+          "rot": -90,
+          "mirror": "h",
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "other rotation only",
+          "rot": -90,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "rotate then mirror",
+          "rot": 90,
+          "mirror": "h",
+          "move": null,
+          "correct": true
+        }
+      ],
+      "answer": "D"
+    },
+    "RM07": {
+      "task": "rotation+mirror",
+      "rule": {
+        "rot": -90,
+        "mirror": "h",
+        "move": null
+      },
+      "demos": [
+        {
+          "mnist_index": 8952,
+          "digit": 3
+        },
+        {
+          "mnist_index": 674,
+          "digit": 5
+        },
+        {
+          "mnist_index": 9384,
+          "digit": 7
+        }
+      ],
+      "query": {
+        "mnist_index": 6581,
+        "digit": 2
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "mirror only (rotation dropped)",
+          "rot": 0,
+          "mirror": "h",
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "rotate then mirror",
+          "rot": -90,
+          "mirror": "h",
+          "move": null,
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "kind": "rotate then top-bottom mirror",
+          "rot": -90,
+          "mirror": "v",
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "top-bottom mirror only",
+          "rot": 0,
+          "mirror": "v",
+          "move": null,
+          "correct": false
+        }
+      ],
+      "answer": "B"
+    },
+    "RM08": {
+      "task": "rotation+mirror",
+      "rule": {
+        "rot": 90,
+        "mirror": "h",
+        "move": null
+      },
+      "demos": [
+        {
+          "mnist_index": 5906,
+          "digit": 7
+        },
+        {
+          "mnist_index": 9541,
+          "digit": 4
+        },
+        {
+          "mnist_index": 2296,
+          "digit": 2
+        }
+      ],
+      "query": {
+        "mnist_index": 5329,
+        "digit": 3
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "rotate then mirror",
+          "rot": 90,
+          "mirror": "h",
+          "move": null,
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "kind": "other rotation then mirror (= mirror first: wrong order)",
+          "rot": -90,
+          "mirror": "h",
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "other rotation only",
+          "rot": -90,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "rotate only (mirror dropped)",
+          "rot": 90,
+          "mirror": null,
+          "move": null,
+          "correct": false
+        }
+      ],
+      "answer": "A"
+    },
+    "RM09": {
+      "task": "rotation+mirror",
+      "rule": {
+        "rot": -90,
+        "mirror": "h",
+        "move": null
+      },
+      "demos": [
+        {
+          "mnist_index": 5170,
+          "digit": 5
+        },
+        {
+          "mnist_index": 7189,
+          "digit": 7
+        },
+        {
+          "mnist_index": 8060,
+          "digit": 3
+        }
+      ],
+      "query": {
+        "mnist_index": 1365,
+        "digit": 2
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "rotate then mirror",
+          "rot": -90,
+          "mirror": "h",
+          "move": null,
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "kind": "mirror only (rotation dropped)",
+          "rot": 0,
+          "mirror": "h",
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "top-bottom mirror only",
+          "rot": 0,
+          "mirror": "v",
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "rotate then top-bottom mirror",
+          "rot": -90,
+          "mirror": "v",
+          "move": null,
+          "correct": false
+        }
+      ],
+      "answer": "A"
+    },
+    "TM00": {
+      "task": "translation+mirror",
+      "rule": {
+        "rot": 0,
+        "mirror": "h",
+        "move": "left"
+      },
+      "demos": [
+        {
+          "mnist_index": 2268,
+          "digit": 7
+        },
+        {
+          "mnist_index": 1670,
+          "digit": 5
+        },
+        {
+          "mnist_index": 4265,
+          "digit": 4
+        }
+      ],
+      "query": {
+        "mnist_index": 9059,
+        "digit": 3
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "mirror + opposite move",
+          "rot": 0,
+          "mirror": "h",
+          "move": "right",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "move only (mirror dropped)",
+          "rot": 0,
+          "mirror": null,
+          "move": "left",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "opposite move only",
+          "rot": 0,
+          "mirror": null,
+          "move": "right",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "mirror + move",
+          "rot": 0,
+          "mirror": "h",
+          "move": "left",
+          "correct": true
+        }
+      ],
+      "answer": "D"
+    },
+    "TM01": {
+      "task": "translation+mirror",
+      "rule": {
+        "rot": 0,
+        "mirror": "h",
+        "move": "left"
+      },
+      "demos": [
+        {
+          "mnist_index": 1842,
+          "digit": 2
+        },
+        {
+          "mnist_index": 8391,
+          "digit": 7
+        },
+        {
+          "mnist_index": 7893,
+          "digit": 3
+        }
+      ],
+      "query": {
+        "mnist_index": 1810,
+        "digit": 5
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "top-bottom mirror + move",
+          "rot": 0,
+          "mirror": "v",
+          "move": "left",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "mirror only (move dropped)",
+          "rot": 0,
+          "mirror": "h",
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "mirror + move",
+          "rot": 0,
+          "mirror": "h",
+          "move": "left",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "kind": "top-bottom mirror only",
+          "rot": 0,
+          "mirror": "v",
+          "move": null,
+          "correct": false
+        }
+      ],
+      "answer": "C"
+    },
+    "TM02": {
+      "task": "translation+mirror",
+      "rule": {
+        "rot": 0,
+        "mirror": "h",
+        "move": "right"
+      },
+      "demos": [
+        {
+          "mnist_index": 319,
+          "digit": 5
+        },
+        {
+          "mnist_index": 9909,
+          "digit": 7
+        },
+        {
+          "mnist_index": 9565,
+          "digit": 4
+        }
+      ],
+      "query": {
+        "mnist_index": 8785,
+        "digit": 3
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "mirror + opposite move",
+          "rot": 0,
+          "mirror": "h",
+          "move": "left",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "mirror + move",
+          "rot": 0,
+          "mirror": "h",
+          "move": "right",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "kind": "opposite move only",
+          "rot": 0,
+          "mirror": null,
+          "move": "left",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "move only (mirror dropped)",
+          "rot": 0,
+          "mirror": null,
+          "move": "right",
+          "correct": false
+        }
+      ],
+      "answer": "B"
+    },
+    "TM03": {
+      "task": "translation+mirror",
+      "rule": {
+        "rot": 0,
+        "mirror": "h",
+        "move": "right"
+      },
+      "demos": [
+        {
+          "mnist_index": 7022,
+          "digit": 2
+        },
+        {
+          "mnist_index": 7085,
+          "digit": 4
+        },
+        {
+          "mnist_index": 636,
+          "digit": 7
+        }
+      ],
+      "query": {
+        "mnist_index": 3855,
+        "digit": 5
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "top-bottom mirror only",
+          "rot": 0,
+          "mirror": "v",
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "mirror + move",
+          "rot": 0,
+          "mirror": "h",
+          "move": "right",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "kind": "mirror only (move dropped)",
+          "rot": 0,
+          "mirror": "h",
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "top-bottom mirror + move",
+          "rot": 0,
+          "mirror": "v",
+          "move": "right",
+          "correct": false
+        }
+      ],
+      "answer": "B"
+    },
+    "TM04": {
+      "task": "translation+mirror",
+      "rule": {
+        "rot": 0,
+        "mirror": "h",
+        "move": "up"
+      },
+      "demos": [
+        {
+          "mnist_index": 2729,
+          "digit": 2
+        },
+        {
+          "mnist_index": 2032,
+          "digit": 3
+        },
+        {
+          "mnist_index": 45,
+          "digit": 5
+        }
+      ],
+      "query": {
+        "mnist_index": 4083,
+        "digit": 7
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "move only (mirror dropped)",
+          "rot": 0,
+          "mirror": null,
+          "move": "up",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "mirror + opposite move",
+          "rot": 0,
+          "mirror": "h",
+          "move": "down",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "mirror + move",
+          "rot": 0,
+          "mirror": "h",
+          "move": "up",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "kind": "opposite move only",
+          "rot": 0,
+          "mirror": null,
+          "move": "down",
+          "correct": false
+        }
+      ],
+      "answer": "C"
+    },
+    "TM05": {
+      "task": "translation+mirror",
+      "rule": {
+        "rot": 0,
+        "mirror": "h",
+        "move": "up"
+      },
+      "demos": [
+        {
+          "mnist_index": 4510,
+          "digit": 2
+        },
+        {
+          "mnist_index": 8898,
+          "digit": 4
+        },
+        {
+          "mnist_index": 1442,
+          "digit": 3
+        }
+      ],
+      "query": {
+        "mnist_index": 3643,
+        "digit": 7
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "top-bottom mirror only",
+          "rot": 0,
+          "mirror": "v",
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "mirror + move",
+          "rot": 0,
+          "mirror": "h",
+          "move": "up",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "kind": "mirror only (move dropped)",
+          "rot": 0,
+          "mirror": "h",
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "top-bottom mirror + move",
+          "rot": 0,
+          "mirror": "v",
+          "move": "up",
+          "correct": false
+        }
+      ],
+      "answer": "B"
+    },
+    "TM06": {
+      "task": "translation+mirror",
+      "rule": {
+        "rot": 0,
+        "mirror": "h",
+        "move": "down"
+      },
+      "demos": [
+        {
+          "mnist_index": 1471,
+          "digit": 5
+        },
+        {
+          "mnist_index": 210,
+          "digit": 4
+        },
+        {
+          "mnist_index": 4142,
+          "digit": 7
+        }
+      ],
+      "query": {
+        "mnist_index": 3548,
+        "digit": 3
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "mirror + move",
+          "rot": 0,
+          "mirror": "h",
+          "move": "down",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "kind": "mirror + opposite move",
+          "rot": 0,
+          "mirror": "h",
+          "move": "up",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "opposite move only",
+          "rot": 0,
+          "mirror": null,
+          "move": "up",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "move only (mirror dropped)",
+          "rot": 0,
+          "mirror": null,
+          "move": "down",
+          "correct": false
+        }
+      ],
+      "answer": "A"
+    },
+    "TM07": {
+      "task": "translation+mirror",
+      "rule": {
+        "rot": 0,
+        "mirror": "h",
+        "move": "down"
+      },
+      "demos": [
+        {
+          "mnist_index": 2890,
+          "digit": 7
+        },
+        {
+          "mnist_index": 9871,
+          "digit": 4
+        },
+        {
+          "mnist_index": 2390,
+          "digit": 2
+        }
+      ],
+      "query": {
+        "mnist_index": 8206,
+        "digit": 3
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "mirror + move",
+          "rot": 0,
+          "mirror": "h",
+          "move": "down",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "kind": "top-bottom mirror only",
+          "rot": 0,
+          "mirror": "v",
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "top-bottom mirror + move",
+          "rot": 0,
+          "mirror": "v",
+          "move": "down",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "mirror only (move dropped)",
+          "rot": 0,
+          "mirror": "h",
+          "move": null,
+          "correct": false
+        }
+      ],
+      "answer": "A"
+    },
+    "TM08": {
+      "task": "translation+mirror",
+      "rule": {
+        "rot": 0,
+        "mirror": "h",
+        "move": "left"
+      },
+      "demos": [
+        {
+          "mnist_index": 5858,
+          "digit": 7
+        },
+        {
+          "mnist_index": 3717,
+          "digit": 3
+        },
+        {
+          "mnist_index": 8245,
+          "digit": 2
+        }
+      ],
+      "query": {
+        "mnist_index": 6812,
+        "digit": 4
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "mirror + move",
+          "rot": 0,
+          "mirror": "h",
+          "move": "left",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "kind": "move only (mirror dropped)",
+          "rot": 0,
+          "mirror": null,
+          "move": "left",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "opposite move only",
+          "rot": 0,
+          "mirror": null,
+          "move": "right",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "mirror + opposite move",
+          "rot": 0,
+          "mirror": "h",
+          "move": "right",
+          "correct": false
+        }
+      ],
+      "answer": "A"
+    },
+    "TM09": {
+      "task": "translation+mirror",
+      "rule": {
+        "rot": 0,
+        "mirror": "h",
+        "move": "left"
+      },
+      "demos": [
+        {
+          "mnist_index": 1498,
+          "digit": 7
+        },
+        {
+          "mnist_index": 2475,
+          "digit": 2
+        },
+        {
+          "mnist_index": 4277,
+          "digit": 3
+        }
+      ],
+      "query": {
+        "mnist_index": 3321,
+        "digit": 5
+      },
+      "candidates": [
+        {
+          "letter": "A",
+          "kind": "mirror only (move dropped)",
+          "rot": 0,
+          "mirror": "h",
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "kind": "top-bottom mirror + move",
+          "rot": 0,
+          "mirror": "v",
+          "move": "left",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "kind": "top-bottom mirror only",
+          "rot": 0,
+          "mirror": "v",
+          "move": null,
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "kind": "mirror + move",
+          "rot": 0,
+          "mirror": "h",
+          "move": "left",
+          "correct": true
+        }
+      ],
+      "answer": "D"
+    }
+  }
+}
