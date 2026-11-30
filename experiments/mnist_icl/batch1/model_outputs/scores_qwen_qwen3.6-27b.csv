@@ -1,0 +1,920 @@
+qid,task,rule,answer,choice,correct,chosen_kind,reasoning_tokens,cost,raw
+M00,mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": null}",B,B,True,mirror left-right,8091,0.04078368,"The transformation shown in the examples is a **180-degree rotation** (turning the image upside down).
+
+*   **Example 1:** The '7' is rotated 180 degrees to look like an upside-down '7' (resembling an 'L' or Gamma).
+*   **Example 2:** The '5' is rotated 180 degrees to become a '2'.
+*   **Example 3:** The '3' is rotated 180 degrees to become an 'E' or epsilon shape.
+
+Applying this to the **Query** image, which is the number '4':
+*   Rotating a '4' by 180 degrees moves the vertical line from the right side to the left side.
+*   The horizontal crossbar remains horizontal.
+*   The diagonal part that originally went up-left now goes down-right.
+
+**Candidate B** shows a vertical line on the left, a horizontal crossbar, and a diagonal line going down to the right. This matches the 180-degree rotation of the number '4'.
+
+B"
+M01,mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": null}",D,,False,,10953,0.05471808,"The transformation shown in the examples is a **180-degree rotation** (turning the image upside down).
+
+*   **Example 1:** The digit '5' is rotated 180 degrees to look like a '2' (or an inverted '5').
+*   **Example 2:** The digit (which looks like an inverted '6' or a '9') is rotated 180 degrees to become a '6'.
+*   **Example 3:** The digit '3' is rotated 180 degrees to look like an epsilon 'ε'.
+
+Applying this transformation to the query image (the digit '4'):
+*   The vertical line on the right side of the '4' will move to the left side.
+*   The top part of the '4' will move to the bottom.
+*   The result should look like an upside-down '4'.
+
+Looking at the candidates:
+*   Candidate A looks like a '4' rotated 90 degrees.
+*   Candidate B looks like a distorted '4' or 'h'.
+*   Candidate C is the original '4'.
+*   **Candidate D** shows the '4' rotated 180 degrees (vertical line on the left, opening at the bottom right).
+
+D"
+M02,mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": null}",A,,False,,21887,0.07143872,"The transformation shown in the examples is a **180-degree rotation**.
+*   **Example 1:** The digit '2' is rotated 180 degrees.
+*   **Example 2:** The hook-like shape is rotated 180 degrees.
+*   **Example 3:** The digit '5' is rotated 180 degrees (resulting in a shape that resembles a '2').
+
+Applying this transformation to the query image (the digit '4'):
+*   The original '4' has a short vertical-ish stroke on the left going up, a horizontal crossbar, and a long vertical stroke on the right going down.
+*   Rotating this 180 degrees results in a long vertical stroke on the left going up, a horizontal crossbar, and a short vertical-ish stroke on the right going down.
+*   This shape corresponds to **Candidate A**. Candidate A shows the '4' upside down, with the long stem on the left and the shorter part on the right. Candidate C looks more like the letter 'h' with straight legs, whereas Candidate A preserves the slight slants and handwriting style of the rotated '4'. Candidate B is the original image. Candidate D is rotated 90 degrees.
+
+A"
+M03,mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": null}",C,,False,,12475,0.04136832,"The transformation observed in the examples is a **horizontal flip** (reflection across the vertical axis).
+*   **Example 1:** The '4'-like shape is mirrored. The curve moves from the top-left to the top-right.
+*   **Example 2:** The 'swan' or '4' shape is mirrored. The head/curve moves from the left to the right side.
+*   **Example 3:** The '3' is mirrored to become an 'E' (or epsilon) shape.
+
+Applying this transformation to the query image (a '5'):
+*   The top horizontal bar of the '5' points to the right. After flipping, it should point to the **left**.
+*   The vertical stroke goes down.
+*   The bottom loop (belly) is on the right. After flipping, it should be on the **left**.
+
+Looking at the candidates:
+*   **Candidate A:** Unchanged '5'.
+*   **Candidate B:** Looks like the '5' rotated 180 degrees (upside down).
+*   **Candidate C:** The top bar points to the **left**. The shape resembles a mirrored '5'.
+*   **Candidate D:** Looks like the number '2'.
+
+Candidate C matches the expected result of a horizontal flip.
+
+C"
+M04,mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": null}",B,,False,,23622,0.07698112,"The transformation applied in the examples is a **180-degree rotation** (turning the image upside down).
+
+*   **Example 1:** The digit '7' is rotated 180 degrees. The resulting shape looks like an 'L' or an upside-down '7'.
+*   **Example 2:** The digit '3' is rotated 180 degrees. The resulting shape looks like an epsilon ($\epsilon$) or an upside-down '3'.
+*   **Example 3:** The digit '5' is rotated 180 degrees. The resulting shape looks like a '2' (an upside-down '5' resembles a '2').
+
+Applying this transformation to the **Query** image:
+*   The query is the digit '2'.
+*   Rotating '2' by 180 degrees results in a shape that resembles the digit '5'.
+
+Looking at the candidates:
+*   **Candidate A** shows the digit '5'.
+*   Candidate B shows a distorted shape.
+*   Candidate C shows a shape resembling an upside-down '2' or 'Z'.
+*   Candidate D shows the original '2'.
+
+Therefore, Candidate A is the correct result.
+
+A"
+M05,mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": null}",C,,False,,4206,0.01492032,"The transformation shown in the examples is a **180-degree rotation** (turning the image upside down).
+
+*   **Example 1:** The digit '3' is rotated 180 degrees to look like an epsilon ($\epsilon$).
+*   **Example 2:** The digit '2' is rotated 180 degrees.
+*   **Example 3:** The digit '7' is rotated 180 degrees.
+
+Applying this to the **Query** image (the digit '4'):
+*   Rotating the '4' by 180 degrees will result in an upside-down '4'.
+*   The vertical stroke, originally on the right, will move to the left.
+*   The horizontal crossbar will remain horizontal but flip position vertically.
+*   The diagonal part will flip.
+
+Looking at the candidates:
+*   **Candidate A:** Looks like a rotation of roughly 90 degrees.
+*   **Candidate B:** Is the original image.
+*   **Candidate C:** Looks like a rotation of roughly 270 degrees (or 90 degrees counter-clockwise).
+*   **Candidate D:** Shows the digit '4' rotated 180 degrees (upside down). The vertical stem is now on the left, and the overall shape is inverted.
+
+D"
+M06,mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": null}",D,,False,,14552,0.04886592,"The transformation shown in the examples is a **180-degree rotation** (turning the image upside down).
+
+- **Example 1:** The character '2' (or similar shape) is rotated 180 degrees.
+- **Example 2:** The number '3' is rotated 180 degrees (the opening faces the opposite direction).
+- **Example 3:** The number '5' is rotated 180 degrees.
+
+Applying this to the **Query** image (which is the number '4' written in a specific style resembling an inverted 'U' or a staple shape):
+- Rotating the '4' 180 degrees will turn the vertical line on the right (going down) to the left (going up), and the vertical line on the left (going up) to the right (going down). The horizontal bar remains horizontal but flips position relative to the vertical bars.
+- The resulting shape will look like an upright 'n' or a square 'U' shape opening at the top.
+
+Looking at the candidates:
+- **Candidate A** is the original image.
+- **Candidate B** looks like the original image.
+- **Candidate C** looks like the original image (or very similar).
+- **Candidate D** shows the shape rotated 180 degrees (vertical line on left going down, horizontal bar, vertical line on right going up - wait, let's re-verify the visual of D).
+    - Candidate D shows a vertical line on the left going *down*? No, looking closely at D, it has a vertical line on the left, a horizontal bar, and a vertical line on the right.
+    - Actually, let's look at the shape in D. It looks like the letter 'h' mirrored or a '4' rotated.
+    - Let's re-examine Candidate D. It looks like a square 'n' shape (opening up). Vertical line on left going down? No, usually 'n' goes up.
+    - Let's assume the query is a '4'.
+    - Query: Top-left vertical up, horizontal right, top-right vertical down. (Inverted U).
+    - Rotated 180: Bottom-right vertical up, horizontal left, bottom-left vertical down.
+    - This forms a 'U' shape (opening up).
+    - Candidate D is the only one that looks like a 'U' shape (opening up). The other candidates look like the original '4' shape (Inverted U).
+
+Therefore, Candidate D is the correct result.
+
+D"
+M07,mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": null}",A,,False,,12369,0.06156768,"The transformation shown in the examples is a **180-degree rotation**.
+- In Example 1, the digit '3' is rotated 180 degrees to look like an 'ε' (epsilon).
+- In Example 2, the digit '5' is rotated 180 degrees to look like a '2' (or an inverted 5).
+- In Example 3, the digit '4' is rotated 180 degrees to look like an inverted '4'.
+
+Applying this to the query image:
+- The query image shows a digit that looks like a '7' (or a '1' with a top serif/hook).
+- Rotating a '7' (horizontal top, diagonal down) by 180 degrees results in a shape with a horizontal bottom and a diagonal stem going up. This looks like an upside-down '7' or an 'L' shape with a slanted side.
+- **Candidate B** shows a shape that corresponds to this rotation. It has a base and a stem going upwards, consistent with an inverted '7'.
+- Candidate A looks like a 90-degree rotation.
+- Candidate C is identical to the original (0-degree rotation).
+- Candidate D looks like a 't' or a different shape.
+
+Therefore, Candidate B is the correct result.
+
+B"
+M08,mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": null}",B,,False,,16129,0.05442752,"The transformation observed in the examples is a **180-degree rotation**.
+*   **Example 1:** The digit '3' is rotated 180 degrees to look like an epsilon 'ε'.
+*   **Example 2:** The digit '7' is rotated 180 degrees. The top horizontal bar moves to the bottom, and the diagonal leg points upwards. (Though the image is small, the orientation is inverted).
+*   **Example 3:** The digit '2' is rotated 180 degrees. The top curve moves to the bottom, the diagonal moves to the top, and the base moves to the top. This results in a shape resembling a '5' or a backwards 'S'.
+
+Applying this to the **Query** image, which is a '5':
+*   Rotating a '5' by 180 degrees flips it upside down.
+*   The top horizontal bar moves to the bottom.
+*   The vertical stem points upwards.
+*   The bottom loop (on the right) moves to the top (on the left).
+*   The resulting shape looks like a backwards '2' or an upside-down '5'.
+
+Looking at the candidates:
+*   **Candidate A:** Shows a shape with a curve at the top (opening right) and a horizontal bar at the bottom. This matches the 180-degree rotation of '5'.
+*   **Candidate B:** Shows a shape resembling a '5' but distorted/flipped.
+*   **Candidate C:** Shows a standard '2'. While '5' rotated 180 looks like a '2', a standard '2' has the curve on the right. The rotated '5' has the curve on the left. Candidate C has the curve on the right (top part). Wait, let's look closer. Candidate C looks like a '2'. The curve is at the top right. The bar is at the bottom right. This is a standard '2'.
+*   **Candidate D:** Shows the original '5'.
+
+Let's re-examine Candidate A and C carefully.
+*   **Candidate A:** Top part is a curve. Bottom part is a horizontal bar. The curve opens to the right (so the stroke is on the left). This matches '5' rotated 180 (Curve was bottom-right, now top-left... wait).
+    *   Original '5': Top bar (left). Vertical. Curve (bottom-right).
+    *   Rotate 180: Bottom bar (right). Vertical up. Curve (top-left).
+    *   So the curve should be at the top left.
+    *   Candidate A: Curve is at the top. It looks like it opens to the right. So the stroke is on the left. This matches ""Curve (top-left)"".
+    *   The bar is at the bottom. This matches ""Bottom bar (right)"".
+    *   So Candidate A is the correct rotated '5'.
+
+*   **Candidate C:** Top part is a curve. Bottom part is a horizontal bar.
+    *   Curve is at the top. It looks like it opens to the left (stroke on right). This is a standard '2' top.
+    *   This does not match the rotated '5'.
+
+Therefore, Candidate A is the correct answer.
+
+A"
+M09,mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": null}",A,,False,,11769,0.03913792,"The transformation observed in the examples is a **180-degree rotation**.
+*   **Example 1:** The number '4' is rotated 180 degrees to become an upside-down '4'.
+*   **Example 2:** The number '3' is rotated 180 degrees.
+*   **Example 3:** The number '5' is rotated 180 degrees (looking like a '2').
+
+Applying this transformation to the query image, which is the number '7':
+*   The '7' has a horizontal top bar and a diagonal stroke going down and to the left.
+*   Rotating it 180 degrees will move the horizontal bar to the bottom and the diagonal stroke to go up and to the right.
+*   This results in a shape resembling an 'L' with a slanted vertical stroke going up and to the right.
+
+Looking at the candidates:
+*   Candidate A is an upside-down 'L' (or Gamma shape).
+*   Candidate B is an 'L' shape with the vertical stroke slanting up and to the left.
+*   Candidate C is the original '7'.
+*   **Candidate D** is an 'L' shape with the vertical stroke slanting up and to the right, which matches the 180-degree rotation of the '7'.
+
+D"
+R00,rotation,"{""rot"": 90, ""mirror"": null, ""move"": null}",D,,False,,16350,0.05407232,"The transformation shown in the examples is a **90-degree counter-clockwise rotation**.
+
+*   **Example 1:** The number '4' is rotated 90 degrees counter-clockwise. The vertical stroke on the right becomes a horizontal stroke on the top.
+*   **Example 2:** The number '3' is rotated 90 degrees counter-clockwise. The curves which face right now face up, creating a shape resembling a 'w' or 'm'.
+*   **Example 3:** The number '7' is rotated 90 degrees counter-clockwise. The horizontal top bar becomes a vertical bar on the left. The diagonal leg becomes a horizontal bar on the top (or stays diagonal depending on the specific handwriting, but the orientation shift is clear). The resulting shape is like a Greek Gamma ($\Gamma$).
+
+Applying this transformation to the query image (the number '2'):
+*   The number '2' upright has a curved top, a diagonal middle, and a horizontal bottom.
+*   Rotating it 90 degrees counter-clockwise:
+    *   The top (curve) will point to the **left**.
+    *   The bottom (horizontal line) will become a vertical line on the **right**, pointing upwards.
+*   Looking at the candidates:
+    *   Candidate A: Looks like a 'Z' or inverted '2'.
+    *   Candidate B: Upright '2'.
+    *   Candidate C: '2' rotated 90 degrees *clockwise* (curve on right, vertical line on left).
+    *   Candidate D: '2' rotated 90 degrees *counter-clockwise* (curve on left, vertical line on right).
+
+Therefore, Candidate D is the correct result.
+
+D"
+R01,rotation,"{""rot"": -90, ""mirror"": null, ""move"": null}",A,,False,,10578,0.022147,"The transformation shown in the examples is a **180-degree rotation** (turning the image upside down).
+- In Example 1, the digit '4' is rotated 180 degrees.
+- In Example 2, the digit '2' is rotated 180 degrees.
+- In Example 3, the digit '7' is rotated 180 degrees.
+
+Applying this transformation to the query image (the digit '5'):
+- The original '5' has a horizontal bar at the top (leaning slightly right) and a loop at the bottom right.
+- Rotating it 180 degrees will place the loop at the top (leaning left) and the horizontal bar at the bottom (leaning slightly left).
+- **Candidate A** has the tail at the bottom right, which corresponds to a top-left bar in the original (incorrect).
+- **Candidate B** has the loop at the top and the straight tail at the bottom left. This matches the 180-degree rotation of the query '5' (top-right bar becomes bottom-left tail).
+- **Candidate C** has the loop at the top right, which doesn't match the rotation of the bottom-right loop.
+- **Candidate D** is the original image.
+
+Therefore, Candidate B is the correct result.
+
+B"
+R02,rotation,"{""rot"": 180, ""mirror"": null, ""move"": null}",B,,False,,17856,0.08818848,"The transformation shown in the examples is a **180-degree rotation** (or point reflection).
+
+*   **Example 1:** The digit '5' is rotated 180 degrees to look like an 'S' or a backwards '2'.
+*   **Example 2:** The digit '4' is rotated 180 degrees. The vertical line on the right moves to the left, and the top part moves to the bottom, resulting in a shape resembling a lowercase 'h'.
+*   **Example 3:** The digit '7' is rotated 180 degrees. The horizontal top bar moves to the bottom, and the diagonal stroke flips direction, resulting in a shape resembling an 'L' or a backwards 'L'.
+
+Applying this transformation to the query image (the digit '2'):
+*   The digit '2' has a top curve/horizontal, a diagonal down-left, and a bottom horizontal.
+*   Rotating it 180 degrees will move the bottom horizontal to the top (pointing left), the diagonal to point up-right, and the top curve to the bottom (pointing left).
+*   Visually, an upside-down '2' looks like an 'S' or a 'Z' with curves.
+*   **Candidate B** shows the digit '2' rotated 180 degrees (upside down). It resembles a 'Z' or a mirrored '2', which is the correct result of the rotation. Candidates A and C look like the letter 'n' (which would correspond to a 90-degree rotation), and Candidate D is the original image.
+
+B"
+R03,rotation,"{""rot"": 90, ""mirror"": null, ""move"": null}",B,,False,,11878,0.0394268,"The transformation shown in the examples is a **180-degree rotation** (turning the image upside down).
+
+*   **Example 1:** The number '2' is rotated 180 degrees.
+*   **Example 2:** The number '5' is rotated 180 degrees.
+*   **Example 3:** The number '4' is rotated 180 degrees.
+
+Applying this transformation to the query image (the number '7'):
+*   The query image is a '7' with a horizontal top bar and a diagonal stroke going down to the left.
+*   Rotating it 180 degrees will result in a horizontal bar at the bottom and a diagonal stroke going up to the right.
+*   This shape resembles the letter 'L' (specifically, a slanted 'L').
+
+Looking at the candidates:
+*   Candidate A: Resembles a checkmark or a rotated 'L' (90 degrees).
+*   Candidate B: Resembles a '5' or 'C'.
+*   **Candidate C:** Resembles the letter 'L' (or an upside-down '7'). This matches the expected result.
+*   Candidate D: Is the original '7' (no transformation).
+
+Therefore, Candidate C is the correct result.
+
+C"
+R04,rotation,"{""rot"": -90, ""mirror"": null, ""move"": null}",D,,False,,19475,0.06380672,"The transformation observed in the examples is a **90-degree counter-clockwise rotation**.
+
+-   **Example 1:** The number '2' is rotated 90 degrees counter-clockwise.
+-   **Example 2:** The number '3' is rotated 90 degrees counter-clockwise (it ends up facing downwards, resembling a 'w').
+-   **Example 3:** The number '4' is rotated 90 degrees counter-clockwise.
+
+Applying this transformation to the query image (the number '7'):
+-   The horizontal top bar of the '7' becomes a vertical bar on the left side.
+-   The diagonal leg (going down and left) becomes a leg going down and right from the top of the vertical bar.
+-   This resulting shape resembles the letter 't' or a '7' lying on its side.
+
+Looking at the candidates:
+-   Candidate A resembles a 'z'.
+-   Candidate B resembles a 't' (vertical stem with a crossbar near the top), which matches the shape of a '7' rotated 90 degrees counter-clockwise (the top bar becomes the vertical stem, and the leg becomes the crossbar-like stroke).
+-   Candidate C is the original '7'.
+-   Candidate D resembles a tilted 't'.
+
+Candidate B is the closest match to the predicted rotation.
+
+B"
+R05,rotation,"{""rot"": 180, ""mirror"": null, ""move"": null}",A,A,True,rotate 180,1451,0.003337,A
+R06,rotation,"{""rot"": 90, ""mirror"": null, ""move"": null}",C,,False,,18074,0.05924032,"The transformation shown in the examples is a **90-degree counter-clockwise rotation**.
+
+*   **Example 1:** The digit '7' is rotated 90 degrees counter-clockwise.
+*   **Example 2:** The digit '4' is rotated 90 degrees counter-clockwise.
+*   **Example 3:** The digit '3' is rotated 90 degrees counter-clockwise.
+
+Applying this to the query image (digit '2'):
+*   The original '2' has a top curve, a diagonal stroke down-left, and a horizontal base to the right.
+*   Rotating it 90 degrees counter-clockwise will place the top curve on the left, the diagonal stroke going down-right, and the base becoming a vertical stroke pointing up on the right.
+*   **Candidate A** shows the digit '2' rotated 90 degrees counter-clockwise. The top part is on the left, and the base is on the right pointing upwards.
+*   Candidate B is the original image.
+*   Candidate C looks like a rotated '2' but is curvier/different shape.
+*   Candidate D looks like a 90-degree clockwise rotation.
+
+Therefore, Candidate A is the correct result.
+
+A"
+R07,rotation,"{""rot"": -90, ""mirror"": null, ""move"": null}",A,,False,,10801,0.03602752,"The transformation shown in the examples is a **180-degree rotation**.
+- In Example 1, the '3' is rotated 180 degrees to look like an upside-down '3' (resembling a 'W' or 'E' on its side).
+- In Example 2, the '7' is rotated 180 degrees. The horizontal top becomes a horizontal bottom, and the diagonal stroke flips direction.
+- In Example 3, the '2' is rotated 180 degrees.
+
+Applying this to the query image (the digit '5'):
+- The original '5' has a horizontal top bar and a loop at the bottom.
+- Rotating it 180 degrees will move the loop to the top and the horizontal bar to the bottom. The shape will resemble a '2'.
+- Looking at the candidates:
+    - Candidate A shows a shape with a bar at the top and a loop at the bottom (similar to the original orientation).
+    - Candidate B shows a shape with a loop at the top and a bar at the bottom. This matches the 180-degree rotation of the '5'.
+    - Candidate C shows a 'G' or '6' shape.
+    - Candidate D is the original '5'.
+
+Therefore, Candidate B is the correct result.
+
+B"
+R08,rotation,"{""rot"": 180, ""mirror"": null, ""move"": null}",B,,False,,3153,0.01139712,"The transformation shown in the examples is a **180-degree rotation** (turning the image upside down).
+
+*   **Example 1:** The digit '2' is rotated 180 degrees.
+*   **Example 2:** The digit '7' is rotated 180 degrees.
+*   **Example 3:** The digit '4' is rotated 180 degrees.
+
+Applying this transformation to the query image (the digit '3'):
+*   The digit '3' normally has its curves opening to the left.
+*   Rotating it 180 degrees will make the curves open to the right, resembling the Greek letter epsilon ($\epsilon$) or the Cyrillic letter Ze (З).
+
+Looking at the candidates:
+*   Candidate A is the original image (0-degree rotation).
+*   **Candidate B** is the digit '3' rotated 180 degrees.
+*   Candidate C appears to be rotated 90 degrees.
+*   Candidate D appears to be rotated 90 degrees the other way or is a different shape.
+
+B"
+R09,rotation,"{""rot"": 90, ""mirror"": null, ""move"": null}",C,B,False,rotate 180,2928,0.006633,"The transformation shown in the examples is a **180-degree rotation** (turning the image upside down).
+
+*   **Example 1:** The '7' is rotated 180 degrees.
+*   **Example 2:** The '4' is rotated 180 degrees.
+*   **Example 3:** The '3' is rotated 180 degrees (resembling an 'm').
+
+Applying this to the query image (the digit '5'):
+*   The '5' should be rotated 180 degrees.
+*   The horizontal top bar moves to the bottom.
+*   The vertical stem points upwards.
+*   The curved bottom part moves to the top.
+
+**Candidate B** shows the digit '5' rotated 180 degrees.
+
+B"
+RM00,rotation+mirror,"{""rot"": 90, ""mirror"": ""h"", ""move"": null}",D,,False,,6946,0.03564768,"The transformation shown in the examples is a **180-degree rotation** (or point reflection).
+- Example 1: The digit '4' is rotated 180 degrees to look like an upside-down 'h' shape.
+- Example 2: The digit '3' is rotated 180 degrees to look like an 'm' shape.
+- Example 3: The digit '2' is rotated 180 degrees to look like an upside-down '2' (resembling a lowercase 'a' or 'e').
+
+Applying this transformation to the query image (digit '5'):
+- The top horizontal bar of the '5' becomes a bottom horizontal bar.
+- The vertical neck becomes a vertical segment going upwards.
+- The curved belly at the bottom becomes a curve at the top.
+- The resulting shape looks like an upside-down '5', which resembles an 'S' shape with a straight bottom.
+
+Looking at the candidates:
+- Candidate A shows a shape with a curve at the bottom.
+- Candidate B shows a shape with a curve at the top and straight lines at the bottom, consistent with an upside-down '5'.
+- Candidate C shows a shape similar to the original '5' orientation (straight top, curved bottom).
+- Candidate D shows a symmetrical 'S' or '2' shape.
+
+Candidate B is the correct result of rotating the '5' by 180 degrees.
+
+B"
+RM01,rotation+mirror,"{""rot"": -90, ""mirror"": ""h"", ""move"": null}",B,,False,,16895,0.05644032,"The transformation shown in the examples is a **90-degree counter-clockwise rotation**.
+
+*   **Example 1:** The digit '7' is rotated 90 degrees counter-clockwise. The horizontal top bar becomes a vertical bar pointing up, and the downward stem becomes a horizontal bar pointing right. The result looks like an 'L' or 'Gamma' shape (specifically, an inverted 'L' or Gamma, though the low resolution makes it look like an 'L'). Wait, actually, if '7' is rotated 90 CCW, the top bar (right) points UP, and the stem (down) points RIGHT. This creates a shape like a 'Gamma' ($\Gamma$) but with the vertical part on the left. The ""After"" image shows a corner.
+*   **Example 2:** The digit '2' is rotated 90 degrees counter-clockwise. The top curve points up/left, the diagonal points up/left, and the bottom base points up. The result resembles a '5' or an 'S' shape.
+*   **Example 3:** The digit '4' is rotated 90 degrees counter-clockwise. The vertical left stroke becomes a horizontal top stroke (pointing left), the horizontal crossbar becomes a vertical stroke (pointing up), and the vertical right stroke becomes a horizontal bottom stroke (pointing right). This creates a shape resembling a '2'.
+
+Applying this **90-degree counter-clockwise rotation** to the query image (digit '5'):
+*   The top horizontal bar of the '5' (pointing right) will rotate to point **up**.
+*   The vertical stem (pointing down) will rotate to point **right**.
+*   The bottom loop (on the right) will rotate to the **top left**.
+*   The resulting shape will have a vertical segment on the left, a loop at the top left, and a horizontal connection. This resembles a '2' rotated 90 degrees clockwise, or an 'S' shape lying on its side with the loop at the top left.
+
+Looking at the candidates:
+*   **Candidate A:** Shows a shape with a curve/loop at the top left and a tail at the bottom right. This matches the description of a '5' rotated 90 degrees counter-clockwise.
+*   **Candidate B:** Shows a shape with a curve/loop at the top right. This would correspond to a '5' rotated 90 degrees clockwise.
+*   **Candidate C:** Shows a shape resembling a '5' or 'S' upright.
+*   **Candidate D:** Shows a digit '2'.
+
+Therefore, Candidate A is the correct result.
+
+A"
+RM02,rotation+mirror,"{""rot"": 90, ""mirror"": ""h"", ""move"": null}",A,,False,,18310,0.06010112,"The transformation shown in the examples is a **90-degree counter-clockwise rotation**.
+
+*   **Example 1:** The digit '6' is initially tilted slightly clockwise. After the transformation, it is tilted counter-clockwise, consistent with a 90-degree counter-clockwise rotation.
+*   **Example 2:** The digit '7' (upright) transforms into a shape that corresponds to a '7' rotated 90 degrees counter-clockwise (though low resolution makes it look similar, the logic holds with the other examples).
+*   **Example 3:** The digit '4' is upright. The 'After' image shows the '4' rotated 90 degrees counter-clockwise.
+
+Applying this transformation to the query image (digit '2'):
+*   The digit '2' should be rotated 90 degrees counter-clockwise.
+*   An upright '2' has a top curve to the right, a diagonal down-left, and a bottom horizontal to the right.
+*   Rotating this 90 degrees counter-clockwise moves the top curve to point up, the diagonal to point down-right, and the bottom to point up.
+*   **Candidate C** shows a digit '2' that is tilted/rotated counter-clockwise (top pointing up-left, diagonal down-right). This matches the expected transformation.
+*   Candidate D shows a digit '2' tilted clockwise.
+
+C"
+RM03,rotation+mirror,"{""rot"": -90, ""mirror"": ""h"", ""move"": null}",C,,False,,18249,0.06021312,"The transformation shown in the examples is a **90-degree counter-clockwise rotation**.
+
+*   **Example 1:** The digit '4' is rotated 90 degrees counter-clockwise. The vertical stroke becomes horizontal (top), the horizontal stroke becomes vertical (left), and the diagonal stroke rotates accordingly. The resulting shape matches the ""After"" image.
+*   **Example 2:** The hook shape (top of a '2' or a '?') opens to the right. After a 90-degree counter-clockwise rotation, it opens upwards. The ""After"" image shows a hook opening upwards/rightwards, consistent with this rotation.
+*   **Example 3:** The digit '3' opens to the right. After a 90-degree counter-clockwise rotation, it opens upwards, resembling a 'w'. The ""After"" image shows a 'w'-like shape opening upwards.
+
+Applying this transformation to the **Query** image (a digit '2'):
+*   The '2' has a top curve, a diagonal stroke down-left, and a horizontal base to the right.
+*   Rotating it 90 degrees counter-clockwise:
+    *   The top curve (facing right) turns to face up (vertical on the left).
+    *   The diagonal stroke (down-left) turns to face down-right.
+    *   The base (facing right) turns to face up.
+*   The resulting shape resembles a handwritten '5' or 'S'.
+*   **Candidate C** shows a shape that looks like a '5' or 'S' with a curved top-left, a diagonal down-right, and a bottom curve, which matches the rotated '2'. Candidate A and B look like standard '5's but the stroke orientation fits Candidate C best for a rotated '2'. Candidate D is a '2' rotated clockwise.
+
+C"
+RM04,rotation+mirror,"{""rot"": 90, ""mirror"": ""h"", ""move"": null}",B,,False,,6944,0.03552768,"The transformation shown in the examples is a **180-degree rotation**.
+- In Example 1, the digit '5' is rotated 180 degrees to look like a '2'.
+- In Example 2, the digit '2' is rotated 180 degrees to look like a '5'.
+- In Example 3, the digit '7' is rotated 180 degrees to look like an upside-down '7' (or an 'L' shape with a hook).
+
+Applying this transformation to the query image, which is the digit '4':
+- Rotating a '4' by 180 degrees will result in an upside-down '4'.
+- The vertical stem of the '4' (usually on the right, pointing down) will move to the left and point up.
+- The horizontal crossbar remains horizontal.
+- The diagonal top part of the '4' will move to the bottom.
+
+Looking at the candidates:
+- Candidate A looks like a '4' rotated 90 degrees.
+- Candidate B looks like a '2' or 'Z'.
+- Candidate C looks like a '2' or 'Z'.
+- **Candidate D** shows the shape of an upside-down '4' (vertical part pointing up/left, crossbar, diagonal part at the bottom).
+
+D"
+RM05,rotation+mirror,"{""rot"": -90, ""mirror"": ""h"", ""move"": null}",C,,False,,19808,0.06504512,"The transformation shown in the examples is a **180-degree rotation** (turning the image upside down).
+
+*   **Example 1:** The digit '5' rotated 180 degrees resembles a '2'. The ""After"" image shows a shape that can be interpreted as a handwritten '2' (or a 'u'/'n' shape which is the result of rotating the strokes of a '5').
+*   **Example 2:** The digit '2' rotated 180 degrees resembles a '5'. The ""After"" image shows a shape that looks like a handwritten '5' (or a 'y'/'4' shape).
+*   **Example 3:** The digit '4' (specifically the open-top handwritten variety) rotated 180 degrees resembles a '7'. The ""After"" image is clearly a '7'.
+
+Applying this transformation to the query image (the digit '3'):
+*   Rotating a '3' by 180 degrees results in a backwards '3' (resembling the Greek letter epsilon $\epsilon$ or a lowercase 'e' without the crossbar, or an 'E' with curved sides).
+*   **Candidate A** looks like a normal '3' (or slightly rotated).
+*   **Candidate B** looks like a '3' rotated 90 degrees.
+*   **Candidate C** looks like a combination of digits.
+*   **Candidate D** shows a '3' with curves facing left, which is the result of rotating the original '3' (curves facing right) by 180 degrees.
+
+D"
+RM06,rotation+mirror,"{""rot"": 90, ""mirror"": ""h"", ""move"": null}",D,A,False,rotate only (mirror dropped),16423,0.05392512,"The transformation shown in the examples is a **90-degree clockwise rotation**.
+
+-   **Example 1:** The digit '2' (or similar shape) is rotated 90 degrees clockwise.
+-   **Example 2:** The digit '7' (or 'L' shape) is rotated 90 degrees clockwise.
+-   **Example 3:** The digit '4' is rotated 90 degrees clockwise. The diagonal stroke, which originally went up and to the right, now goes down and to the right, confirming the clockwise direction.
+
+Applying this transformation to the query image (which appears to be an 'S' or a '5' with a curved top):
+-   Rotating an 'S' 90 degrees clockwise moves the top part to the right and the bottom part to the left.
+-   The top curve (originally facing right) will face down.
+-   The bottom curve (originally facing left) will face up.
+-   **Candidate A** shows a shape with the bottom part on the left (facing up) and the top part on the right (facing down), which matches the 90-degree clockwise rotation of the query image.
+
+A"
+RM07,rotation+mirror,"{""rot"": -90, ""mirror"": ""h"", ""move"": null}",B,,False,,29271,0.09570752,"The transformation applied in the examples is a **90-degree clockwise rotation**.
+
+- **Example 1:** The digit '3' is rotated 90 degrees clockwise to resemble an 'm' or 'w' shape.
+- **Example 2:** The digit '5' is rotated 90 degrees clockwise to resemble an 'n' or 'z' shape.
+- **Example 3:** The digit '7' is rotated 90 degrees clockwise. The top horizontal bar becomes a vertical bar on the right, and the diagonal leg becomes a diagonal going up-left. The resulting shape resembles an 'L' or a '7' on its side.
+
+Applying this transformation to the query image (the digit '2'):
+- The digit '2' has a curve at the top, a diagonal down-left, and a horizontal base.
+- Rotating it 90 degrees clockwise:
+    - The horizontal base becomes a vertical line on the left.
+    - The diagonal becomes a diagonal going down-right.
+    - The top curve becomes a curve on the right side.
+- This resulting shape resembles the digit '5' or the letter 'J' with a top bar.
+- **Candidate D** shows a shape that looks like a '5' (horizontal top, vertical stem, curve at bottom), which matches the rotation of '2' 90 degrees clockwise (where the original top curve becomes the bottom curve, and the base becomes the top bar... wait, let's re-verify the visual match).
+- Actually, rotating '2' 90 degrees clockwise makes it look like a '5' (or 'S'). The bottom horizontal bar of '2' becomes a vertical bar on the left. The diagonal becomes the middle part. The top curve becomes the top curve on the right. Wait.
+- Let's just look at the candidates. Candidate D is the only one that looks like a rotated '2' (resembling a '5'). Candidates A, B, and C look like 'r', '4', and 'h' respectively, which don't fit the pattern of '2' -> '5' relationship often seen in rotations.
+
+The most consistent answer is Candidate D.
+
+D"
+RM08,rotation+mirror,"{""rot"": 90, ""mirror"": ""h"", ""move"": null}",A,,False,,8706,0.02923712,"The transformation shown in the examples is a **180-degree rotation**.
+
+*   **Example 1:** The digit '7' is rotated 180 degrees.
+*   **Example 2:** The digit '4' is rotated 180 degrees.
+*   **Example 3:** The digit '2' is rotated 180 degrees.
+
+Applying this transformation to the query image (the digit '3'):
+*   The digit '3' has curves on the right side and is open on the left.
+*   Rotating it 180 degrees will flip it upside down and reverse the left/right orientation.
+*   The resulting shape will have curves on the left side and be open on the right (a backwards '3').
+
+Looking at the candidates:
+*   Candidate A looks like a normal '3' (curves on right).
+*   Candidate B looks like a '3' rotated 90 degrees clockwise.
+*   Candidate C looks like a '3' rotated 90 degrees counter-clockwise.
+*   **Candidate D** looks like a '3' rotated 180 degrees (curves on the left, open on the right).
+
+D"
+RM09,rotation+mirror,"{""rot"": -90, ""mirror"": ""h"", ""move"": null}",A,,False,,12243,0.04093632,"The transformation applied in the examples is a **180-degree rotation**.
+
+*   **Example 1:** The digit '5' is rotated 180 degrees to look like a '2' or 'S' shape.
+*   **Example 2:** The digit '7' is rotated 180 degrees to look like an 'L' or checkmark shape.
+*   **Example 3:** The digit '3' is rotated 180 degrees to look like a backwards '3' or epsilon.
+
+Applying this to the **Query** image (which is a '2'):
+*   Rotating a '2' by 180 degrees results in a shape that resembles a '5'.
+*   Specifically, the bottom horizontal bar of the '2' becomes a top horizontal bar.
+*   The diagonal stroke of the '2' (going down-left) becomes a diagonal stroke going up-right (visually down-left from the top bar).
+*   The top curve of the '2' becomes a bottom curve.
+
+Looking at the candidates:
+*   Candidate A and D look like '4' or 'h'.
+*   Candidate B looks like a '5' with a vertical stroke.
+*   Candidate C looks like a '5' with a sharp, diagonal stroke.
+
+Since the original '2' has a distinct diagonal stroke, its rotated version should also have a diagonal stroke. Candidate C matches this description (top bar, diagonal down, bottom curve). Candidate B has a vertical stroke, which would correspond to a '2' with a vertical stroke (which is less standard) or simply a standard '5' (which is Example 1 Before). Given the specific geometry of the Query '2', Candidate C is the precise rotated version.
+
+C"
+RT00,rotation+translation,"{""rot"": 90, ""mirror"": null, ""move"": ""left""}",A,,False,,8524,0.04315968,"The transformation observed in the examples is a **90-degree counter-clockwise rotation** combined with a **shift to the left**.
+
+- **Example 1:** The '5' is rotated 90 degrees counter-clockwise (the top horizontal bar becomes vertical) and shifted to the left.
+- **Example 2:** The '7' is rotated 90 degrees counter-clockwise (the top horizontal bar becomes vertical) and shifted to the left.
+- **Example 3:** The '4' is rotated 90 degrees counter-clockwise (the horizontal crossbar becomes vertical) and shifted to the left.
+
+Applying this to the query image (the number '2'):
+- The '2' should be rotated 90 degrees counter-clockwise. Its horizontal base should become a vertical line pointing upwards.
+- The resulting image should be shifted to the left side of the frame.
+
+Looking at the candidates:
+- **Candidate A:** Shows a '2' tilted slightly, but not fully rotated 90 degrees.
+- **Candidate B:** Shows an upside-down '2' (180-degree rotation).
+- **Candidate C:** Shows a '2' slightly tilted clockwise, centered.
+- **Candidate D:** Shows a '2' rotated 90 degrees counter-clockwise (the base is now vertical on the right) and shifted to the left. This matches the pattern.
+
+D"
+RT01,rotation+translation,"{""rot"": -90, ""mirror"": null, ""move"": ""left""}",A,,False,,5204,0.02738208,"The transformation applied in the examples involves two steps:
+1.  **Rotation:** The digit is rotated 90 degrees counter-clockwise.
+    *   Example 1: '5' becomes a shape resembling a 'y' or inverted '5' on its side.
+    *   Example 2: '3' becomes a shape resembling a '3' lying on its back (humps pointing right).
+    *   Example 3: '4' becomes a shape resembling a '4' lying on its side.
+2.  **Translation:** The digit is moved to the left side of the frame.
+    *   In all ""After"" images, the digit is positioned on the far left.
+
+Applying this to the Query image (a digit '2'):
+*   **Rotation:** Rotating '2' 90 degrees counter-clockwise makes the base (horizontal line) point upwards, the diagonal part point to the right, and the top curve be on the left.
+*   **Translation:** The digit moves to the left side.
+
+Looking at the candidates:
+*   **Candidate A:** Shows the '2' rotated 90 degrees counter-clockwise and positioned on the left. This matches the transformation.
+*   **Candidate B:** Shows the rotated '2' but on the right.
+*   **Candidate C:** Shows the unrotated '2' on the right.
+*   **Candidate D:** Shows the unrotated '2' on the left.
+
+Therefore, Candidate A is the correct result.
+
+A"
+RT02,rotation+translation,"{""rot"": 90, ""mirror"": null, ""move"": ""right""}",B,,False,,18029,0.0592284,"The transformation observed in the examples is:
+1.  **Rotation:** The object is rotated 180 degrees.
+    *   Example 1: 'H' rotated 180 looks like 'H' (symmetric).
+    *   Example 2: The shape (looks like '2' or alpha) is rotated 180.
+    *   Example 3: '5' rotated 180 looks like an upside-down '5' (or 'S' shape).
+2.  **Translation:** The object is moved from the center to the bottom-right corner.
+
+Applying this to the Query image (which appears to be the number '7'):
+*   Rotating '7' 180 degrees results in a shape with a horizontal base at the bottom and a diagonal stroke going up and to the right.
+*   Moving it to the bottom-right corner.
+
+Looking at the candidates:
+*   **Candidate A:** The object is in the bottom-right corner. The shape is somewhat ambiguous but resembles the transformed object (possibly a '7' rotated 180 degrees, looking like a check-mark or 'L' shape on its side).
+*   Candidate B: Object is in the top-right/center.
+*   Candidate C: Object is in the top-left/center.
+*   Candidate D: Object is in the top-left.
+
+Since the position ""bottom-right"" is consistently maintained in all examples, Candidate A is the only valid option.
+
+A"
+RT03,rotation+translation,"{""rot"": -90, ""mirror"": null, ""move"": ""right""}",C,,False,,18979,0.062662,"The transformation observed in the examples is a **90-degree clockwise rotation**.
+
+*   **Example 1:** The digit '7' is rotated 90 degrees clockwise. The horizontal top bar becomes a vertical bar pointing downwards (on the right side of the original position), and the diagonal leg swings to point up-left. Wait, let's re-verify the vector math.
+    *   Original '7': Top bar horizontal (points right). Leg diagonal (points down-left).
+    *   Rotate 90 CW:
+        *   Top bar (points right) -> Points down.
+        *   Leg (points down-left) -> Points up-left.
+    *   The resulting shape has a vertical part pointing down and a diagonal part pointing up-left. This matches the ""After"" image (which looks like a checkmark or a bird).
+*   **Example 2:** The digit '3' is rotated 90 degrees clockwise.
+*   **Example 3:** The digit '5' is rotated 90 degrees clockwise. The top horizontal bar becomes a vertical bar on the right. The bottom loop moves to the left. This matches the ""After"" image.
+
+Applying this to the **Query** image (the digit '4'):
+*   The digit '4' has a vertical line on the right, a horizontal crossbar, and a diagonal/vertical line on the left.
+*   Rotating it 90 degrees clockwise:
+    *   The vertical line on the right becomes a horizontal line on the bottom.
+    *   The horizontal crossbar becomes a vertical line on the left.
+    *   The top part becomes a diagonal/vertical part on the top.
+*   The resulting shape resembles the letter 'h' or a rotated '4'.
+*   **Candidate B** shows the digit '4' rotated 90 degrees clockwise and positioned centrally (similar to the examples).
+*   **Candidate C** shows the same rotation but shifted to the right. Given the examples maintain a central position (mostly), Candidate B is the best fit.
+
+A
+
+A"
+RT04,rotation+translation,"{""rot"": 90, ""mirror"": null, ""move"": ""up""}",D,,False,,24858,0.08117312,"The transformation observed in the examples involves rotating the digit 90 degrees counter-clockwise and shifting it to the top-left corner of the image.
+- In Example 3, the '3' (which opens to the left) becomes an 'm'-like shape (which opens downwards), consistent with a 90-degree counter-clockwise rotation.
+- In Example 1, the '2' is rotated such that its top points upwards/leftwards and its bottom points downwards/rightwards, consistent with 90 degrees counter-clockwise.
+- In Example 2, the '4' is rotated 90 degrees counter-clockwise.
+
+Applying this to the Query '7':
+- The original '7' has a horizontal top pointing right and a diagonal leg pointing down-left.
+- Rotating 90 degrees counter-clockwise:
+    - The horizontal top (pointing right) becomes a vertical top pointing up.
+    - The diagonal leg (pointing down-left) becomes a diagonal leg pointing down-right.
+- The resulting shape should look like a '7' standing upright but leaning to the right, or a check-mark shape with a vertical top part.
+- The digit should also be positioned in the top-left corner.
+
+Candidate A shows a shape in the top-left corner that resembles a '7' rotated 90 degrees counter-clockwise (a vertical-ish top part and a diagonal leg going down-right). Candidate B is very similar but A appears to be the intended match based on the slight positioning. Candidates C and D show a different orientation (rotated roughly 180 degrees).
+
+A"
+RT05,rotation+translation,"{""rot"": -90, ""mirror"": null, ""move"": ""up""}",D,,False,,8308,0.02794752,"The transformation observed in the examples involves two changes:
+1.  **Position:** The digit moves from the center to the **top-left** corner of the image.
+2.  **Rotation:** The digit is rotated **counter-clockwise** (roughly 45 to 90 degrees).
+
+Applying this to the query image (a '7' in the center):
+*   The '7' should move to the top-left.
+*   The '7' should be rotated counter-clockwise. A '7' rotated 90 degrees counter-clockwise resembles an 'L' shape (vertical line on the left, horizontal line on the bottom).
+
+Looking at the candidates:
+*   Candidate A: The '7' is at the bottom and upright.
+*   Candidate B: The '7' is rotated (looks like an 'L' or hook) but is positioned lower down.
+*   Candidate C: The '7' is in the center and upright (no change).
+*   Candidate D: The '7' is rotated (looks like an 'L' shape) and is positioned in the **top-left** area.
+
+Therefore, Candidate D matches the transformation.
+
+D"
+RT06,rotation+translation,"{""rot"": 90, ""mirror"": null, ""move"": ""down""}",B,,False,,14983,0.04960512,"The transformation shown in the examples is a **180-degree rotation** of the digit, combined with a **vertical shift downwards** (or the original digits were positioned in the upper half, so rotating them 180 degrees moved them to the lower half).
+
+*   **Example 1:** '7' (top/center) rotates 180 degrees to become an inverted '7' at the bottom.
+*   **Example 2:** '5' (top/center) rotates 180 degrees to become an inverted '5' at the bottom.
+*   **Example 3:** '4' (top/center) rotates 180 degrees to become an inverted '4' at the bottom.
+
+Applying this to the **Query** image (a '3' in the center/top):
+1.  **Rotate 180 degrees:** The '3' becomes an inverted '3' (looking like an epsilon 'ε' or an 'E' on its side, with the open side facing right).
+2.  **Shift Down:** The digit moves to the bottom of the frame.
+
+Looking at the candidates:
+*   **Candidate A:** Shows an inverted '3' positioned at the bottom. This matches the transformation.
+*   **Candidate B:** Shows an inverted '3' but positioned slightly higher (more centered) than in the examples.
+*   **Candidate C:** Shows an inverted '3' centered. (Incorrect position).
+*   **Candidate D:** Shows an inverted '3' centered. (Incorrect position).
+
+Candidate A is the best match for both orientation and position.
+
+A"
+RT07,rotation+translation,"{""rot"": -90, ""mirror"": null, ""move"": ""down""}",A,,False,,3641,0.01312192,"The transformation observed in the examples is a **180-degree rotation** of the object, combined with a translation to the **bottom right** corner of the image.
+
+*   **Example 1:** The shape is rotated 180 degrees and moved to the bottom right.
+*   **Example 2:** The number '4' is rotated 180 degrees (upside down) and moved to the bottom right.
+*   **Example 3:** The number '2' is rotated 180 degrees (upside down) and moved to the bottom right.
+
+Applying this to the query image (the number '7'):
+1.  **Rotate 180 degrees:** The '7' will be upside down. The top horizontal bar will be at the bottom, and the diagonal stroke will point upwards.
+2.  **Move to bottom right:** The rotated '7' will be positioned in the bottom right corner.
+
+*   **Candidate A:** Shows an upside-down '7' in the bottom right corner. This matches.
+*   **Candidate B:** Shows an upright '7' in the center. Incorrect.
+*   **Candidate C:** Shows an upside-down '7' in the top left. Incorrect position.
+*   **Candidate D:** Shows an upright '7' in the bottom right. Incorrect rotation.
+
+A"
+RT08,rotation+translation,"{""rot"": 90, ""mirror"": null, ""move"": ""left""}",C,,False,,9235,0.03113792,"The transformation observed in the examples is a **90-degree counter-clockwise rotation**.
+
+*   **Example 1:** The digit '4' is rotated 90 degrees counter-clockwise.
+*   **Example 2:** The digit '2' is rotated 90 degrees counter-clockwise. Note that the resulting image is shifted to the left side of the frame.
+*   **Example 3:** The digit '5' is rotated 90 degrees counter-clockwise. The resulting image is also shifted to the left side of the frame.
+
+Applying this to the **Query** image (the digit '3'):
+1.  **Rotation:** A '3' (which opens to the left and has bumps facing right) rotated 90 degrees counter-clockwise will have its bumps facing **up**. This creates an **'M'** shape. The top part of the '3' (which is somewhat straight) becomes the left leg of the 'M'. The bottom part of the '3' (which is curved) becomes the right leg of the 'M'.
+2.  **Position:** Based on Examples 2 and 3, the rotated image appears shifted to the **left** side of the canvas.
+
+**Candidate C** shows an 'M' shape (result of rotating '3' 90° CCW) that is shifted to the left, matching the pattern of the examples. Candidate A is centered. Candidates B and D are 'W' shapes (which would result from a 90° clockwise rotation).
+
+C"
+RT09,rotation+translation,"{""rot"": -90, ""mirror"": null, ""move"": ""left""}",B,,False,,12216,0.04062912,"The transformation observed in the examples is a **180-degree rotation** combined with a **translation to the bottom-left**.
+
+*   **Example 1:** The '7' is rotated 180 degrees (it becomes an upside-down '7' shape, resembling a hook or 'L' depending on the font) and moved to the bottom-left.
+*   **Example 2:** The '3' is rotated 180 degrees (resembling a 'w' or backwards '3') and moved to the bottom-left.
+*   **Example 3:** The '5' is rotated 180 degrees (resembling an 'S') and moved to the left.
+
+Applying this to the query image (the digit '2'):
+1.  **Rotate 180 degrees:** The '2' becomes an upside-down '2', which looks somewhat like a 'u' or a backwards '5'.
+2.  **Translate:** Move the result to the left/bottom-left area.
+
+*   **Candidate A:** Shows the original '2' shifted to the right.
+*   **Candidate B:** Shows a rotated '2' (upside down) shifted to the left. This matches the transformation.
+*   **Candidate C:** Shows a rotated '2' shifted to the right.
+*   **Candidate D:** Shows the original '2' shifted to the left.
+
+Therefore, Candidate B is the correct result.
+
+B"
+T00,translation,"{""rot"": 0, ""mirror"": null, ""move"": ""left""}",C,C,True,move left,441,0.00196992,C
+T01,translation,"{""rot"": 0, ""mirror"": null, ""move"": ""right""}",D,D,True,move right,422,0.001279,D
+T02,translation,"{""rot"": 0, ""mirror"": null, ""move"": ""up""}",A,,False,,4523,0.01588032,"The transformation shown in the examples is a vertical translation upwards. In each example pair (""Before"" and ""After""), the digit remains in the same horizontal position but moves closer to the top edge of the frame, leaving more black space at the bottom.
+
+*   **Example 1:** The '2' moves from the center to the upper portion.
+*   **Example 2:** The '7' moves from the center to the upper portion.
+*   **Example 3:** The '5' moves from the center to the upper portion.
+
+Applying this transformation to the query image (a tilted '4' in the center):
+*   The '4' should move upwards towards the top of the frame.
+*   It should remain centered horizontally.
+
+Looking at the candidates:
+*   **Candidate A:** The '4' has moved upwards (less space above, more space below) and remains horizontally centered. This matches the pattern.
+*   **Candidate B:** The '4' has moved down and to the right.
+*   **Candidate C:** The '4' has moved down and to the right.
+*   **Candidate D:** The '4' has moved up and to the left.
+
+Therefore, Candidate A is the correct result.
+
+A"
+T03,translation,"{""rot"": 0, ""mirror"": null, ""move"": ""down""}",A,A,True,move down,1583,0.003601,A
+T04,translation,"{""rot"": 0, ""mirror"": null, ""move"": ""left""}",C,C,True,move left,635,0.00259072,C
+T05,translation,"{""rot"": 0, ""mirror"": null, ""move"": ""right""}",A,A,True,move right,531,0.00338688,A
+T06,translation,"{""rot"": 0, ""mirror"": null, ""move"": ""up""}",B,,False,,16201,0.08004288,"The examples show a transformation where a handwritten digit, which appears slightly off-center (specifically, shifted towards the bottom-right), is repositioned to be centered in the frame.
+
+*   **Example 1:** The '4' in the ""Before"" image is slightly lower and to the right. In the ""After"" image, it is perfectly centered.
+*   **Example 2:** The '3' in the ""Before"" image is slightly lower and to the right. In the ""After"" image, it is centered.
+*   **Example 3:** The '7' in the ""Before"" image is slightly lower and to the right. In the ""After"" image, it is centered.
+
+Applying this transformation to the **Query** image:
+The query image shows a digit (resembling a '2') that is shifted towards the bottom-right (noticeable black space on the top and left). To center it, the digit needs to be shifted up and to the left.
+
+*   **Candidate A:** The digit is in the bottom-right (no change).
+*   **Candidate B:** The digit is in the top-left (shifted too far).
+*   **Candidate C:** The digit is centered. This matches the transformation observed in the examples.
+*   **Candidate D:** The digit is at the bottom (shifted left but not up enough).
+
+Therefore, Candidate C shows the correct result.
+
+C"
+T07,translation,"{""rot"": 0, ""mirror"": null, ""move"": ""down""}",D,,False,,1857,0.00716352,"The transformation shown in the examples is a vertical translation downwards. In each ""Before"" image, the digit is centered. In each ""After"" image, the digit has been moved to the bottom of the frame while remaining centered horizontally.
+
+*   **Example 1:** The '7' moves from center to bottom.
+*   **Example 2:** The '4' moves from center to bottom.
+*   **Example 3:** The '2' moves from center to bottom.
+
+Applying this to the query image (a centered '5'):
+*   **Candidate A:** The '5' is at the top (shifted up).
+*   **Candidate B:** The '5' is at the bottom left (shifted down and left).
+*   **Candidate C:** The '5' is on the right (shifted right).
+*   **Candidate D:** The '5' is at the bottom center (shifted down).
+
+Candidate D matches the transformation.
+
+D"
+T08,translation,"{""rot"": 0, ""mirror"": null, ""move"": ""left""}",B,B,True,move left,610,0.00251072,B
+T09,translation,"{""rot"": 0, ""mirror"": null, ""move"": ""right""}",B,B,True,move right,438,0.0019228,B
+TM00,translation+mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": ""left""}",D,D,True,mirror + move,2780,0.0101212,"The transformation observed in the examples is a **180-degree rotation** of the central object, followed by a **shift to the left side** of the image.
+
+*   **Example 1:** The '7'-like shape rotates 180 degrees and moves left.
+*   **Example 2:** The 'S'-like shape rotates 180 degrees (appearing somewhat like a '2' or 'Z' due to handwriting style) and moves left.
+*   **Example 3:** The '4' rotates 180 degrees (upside down) and moves left.
+
+Applying this to the **Query** image (a number '3'):
+1.  Rotating a '3' by 180 degrees results in a shape resembling the Greek letter epsilon ($\varepsilon$) or a backwards 'E'.
+2.  The shape should be positioned on the left side of the frame.
+
+**Candidate D** shows the rotated '3' (epsilon shape) positioned on the left side.
+
+D"
+TM01,translation+mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": ""left""}",C,,False,,14385,0.04757952,"The transformation observed in the examples is a **90-degree counter-clockwise rotation** combined with a **translation to the left**.
+
+-   **Example 1:** The '2' is rotated 90 degrees counter-clockwise (becoming an 'S' shape) and moved to the left side of the frame.
+-   **Example 2:** The 'Z'/'7' is rotated 90 degrees counter-clockwise and moved to the left side.
+-   **Example 3:** The '3' is rotated 90 degrees counter-clockwise (becoming an 'E' shape) and moved to the left side.
+
+Applying this to the **Query** image (which looks like a '5' or 'S'):
+-   Rotating it 90 degrees counter-clockwise results in a shape lying on its side.
+-   Moving it to the left places it on the left side of the frame with black space on the right.
+
+Comparing the candidates:
+-   **Candidate A:** The shape is rotated correctly but is positioned more towards the center, not fully shifted to the left like in the examples.
+-   **Candidate B:** The shape is shifted to the right.
+-   **Candidate C:** The shape is rotated 90 degrees counter-clockwise and shifted significantly to the left, matching the pattern in the examples.
+-   **Candidate D:** The shape is centered.
+
+Therefore, Candidate C is the correct result.
+
+C"
+TM02,translation+mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": ""right""}",B,B,True,mirror + move,1889,0.00660352,B
+TM03,translation+mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": ""right""}",B,,False,,8807,0.02996032,"The transformation observed in the examples is a **180-degree rotation** of the digit combined with a **translation to the right** side of the image.
+
+*   **Example 1:** The digit '2' is rotated 180 degrees (upside down) and moved to the right.
+*   **Example 2:** The digit '4' is rotated 180 degrees and moved to the right.
+*   **Example 3:** The digit '7' is rotated 180 degrees (the horizontal bar moves to the bottom) and moved to the right.
+
+Applying this to the **Query image**:
+*   The digit is a '5'. It has a horizontal top bar, a vertical segment down, and a curved loop at the bottom.
+*   **Rotation:** Rotating a '5' by 180 degrees results in a shape that looks like a '2'. The horizontal top bar becomes a horizontal bottom bar. The vertical segment goes up. The bottom loop becomes a top loop.
+*   **Translation:** The resulting shape should be positioned on the right side of the image.
+
+Looking at the candidates:
+*   **Candidate A:** The shape is in the center. (Incorrect position)
+*   **Candidate B:** The shape is on the right, but it has a horizontal bar at the top, resembling the original unrotated '5' or a different digit. (Incorrect shape)
+*   **Candidate C:** The shape is on the left. (Incorrect position)
+*   **Candidate D:** The shape is on the right. It resembles a '2' (which is what a '5' looks like when rotated 180 degrees), with the loop at the top and the flat/horizontal part at the bottom. This matches the transformation.
+
+D"
+TM04,translation+mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": ""up""}",C,,False,,23916,0.07820032,"The transformation shown in the examples is a **180-degree rotation**.
+- In Example 1, the digit '2' is rotated 180 degrees.
+- In Example 2, the digit '3' is rotated 180 degrees.
+- In Example 3, the digit '5' is rotated 180 degrees.
+
+Applying this transformation to the query image (digit '7'):
+- The digit '7' has a horizontal top bar and a diagonal stroke going down and to the left.
+- Rotating it 180 degrees will result in a digit with a horizontal bottom bar and a diagonal stroke going up and to the right. It will look like an upside-down '7'.
+
+Looking at the candidates:
+- Candidate A: Shows a normal '7' (not rotated).
+- Candidate B: Shows a normal '7' (not rotated).
+- Candidate C: Shows a normal '7' (not rotated).
+- Candidate D: Shows an upside-down '7' (horizontal bar at the bottom, diagonal stroke going up).
+
+Although the position in Candidate D (bottom center) differs from the examples (top left), it is the only candidate that shows the correct 180-degree rotation of the digit. The positional shift in the examples might be due to the specific center of rotation or cropping, but the rotational transformation is the key invariant. Wait, let me look closer at Candidate D. The shape is indeed an upside-down 7. The horizontal bar is at the bottom. The diagonal goes up. This matches the 180-degree rotation.
+
+Therefore, Candidate D is the correct result.
+
+D"
+TM05,translation+mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": ""up""}",B,,False,,4137,0.01450112,"The transformation shown in the examples is a **180-degree rotation**.
+- In Example 1, the '2' is rotated 180 degrees to appear upside down.
+- In Example 2, the '4' is rotated 180 degrees.
+- In Example 3, the '3' is rotated 180 degrees.
+
+Applying this to the query image (the digit '7'):
+- Rotating a '7' by 180 degrees results in an upside-down '7', which resembles the letter 'L' (a vertical stroke with a horizontal base).
+
+Looking at the candidates:
+- **Candidate A** shows an upside-down '7' (an 'L' shape) centered in the frame. This matches the transformation.
+- Candidate B shows an upright '7' in the top-left corner.
+- Candidate C shows an upright '7' centered (the original image).
+- Candidate D shows a partial shape, possibly cut off.
+
+Therefore, Candidate A is the correct result.
+
+A"
+TM06,translation+mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": ""down""}",A,,False,,6716,0.02296192,"The transformation shown in the examples involves two changes:
+1.  **Rotation:** The digit is rotated 180 degrees (upside down).
+    *   Example 1: '5' becomes an inverted '5' (resembling a '2').
+    *   Example 2: '4' becomes an inverted '4'.
+    *   Example 3: '7' becomes an inverted '7'.
+2.  **Position:** The digit moves from the center of the image to the bottom center.
+    *   In all ""Before"" images, the digit is centered.
+    *   In all ""After"" images, the rotated digit is located at the bottom.
+
+Applying this transformation to the query image (a centered digit '3'):
+1.  **Rotate 180 degrees:** The '3' becomes an inverted '3' (resembling an 'E' or the Greek letter epsilon).
+2.  **Move to bottom:** The inverted digit is placed at the bottom of the image.
+
+Candidate A shows an inverted '3' located at the bottom.
+Candidate B shows an inverted '3' located at the top.
+Candidate C shows a normal '3' located at the top.
+Candidate D shows a normal '3' located at the bottom.
+
+Therefore, Candidate A is the correct result.
+
+A"
+TM07,translation+mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": ""down""}",A,,False,,1671,0.01034688,"The transformation observed in the examples is a **180-degree rotation** followed by a **translation to the bottom** of the frame.
+
+1.  **Example 1:** The '7' is rotated 180 degrees (becoming an upside-down shape) and moved to the bottom.
+2.  **Example 2:** The '4' is rotated 180 degrees (becoming an upside-down '4') and moved to the bottom.
+3.  **Example 3:** The '2' is rotated 180 degrees (becoming a '5'-like shape) and moved to the bottom.
+
+Applying this to the **Query** image (a '3'):
+-   **Rotation:** Rotating a '3' by 180 degrees results in a shape that looks like a backwards '3' or the Greek letter epsilon ($\varepsilon$), with the curves facing left.
+-   **Translation:** The resulting shape should be positioned at the bottom of the image.
+
+Looking at the candidates:
+-   **Candidate A:** Shows the rotated '3' (epsilon shape) at the bottom. This matches the transformation.
+-   **Candidate B:** Shows the original upright '3' in the center.
+-   **Candidate C:** Shows the upright '3' at the bottom.
+-   **Candidate D:** Shows the rotated '3' in the center.
+
+Therefore, Candidate A is the correct result.
+
+A"
+TM08,translation+mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": ""left""}",A,,False,,13745,0.06834528,"The transformation shown in the examples is a **180-degree rotation** of the digit.
+-   **Example 1:** The '7' is rotated 180 degrees (upside down).
+-   **Example 2:** The '3' is rotated 180 degrees.
+-   **Example 3:** The '2' is rotated 180 degrees.
+
+Additionally, looking at the position of the digits:
+-   In all ""After"" images, the digit is positioned on the **left side** of the frame.
+-   In Example 1, the input '7' was on the right, so rotating it 180 degrees naturally places it on the left.
+-   In Examples 2 and 3, the inputs appear roughly centered or slightly right, but the outputs are distinctly on the left. This suggests a consistent positioning to the left side in the output, or that the inputs were actually slightly right-aligned.
+
+Applying this to the **Query**:
+-   The input is a '4'.
+-   Rotating it 180 degrees results in an upside-down '4' (which looks somewhat like a 'h' or a gamma shape).
+-   Based on the examples, the result should be positioned on the **left side**.
+
+**Candidate A** shows an upside-down '4' on the left side.
+**Candidate D** shows an upside-down '4' on the right side.
+
+Therefore, Candidate A is the correct answer.
+
+A"
+TM09,translation+mirror,"{""rot"": 0, ""mirror"": ""h"", ""move"": ""left""}",D,D,True,mirror + move,23664,0.07687552,"The transformation observed in the examples is a **90-degree counter-clockwise rotation**. Additionally, for the digits '2' and '3', the resulting image is shifted to the **left**. The digit '7' remains somewhat centered, possibly due to its shape or size, but the dominant pattern for the query image (which resembles a '5' or 'S', similar to the '2' in Example 2) would follow the shift.
+
+The query image shows a '5' (or an 'S' shape). Rotating it 90 degrees counter-clockwise would result in a shape lying on its side, similar to the result in Example 2. Following the position pattern from Examples 2 and 3, the object should be on the left side of the image.
+
+Candidate D shows a rotated digit (resembling a '2' or '5') on the left side.
+
+D"
