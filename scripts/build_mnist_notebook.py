@@ -54,7 +54,7 @@ MODELS = {
     "openai/gpt-6-luna": None,
     "meta/muse-glimmer-30b": 48000,
     "google/gemma-4-31b-it": None,
-    "meta-llama/llama-4-maverick": None,
+    # "meta-llama/llama-4-maverick": None,   # dropped: no valid answers in the first run
     "qwen/qwen3-vl-235b-a22b-instruct": None,
     # "openai/gpt-6.2-astra": 48000,      # about $5 for both prompt versions; uncomment to include
 }
@@ -104,7 +104,10 @@ for m in MODELS:
             print(f"{m} / {p}: not run"); continue
         recs = [json.loads(l) for l in f.read_text().splitlines()]
         errs = [r.get("error") for r in recs if r.get("error")]
-        d = score(BATCH, f, "inputs_system.json" if p == "system" else "inputs.json")
+        try:
+            d = score(BATCH, f, "inputs_system.json" if p == "system" else "inputs.json")
+        except KeyError:                    # older eval_batch.py: no valid answers at all
+            d = pd.DataFrame()
         print(f"{m} / {p}: {len(d)} scored answers, {len(errs)} failed calls" + (f" — e.g. {str(errs[-1])[:200]}" if errs else ""))
         if len(d):
             d["model"], d["prompt"] = m, p
