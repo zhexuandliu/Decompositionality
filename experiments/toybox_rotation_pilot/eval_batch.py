@@ -61,7 +61,8 @@ def score(batch: Path, out_jsonl: Path, inputs_name: str = "inputs.json"):
                      "choice": ch, "correct": ch == q["answer"], "chosen_kind": kind,
                      "reasoning_tokens": ((r.get("usage") or {}).get("completion_tokens_details") or {}).get("reasoning_tokens"),
                      "cost": (r.get("usage") or {}).get("cost"), "raw": r.get("raw_response")})
-    return pd.DataFrame(rows).sort_values("qid")
+    cols = ["qid", "task", "rule", "answer", "choice", "correct", "chosen_kind", "reasoning_tokens", "cost", "raw"]
+    return pd.DataFrame(rows, columns=cols).sort_values("qid")       # empty (but well-formed) if no valid response
 
 
 def main():

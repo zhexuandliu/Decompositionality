@@ -100,8 +100,13 @@ frames = []
 for m in MODELS:
     for p in PROMPTS:
         f = resp_file(m, p)
-        if f.exists():
-            d = score(BATCH, f, "inputs_system.json" if p == "system" else "inputs.json")
+        if not f.exists():
+            print(f"{m} / {p}: not run"); continue
+        recs = [json.loads(l) for l in f.read_text().splitlines()]
+        errs = [r.get("error") for r in recs if r.get("error")]
+        d = score(BATCH, f, "inputs_system.json" if p == "system" else "inputs.json")
+        print(f"{m} / {p}: {len(d)} scored answers, {len(errs)} failed calls" + (f" — e.g. {str(errs[-1])[:200]}" if errs else ""))
+        if len(d):
             d["model"], d["prompt"] = m, p
             frames.append(d)
 df = pd.concat(frames, ignore_index=True)
