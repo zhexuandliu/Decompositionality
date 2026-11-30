@@ -56,6 +56,7 @@ MODELS = {
     "google/gemma-4-31b-it": None,
     # "meta-llama/llama-4-maverick": None,   # dropped: no valid answers in the first run
     "qwen/qwen3-vl-235b-a22b-instruct": None,
+    "qwen/qwen3.6-27b": 48000,            # newer Qwen; may reason at length, so a large output cap
     # "openai/gpt-6.2-astra": 48000,      # about $5 for both prompt versions; uncomment to include
 }
 PROMPTS = {"no_system": [], "system": ["--system"]}
