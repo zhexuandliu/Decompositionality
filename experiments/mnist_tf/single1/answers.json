@@ -1,6 +1,7 @@
 {
   "preamble": "You will be given a transformation and two images of a handwritten digit on a black background. Rotations and mirrors are about the digit's own centre; a move shifts the digit by a quarter of the image width.",
   "question": "Is Image 2 exactly Image 1 after this transformation? Answer with exactly one word: True or False.",
+  "question_first": false,
   "system_prompt": "You are a careful visual reasoning assistant. Each task gives a transformation in words and two images of a handwritten digit. Compare the two images closely and decide whether the second image is exactly the first image after the stated transformation. Answer with exactly one word: True or False.",
   "instructions": {
     "I": "Leave the digit exactly as it is now.",

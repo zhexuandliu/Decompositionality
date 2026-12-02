@@ -1,6 +1,7 @@
 """Single operations with the rule given in words, True/False: 10 digits x 4 instructions x {True, False} = 80 questions.
 
-Usage:  python make_single_questions.py --mnist <dir with t10k-*-ubyte.gz> [--out single1] [--seed 0]
+Usage:  python make_single_questions.py --mnist <dir with t10k-*-ubyte.gz> [--out single1]
+        python make_single_questions.py --mnist <dir> --question-first --out single1_qfirst
 
 Each question: a fixed preamble, one instruction (I, T, R or M), Image 1 (Before), Image 2 (After), then
 "True or False?". The instructions play the roles of the grid model's identity / A / B / C:
@@ -59,7 +60,9 @@ PREAMBLE = ("You will be given a transformation and two images of a handwritten 
 SYSTEM_PROMPT = ("You are a careful visual reasoning assistant. Each task gives a transformation in words and two images "
                  "of a handwritten digit. Compare the two images closely and decide whether the second image is exactly "
                  "the first image after the stated transformation. Answer with exactly one word: True or False.")
-QUESTION = "Is Image 2 exactly Image 1 after this transformation? Answer with exactly one word: True or False."
+ASK = "Is Image 2 exactly Image 1 after this transformation?"
+ANSWER_FORMAT = "Answer with exactly one word: True or False."
+QUESTION = f"{ASK} {ANSWER_FORMAT}"
 INSTR = {"I": "Leave the digit exactly as it is now.",
          "T": "Move the digit right by a quarter width.",
          "R": "Rotate the digit 90 degrees clockwise.",
@@ -100,11 +103,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mnist", required=True, type=Path)
     ap.add_argument("--out", default=HERE / "single1", type=Path)
+    ap.add_argument("--question-first", action="store_true",
+                    help="ask the question before the images (only the answer format stays after them); "
+                         "conventionally written to single1_qfirst")
     a = ap.parse_args()
     X, Y = load_mnist(a.mnist)
     (a.out / "system_prompt.txt").parent.mkdir(parents=True, exist_ok=True)
     (a.out / "system_prompt.txt").write_text(SYSTEM_PROMPT + "\n")    # sent only with eval_tf.py --system
-    answers = {"preamble": PREAMBLE, "question": QUESTION, "system_prompt": SYSTEM_PROMPT, "instructions": INSTR, "image_px": OUT,
+    answers = {"preamble": PREAMBLE, "question": QUESTION, "question_first": a.question_first, "system_prompt": SYSTEM_PROMPT, "instructions": INSTR, "image_px": OUT,
                "afters": AFTERS, "digits": {}, "questions": {}}
     for i, j in enumerate(MNIST_INDICES):
         digit = int(Y[j])
@@ -121,11 +127,12 @@ def main():
                 if after not in used:
                     to_image(render(X[j], **AFTERS[after])).save(d / f"after_{after}.png")
                     used.add(after)
-                content = [{"type": "text", "text": f"{PREAMBLE}\nTransformation: {INSTR[op]}\nImage 1:"},
+                ask = f"\n{ASK}" if a.question_first else ""
+                content = [{"type": "text", "text": f"{PREAMBLE}\nTransformation: {INSTR[op]}{ask}\nImage 1:"},
                            {"type": "image", "file": "images/before.png"},
                            {"type": "text", "text": "Image 2:"},
                            {"type": "image", "file": f"images/after_{after}.png"},
-                           {"type": "text", "text": QUESTION}]
+                           {"type": "text", "text": ANSWER_FORMAT if a.question_first else QUESTION}]
                 tf = "true" if label else "false"
                 (a.out / did / f"inputs_{op}_{tf}.json").write_text(json.dumps({"content": content}, indent=2))
                 answers["questions"][f"{did}_{op}_{tf}"] = {"digit_id": did, "instruction": op, "after": after,

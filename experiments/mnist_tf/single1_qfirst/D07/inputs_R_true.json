@@ -1,0 +1,24 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "You will be given a transformation and two images of a handwritten digit on a black background. Rotations and mirrors are about the digit's own centre; a move shifts the digit by a quarter of the image width.\nTransformation: Rotate the digit 90 degrees clockwise.\nIs Image 2 exactly Image 1 after this transformation?\nImage 1:"
+    },
+    {
+      "type": "image",
+      "file": "images/before.png"
+    },
+    {
+      "type": "text",
+      "text": "Image 2:"
+    },
+    {
+      "type": "image",
+      "file": "images/after_rot_cw.png"
+    },
+    {
+      "type": "text",
+      "text": "Answer with exactly one word: True or False."
+    }
+  ]
+}
