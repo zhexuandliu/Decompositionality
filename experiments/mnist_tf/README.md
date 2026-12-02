@@ -63,7 +63,8 @@ not flat or tiny.
   with default settings; notebook 59 runs Qwen 3.8 27B with reasoning off, without and with the system prompt.
 * `single1_qfirst/`: the same 80 questions with the question before the images ("… Transformation: <rule>
   / Is Image 2 exactly Image 1 after this transformation? / Image 1 / Image 2 / Answer with exactly one word: True or
-  False."); same images. Notebook 60 compares it with `single1` (Qwen 3.8 27B, reasoning off).
+  False."); same images. Notebook 60 compares it with `single1` (Qwen 3.8 27B, reasoning off). Notebook 61 runs it with Qwen 3.8 27B, Gemma 4 31B and
+  Nemotron 3.5 Super VL (reasoning on and off), Muse Glimmer 30B and Mistral Medium 3.5 (default settings).
 
 ```bash
 python make_single_questions.py --mnist <dir with t10k-images-idx3-ubyte.gz, t10k-labels-idx1-ubyte.gz>

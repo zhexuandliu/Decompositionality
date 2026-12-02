@@ -1,16 +1,17 @@
 """One OpenRouter call per True/False question (resumable; failed or changed questions are re-called on a re-run).
 
-Usage:  OPENROUTER_API_KEY=... python eval_tf.py --batch single1 --model qwen/qwen3.8-27b [--reasoning default|off]
+Usage:  OPENROUTER_API_KEY=... python eval_tf.py --batch single1 --model qwen/qwen3.8-27b [--reasoning default|on|off]
 
 * The request is built from <digit>/inputs_<op>_<true|false>.json and the images only; answers.json is read only
   when scoring.
 * --reasoning default (the default): the provider's default settings (no reasoning or temperature override) and a
   48,000-token output cap so long reasoning is not truncated.
+  --reasoning on: reasoning explicitly enabled (for models that do not reason by default), otherwise as default.
   --reasoning off: reasoning disabled and temperature 0, as an interpretability run would use.
   Both ask for the top-5 logprobs of the answer token (P(True) is saved when the provider returns them); a request
   with logprobs that is refused is sent once more without them.
 * --system sends <batch>/system_prompt.txt as a system message before the question.
-* Responses go to <batch>/model_outputs/responses_<model>[_off][_system].jsonl.
+* Responses go to <batch>/model_outputs/responses_<model>[_on|_off][_system].jsonl.
 """
 from __future__ import annotations
 
@@ -132,8 +133,8 @@ def main():
     ap.add_argument("--model", required=True)
     ap.add_argument("--workers", default=8, type=int)
     ap.add_argument("--limit", default=None, type=int, help="call at most this many new questions (pilot)")
-    ap.add_argument("--reasoning", default="default", choices=["default", "off"],
-                    help="default: provider defaults (default); off: reasoning disabled, temperature 0")
+    ap.add_argument("--reasoning", default="default", choices=["default", "on", "off"],
+                    help="default: provider defaults (default); on: reasoning enabled; off: reasoning disabled, temperature 0")
     ap.add_argument("--system", action="store_true", help="send <batch>/system_prompt.txt as a system message")
     ap.add_argument("--max-tokens", default=None, type=int,
                     help="default 48000 (provider defaults), 1024 with reasoning off")
@@ -142,7 +143,7 @@ def main():
     if not key:
         raise SystemExit("OPENROUTER_API_KEY is not set; no call made.")
     system = (a.batch / "system_prompt.txt").read_text().strip() if a.system else None
-    tag = a.model.replace("/", "_") + ("_off" if a.reasoning == "off" else "") + ("_system" if a.system else "")
+    tag = a.model.replace("/", "_") + ({"default": "", "on": "_on", "off": "_off"}[a.reasoning]) + ("_system" if a.system else "")
     outdir = a.batch / "model_outputs"
     outdir.mkdir(exist_ok=True)
     out = outdir / f"responses_{tag}.jsonl"
@@ -165,6 +166,8 @@ def main():
         body.update(model=a.model, max_tokens=max_tokens)
         if a.reasoning == "off":
             body.update(temperature=0, reasoning={"enabled": False})
+        elif a.reasoning == "on":
+            body["reasoning"] = {"enabled": True}
         rec = post({**body, "logprobs": True, "top_logprobs": 5}, key)
         used_lp = rec.get("error") is None
         if not used_lp:
