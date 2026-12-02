@@ -56,6 +56,9 @@ MIN_HEIGHT, MIN_WIDTH = 16, 10   # ink bounding box (px of the 28x28 patch): no 
 PREAMBLE = ("You will be given a transformation and two images of a handwritten digit on a black background. "
             "Rotations and mirrors are about the digit's own centre; a move shifts the digit by a quarter of the image "
             "width.")
+SYSTEM_PROMPT = ("You are a careful visual reasoning assistant. Each task gives a transformation in words and two images "
+                 "of a handwritten digit. Compare the two images closely and decide whether the second image is exactly "
+                 "the first image after the stated transformation. Answer with exactly one word: True or False.")
 QUESTION = "Is Image 2 exactly Image 1 after this transformation? Answer with exactly one word: True or False."
 INSTR = {"I": "Leave the digit exactly as it is now.",
          "T": "Move the digit right by a quarter width.",
@@ -99,7 +102,9 @@ def main():
     ap.add_argument("--out", default=HERE / "single1", type=Path)
     a = ap.parse_args()
     X, Y = load_mnist(a.mnist)
-    answers = {"preamble": PREAMBLE, "question": QUESTION, "instructions": INSTR, "image_px": OUT,
+    (a.out / "system_prompt.txt").parent.mkdir(parents=True, exist_ok=True)
+    (a.out / "system_prompt.txt").write_text(SYSTEM_PROMPT + "\n")    # sent only with eval_tf.py --system
+    answers = {"preamble": PREAMBLE, "question": QUESTION, "system_prompt": SYSTEM_PROMPT, "instructions": INSTR, "image_px": OUT,
                "afters": AFTERS, "digits": {}, "questions": {}}
     for i, j in enumerate(MNIST_INDICES):
         digit = int(Y[j])

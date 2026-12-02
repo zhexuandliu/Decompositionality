@@ -57,10 +57,13 @@ not flat or tiny.
 
 * `single1/D??/images/before.png`, `after_<kind>.png`; `single1/D??/inputs_<I|T|R|M>_<true|false>.json` (the exact
   message); `single1/answers.json` (read only when scoring); `single1/viewer.html` (all 80 questions).
-* `single1/model_outputs/`: responses and scores. Notebook 58 runs the candidate models.
+* `single1/system_prompt.txt`: an optional system prompt (describes the task, names no transformation), sent only
+  with `eval_tf.py --system`.
+* `single1/model_outputs/`: responses and scores. Notebook 58 runs Qwen 3.8 27B, Muse Glimmer 30B and Gemma 4 31B
+  with default settings; notebook 59 runs Qwen 3.8 27B with reasoning off, without and with the system prompt.
 
 ```bash
 python make_single_questions.py --mnist <dir with t10k-images-idx3-ubyte.gz, t10k-labels-idx1-ubyte.gz>
 OPENROUTER_API_KEY=... python eval_tf.py --batch single1 --model qwen/qwen3.8-27b                  # provider defaults
-OPENROUTER_API_KEY=... python eval_tf.py --batch single1 --model qwen/qwen3.8-27b --reasoning off  # reasoning off, temperature 0
+OPENROUTER_API_KEY=... python eval_tf.py --batch single1 --model qwen/qwen3.8-27b --reasoning off [--system]  # reasoning off, temperature 0
 ```

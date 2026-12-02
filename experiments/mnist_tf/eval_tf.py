@@ -9,7 +9,8 @@ Usage:  OPENROUTER_API_KEY=... python eval_tf.py --batch single1 --model qwen/qw
   --reasoning off: reasoning disabled and temperature 0, as an interpretability run would use.
   Both ask for the top-5 logprobs of the answer token (P(True) is saved when the provider returns them); a request
   with logprobs that is refused is sent once more without them.
-* Responses go to <batch>/model_outputs/responses_<model>[_off].jsonl.
+* --system sends <batch>/system_prompt.txt as a system message before the question.
+* Responses go to <batch>/model_outputs/responses_<model>[_off][_system].jsonl.
 """
 from __future__ import annotations
 
@@ -32,7 +33,7 @@ def questions(batch: Path) -> dict:
     return {f"{f.parent.name}_{f.stem[len('inputs_'):]}": f for f in sorted(batch.glob("*/inputs_*.json"))}
 
 
-def build_request(inputs: Path) -> dict:
+def build_request(inputs: Path, system: str | None = None) -> dict:
     content = []
     for item in json.loads(inputs.read_text())["content"]:
         if item["type"] == "text":
@@ -40,11 +41,12 @@ def build_request(inputs: Path) -> dict:
         else:
             b64 = base64.b64encode((inputs.parent / item["file"]).read_bytes()).decode()
             content.append({"type": "image_url", "image_url": {"url": f"data:image/png;base64,{b64}"}})
-    return {"messages": [{"role": "user", "content": content}], "usage": {"include": True}}
+    messages = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": content}]
+    return {"messages": messages, "usage": {"include": True}}
 
 
-def fingerprint(inputs: Path) -> str:
-    h = hashlib.sha256(inputs.read_bytes())
+def fingerprint(inputs: Path, system: str | None = None) -> str:
+    h = hashlib.sha256(inputs.read_bytes() + (system or "").encode())
     for item in json.loads(inputs.read_text())["content"]:
         if item["type"] == "image":
             h.update((inputs.parent / item["file"]).read_bytes())
@@ -100,14 +102,14 @@ def p_true(logprobs):
     return None
 
 
-def score(batch: Path, out_jsonl: Path):
+def score(batch: Path, out_jsonl: Path, system: str | None = None):
     import pandas as pd
     ans = json.loads((batch / "answers.json").read_text())["questions"]
     files = questions(batch)
     recs = {}
     for line in out_jsonl.read_text().splitlines():
         r = json.loads(line)
-        if r.get("error") is None and r["qid"] in files and r.get("inputs_sha") == fingerprint(files[r["qid"]]):
+        if r.get("error") is None and r["qid"] in files and r.get("inputs_sha") == fingerprint(files[r["qid"]], system):
             recs[r["qid"]] = r
     rows = []
     for qid, r in recs.items():
@@ -132,13 +134,15 @@ def main():
     ap.add_argument("--limit", default=None, type=int, help="call at most this many new questions (pilot)")
     ap.add_argument("--reasoning", default="default", choices=["default", "off"],
                     help="default: provider defaults (default); off: reasoning disabled, temperature 0")
+    ap.add_argument("--system", action="store_true", help="send <batch>/system_prompt.txt as a system message")
     ap.add_argument("--max-tokens", default=None, type=int,
                     help="default 48000 (provider defaults), 1024 with reasoning off")
     a = ap.parse_args()
     key = os.environ.get("OPENROUTER_API_KEY")
     if not key:
         raise SystemExit("OPENROUTER_API_KEY is not set; no call made.")
-    tag = a.model.replace("/", "_") + ("_off" if a.reasoning == "off" else "")
+    system = (a.batch / "system_prompt.txt").read_text().strip() if a.system else None
+    tag = a.model.replace("/", "_") + ("_off" if a.reasoning == "off" else "") + ("_system" if a.system else "")
     outdir = a.batch / "model_outputs"
     outdir.mkdir(exist_ok=True)
     out = outdir / f"responses_{tag}.jsonl"
@@ -148,16 +152,16 @@ def main():
         for l in out.read_text().splitlines():
             r = json.loads(l)
             if (r.get("error") is None and r.get("finish_reason") != "length" and r["qid"] in files
-                    and r.get("inputs_sha") == fingerprint(files[r["qid"]])):
+                    and r.get("inputs_sha") == fingerprint(files[r["qid"]], system)):
                 done.add(r["qid"])
     todo = [q for q in files if q not in done][: a.limit]
-    print(f"{len(done)} done, {len(todo)} to call ({a.model}, reasoning {a.reasoning})")
+    print(f"{len(done)} done, {len(todo)} to call ({a.model}, reasoning {a.reasoning}, system prompt {a.system})")
     max_tokens = a.max_tokens or (1024 if a.reasoning == "off" else 48000)
     temperature = 0 if a.reasoning == "off" else None
     lock = threading.Lock()
 
     def one(qid):
-        body = build_request(files[qid])
+        body = build_request(files[qid], system)
         body.update(model=a.model, max_tokens=max_tokens)
         if a.reasoning == "off":
             body.update(temperature=0, reasoning={"enabled": False})
@@ -165,8 +169,8 @@ def main():
         used_lp = rec.get("error") is None
         if not used_lp:
             rec = post(body, key)
-        rec = {"qid": qid, "inputs_sha": fingerprint(files[qid]), "model_requested": a.model,
-               "reasoning_setting": a.reasoning, "max_tokens": max_tokens, "temperature": temperature,
+        rec = {"qid": qid, "inputs_sha": fingerprint(files[qid], system), "model_requested": a.model,
+               "reasoning_setting": a.reasoning, "system_prompt": system, "max_tokens": max_tokens, "temperature": temperature,
                "logprobs_requested": used_lp, **rec}
         with lock, out.open("a") as fh:
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
@@ -174,7 +178,7 @@ def main():
 
     with ThreadPoolExecutor(a.workers) as ex:
         list(ex.map(one, todo))
-    df = score(a.batch, out)
+    df = score(a.batch, out, system)
     if len(df):
         df.to_csv(outdir / f"scores_{tag}.csv", index=False)
         print(f"accuracy {df.correct.mean():.3f}  said True {(df.pred == True).mean():.3f}  "  # noqa: E712
