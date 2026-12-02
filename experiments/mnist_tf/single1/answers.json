@@ -1,0 +1,575 @@
+{
+  "preamble": "You will be given a transformation and two images of a handwritten digit on a black background. Rotations and mirrors are about the digit's own centre; a move shifts the digit by a quarter of the image width.",
+  "question": "Is Image 2 exactly Image 1 after this transformation? Answer with exactly one word: True or False.",
+  "instructions": {
+    "I": "Leave the digit exactly as it is now.",
+    "T": "Move the digit right by a quarter width.",
+    "R": "Rotate the digit 90 degrees clockwise.",
+    "M": "Mirror the digit horizontally (left to right)."
+  },
+  "image_px": 448,
+  "afters": {
+    "unchanged": {},
+    "move_right": {
+      "move": "right"
+    },
+    "move_left": {
+      "move": "left"
+    },
+    "move_up": {
+      "move": "up"
+    },
+    "move_down": {
+      "move": "down"
+    },
+    "rot_cw": {
+      "rot": 270
+    },
+    "rot_ccw": {
+      "rot": 90
+    },
+    "rot_180": {
+      "rot": 180
+    },
+    "mirror_lr": {
+      "mirror": "h"
+    },
+    "mirror_tb": {
+      "mirror": "v"
+    }
+  },
+  "digits": {
+    "D00": {
+      "mnist_index": 3025,
+      "digit": 4,
+      "d4_min_diff": 0.788
+    },
+    "D01": {
+      "mnist_index": 3936,
+      "digit": 7,
+      "d4_min_diff": 0.971
+    },
+    "D02": {
+      "mnist_index": 7364,
+      "digit": 2,
+      "d4_min_diff": 0.838
+    },
+    "D03": {
+      "mnist_index": 3017,
+      "digit": 4,
+      "d4_min_diff": 1.095
+    },
+    "D04": {
+      "mnist_index": 5412,
+      "digit": 7,
+      "d4_min_diff": 0.991
+    },
+    "D05": {
+      "mnist_index": 892,
+      "digit": 2,
+      "d4_min_diff": 1.028
+    },
+    "D06": {
+      "mnist_index": 6867,
+      "digit": 4,
+      "d4_min_diff": 0.711
+    },
+    "D07": {
+      "mnist_index": 4487,
+      "digit": 7,
+      "d4_min_diff": 0.908
+    },
+    "D08": {
+      "mnist_index": 9922,
+      "digit": 4,
+      "d4_min_diff": 0.725
+    },
+    "D09": {
+      "mnist_index": 8190,
+      "digit": 7,
+      "d4_min_diff": 1.121
+    }
+  },
+  "questions": {
+    "D00_I_true": {
+      "digit_id": "D00",
+      "instruction": "I",
+      "after": "unchanged",
+      "answer": true
+    },
+    "D00_I_false": {
+      "digit_id": "D00",
+      "instruction": "I",
+      "after": "move_right",
+      "answer": false
+    },
+    "D00_T_true": {
+      "digit_id": "D00",
+      "instruction": "T",
+      "after": "move_right",
+      "answer": true
+    },
+    "D00_T_false": {
+      "digit_id": "D00",
+      "instruction": "T",
+      "after": "unchanged",
+      "answer": false
+    },
+    "D00_R_true": {
+      "digit_id": "D00",
+      "instruction": "R",
+      "after": "rot_cw",
+      "answer": true
+    },
+    "D00_R_false": {
+      "digit_id": "D00",
+      "instruction": "R",
+      "after": "rot_ccw",
+      "answer": false
+    },
+    "D00_M_true": {
+      "digit_id": "D00",
+      "instruction": "M",
+      "after": "mirror_lr",
+      "answer": true
+    },
+    "D00_M_false": {
+      "digit_id": "D00",
+      "instruction": "M",
+      "after": "rot_180",
+      "answer": false
+    },
+    "D01_I_true": {
+      "digit_id": "D01",
+      "instruction": "I",
+      "after": "unchanged",
+      "answer": true
+    },
+    "D01_I_false": {
+      "digit_id": "D01",
+      "instruction": "I",
+      "after": "rot_cw",
+      "answer": false
+    },
+    "D01_T_true": {
+      "digit_id": "D01",
+      "instruction": "T",
+      "after": "move_right",
+      "answer": true
+    },
+    "D01_T_false": {
+      "digit_id": "D01",
+      "instruction": "T",
+      "after": "move_left",
+      "answer": false
+    },
+    "D01_R_true": {
+      "digit_id": "D01",
+      "instruction": "R",
+      "after": "rot_cw",
+      "answer": true
+    },
+    "D01_R_false": {
+      "digit_id": "D01",
+      "instruction": "R",
+      "after": "rot_180",
+      "answer": false
+    },
+    "D01_M_true": {
+      "digit_id": "D01",
+      "instruction": "M",
+      "after": "mirror_lr",
+      "answer": true
+    },
+    "D01_M_false": {
+      "digit_id": "D01",
+      "instruction": "M",
+      "after": "unchanged",
+      "answer": false
+    },
+    "D02_I_true": {
+      "digit_id": "D02",
+      "instruction": "I",
+      "after": "unchanged",
+      "answer": true
+    },
+    "D02_I_false": {
+      "digit_id": "D02",
+      "instruction": "I",
+      "after": "mirror_lr",
+      "answer": false
+    },
+    "D02_T_true": {
+      "digit_id": "D02",
+      "instruction": "T",
+      "after": "move_right",
+      "answer": true
+    },
+    "D02_T_false": {
+      "digit_id": "D02",
+      "instruction": "T",
+      "after": "move_up",
+      "answer": false
+    },
+    "D02_R_true": {
+      "digit_id": "D02",
+      "instruction": "R",
+      "after": "rot_cw",
+      "answer": true
+    },
+    "D02_R_false": {
+      "digit_id": "D02",
+      "instruction": "R",
+      "after": "unchanged",
+      "answer": false
+    },
+    "D02_M_true": {
+      "digit_id": "D02",
+      "instruction": "M",
+      "after": "mirror_lr",
+      "answer": true
+    },
+    "D02_M_false": {
+      "digit_id": "D02",
+      "instruction": "M",
+      "after": "mirror_tb",
+      "answer": false
+    },
+    "D03_I_true": {
+      "digit_id": "D03",
+      "instruction": "I",
+      "after": "unchanged",
+      "answer": true
+    },
+    "D03_I_false": {
+      "digit_id": "D03",
+      "instruction": "I",
+      "after": "move_right",
+      "answer": false
+    },
+    "D03_T_true": {
+      "digit_id": "D03",
+      "instruction": "T",
+      "after": "move_right",
+      "answer": true
+    },
+    "D03_T_false": {
+      "digit_id": "D03",
+      "instruction": "T",
+      "after": "unchanged",
+      "answer": false
+    },
+    "D03_R_true": {
+      "digit_id": "D03",
+      "instruction": "R",
+      "after": "rot_cw",
+      "answer": true
+    },
+    "D03_R_false": {
+      "digit_id": "D03",
+      "instruction": "R",
+      "after": "rot_ccw",
+      "answer": false
+    },
+    "D03_M_true": {
+      "digit_id": "D03",
+      "instruction": "M",
+      "after": "mirror_lr",
+      "answer": true
+    },
+    "D03_M_false": {
+      "digit_id": "D03",
+      "instruction": "M",
+      "after": "rot_180",
+      "answer": false
+    },
+    "D04_I_true": {
+      "digit_id": "D04",
+      "instruction": "I",
+      "after": "unchanged",
+      "answer": true
+    },
+    "D04_I_false": {
+      "digit_id": "D04",
+      "instruction": "I",
+      "after": "rot_cw",
+      "answer": false
+    },
+    "D04_T_true": {
+      "digit_id": "D04",
+      "instruction": "T",
+      "after": "move_right",
+      "answer": true
+    },
+    "D04_T_false": {
+      "digit_id": "D04",
+      "instruction": "T",
+      "after": "move_left",
+      "answer": false
+    },
+    "D04_R_true": {
+      "digit_id": "D04",
+      "instruction": "R",
+      "after": "rot_cw",
+      "answer": true
+    },
+    "D04_R_false": {
+      "digit_id": "D04",
+      "instruction": "R",
+      "after": "rot_180",
+      "answer": false
+    },
+    "D04_M_true": {
+      "digit_id": "D04",
+      "instruction": "M",
+      "after": "mirror_lr",
+      "answer": true
+    },
+    "D04_M_false": {
+      "digit_id": "D04",
+      "instruction": "M",
+      "after": "unchanged",
+      "answer": false
+    },
+    "D05_I_true": {
+      "digit_id": "D05",
+      "instruction": "I",
+      "after": "unchanged",
+      "answer": true
+    },
+    "D05_I_false": {
+      "digit_id": "D05",
+      "instruction": "I",
+      "after": "mirror_lr",
+      "answer": false
+    },
+    "D05_T_true": {
+      "digit_id": "D05",
+      "instruction": "T",
+      "after": "move_right",
+      "answer": true
+    },
+    "D05_T_false": {
+      "digit_id": "D05",
+      "instruction": "T",
+      "after": "move_down",
+      "answer": false
+    },
+    "D05_R_true": {
+      "digit_id": "D05",
+      "instruction": "R",
+      "after": "rot_cw",
+      "answer": true
+    },
+    "D05_R_false": {
+      "digit_id": "D05",
+      "instruction": "R",
+      "after": "unchanged",
+      "answer": false
+    },
+    "D05_M_true": {
+      "digit_id": "D05",
+      "instruction": "M",
+      "after": "mirror_lr",
+      "answer": true
+    },
+    "D05_M_false": {
+      "digit_id": "D05",
+      "instruction": "M",
+      "after": "mirror_tb",
+      "answer": false
+    },
+    "D06_I_true": {
+      "digit_id": "D06",
+      "instruction": "I",
+      "after": "unchanged",
+      "answer": true
+    },
+    "D06_I_false": {
+      "digit_id": "D06",
+      "instruction": "I",
+      "after": "move_right",
+      "answer": false
+    },
+    "D06_T_true": {
+      "digit_id": "D06",
+      "instruction": "T",
+      "after": "move_right",
+      "answer": true
+    },
+    "D06_T_false": {
+      "digit_id": "D06",
+      "instruction": "T",
+      "after": "unchanged",
+      "answer": false
+    },
+    "D06_R_true": {
+      "digit_id": "D06",
+      "instruction": "R",
+      "after": "rot_cw",
+      "answer": true
+    },
+    "D06_R_false": {
+      "digit_id": "D06",
+      "instruction": "R",
+      "after": "rot_ccw",
+      "answer": false
+    },
+    "D06_M_true": {
+      "digit_id": "D06",
+      "instruction": "M",
+      "after": "mirror_lr",
+      "answer": true
+    },
+    "D06_M_false": {
+      "digit_id": "D06",
+      "instruction": "M",
+      "after": "rot_180",
+      "answer": false
+    },
+    "D07_I_true": {
+      "digit_id": "D07",
+      "instruction": "I",
+      "after": "unchanged",
+      "answer": true
+    },
+    "D07_I_false": {
+      "digit_id": "D07",
+      "instruction": "I",
+      "after": "rot_cw",
+      "answer": false
+    },
+    "D07_T_true": {
+      "digit_id": "D07",
+      "instruction": "T",
+      "after": "move_right",
+      "answer": true
+    },
+    "D07_T_false": {
+      "digit_id": "D07",
+      "instruction": "T",
+      "after": "move_left",
+      "answer": false
+    },
+    "D07_R_true": {
+      "digit_id": "D07",
+      "instruction": "R",
+      "after": "rot_cw",
+      "answer": true
+    },
+    "D07_R_false": {
+      "digit_id": "D07",
+      "instruction": "R",
+      "after": "rot_180",
+      "answer": false
+    },
+    "D07_M_true": {
+      "digit_id": "D07",
+      "instruction": "M",
+      "after": "mirror_lr",
+      "answer": true
+    },
+    "D07_M_false": {
+      "digit_id": "D07",
+      "instruction": "M",
+      "after": "unchanged",
+      "answer": false
+    },
+    "D08_I_true": {
+      "digit_id": "D08",
+      "instruction": "I",
+      "after": "unchanged",
+      "answer": true
+    },
+    "D08_I_false": {
+      "digit_id": "D08",
+      "instruction": "I",
+      "after": "mirror_lr",
+      "answer": false
+    },
+    "D08_T_true": {
+      "digit_id": "D08",
+      "instruction": "T",
+      "after": "move_right",
+      "answer": true
+    },
+    "D08_T_false": {
+      "digit_id": "D08",
+      "instruction": "T",
+      "after": "move_up",
+      "answer": false
+    },
+    "D08_R_true": {
+      "digit_id": "D08",
+      "instruction": "R",
+      "after": "rot_cw",
+      "answer": true
+    },
+    "D08_R_false": {
+      "digit_id": "D08",
+      "instruction": "R",
+      "after": "unchanged",
+      "answer": false
+    },
+    "D08_M_true": {
+      "digit_id": "D08",
+      "instruction": "M",
+      "after": "mirror_lr",
+      "answer": true
+    },
+    "D08_M_false": {
+      "digit_id": "D08",
+      "instruction": "M",
+      "after": "mirror_tb",
+      "answer": false
+    },
+    "D09_I_true": {
+      "digit_id": "D09",
+      "instruction": "I",
+      "after": "unchanged",
+      "answer": true
+    },
+    "D09_I_false": {
+      "digit_id": "D09",
+      "instruction": "I",
+      "after": "move_right",
+      "answer": false
+    },
+    "D09_T_true": {
+      "digit_id": "D09",
+      "instruction": "T",
+      "after": "move_right",
+      "answer": true
+    },
+    "D09_T_false": {
+      "digit_id": "D09",
+      "instruction": "T",
+      "after": "unchanged",
+      "answer": false
+    },
+    "D09_R_true": {
+      "digit_id": "D09",
+      "instruction": "R",
+      "after": "rot_cw",
+      "answer": true
+    },
+    "D09_R_false": {
+      "digit_id": "D09",
+      "instruction": "R",
+      "after": "rot_ccw",
+      "answer": false
+    },
+    "D09_M_true": {
+      "digit_id": "D09",
+      "instruction": "M",
+      "after": "mirror_lr",
+      "answer": true
+    },
+    "D09_M_false": {
+      "digit_id": "D09",
+      "instruction": "M",
+      "after": "rot_180",
+      "answer": false
+    }
+  }
+}
