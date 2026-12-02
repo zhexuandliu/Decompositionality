@@ -1,7 +1,7 @@
 # MNIST rigid motions, rule given in words: True/False
 
-Purpose: find a small open-weight vision model that does this task well **in one forward pass** (reasoning off), so
-its hidden states can be analysed as in the grid model (identity baseline, Δ_o(p) = h_o(p) − h_0(p) on the Before
+Purpose: find a small open-weight vision model that does this task well (ideally in one forward pass), so its
+hidden states can be analysed as in the grid model (identity baseline, Δ_o(p) = h_o(p) − h_0(p) on the Before
 image's tokens, a low-dimensional position code, operations as small matrices).
 
 ## `single1`: single operations (80 questions)
@@ -61,5 +61,6 @@ not flat or tiny.
 
 ```bash
 python make_single_questions.py --mnist <dir with t10k-images-idx3-ubyte.gz, t10k-labels-idx1-ubyte.gz>
-OPENROUTER_API_KEY=... python eval_tf.py --batch single1 --model qwen/qwen3.6-27b    # reasoning off, temperature 0
+OPENROUTER_API_KEY=... python eval_tf.py --batch single1 --model qwen/qwen3.8-27b                  # provider defaults
+OPENROUTER_API_KEY=... python eval_tf.py --batch single1 --model qwen/qwen3.8-27b --reasoning off  # reasoning off, temperature 0
 ```

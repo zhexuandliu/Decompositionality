@@ -1,13 +1,15 @@
 """One OpenRouter call per True/False question (resumable; failed or changed questions are re-called on a re-run).
 
-Usage:  OPENROUTER_API_KEY=... python eval_tf.py --batch single1 --model qwen/qwen3.6-27b [--reasoning off|default]
+Usage:  OPENROUTER_API_KEY=... python eval_tf.py --batch single1 --model qwen/qwen3.8-27b [--reasoning default|off]
 
 * The request is built from <digit>/inputs_<op>_<true|false>.json and the images only; answers.json is read only
   when scoring.
-* Default settings are those an interpretability run would use: reasoning off, temperature 0, and the top-5
-  logprobs of the answer token when the provider offers them (P(True) is then saved too). A request with logprobs
-  that is refused is sent once more without them.
-* Responses go to <batch>/model_outputs/responses_<model>[_reasoning].jsonl.
+* --reasoning default (the default): the provider's default settings (no reasoning or temperature override) and a
+  48,000-token output cap so long reasoning is not truncated.
+  --reasoning off: reasoning disabled and temperature 0, as an interpretability run would use.
+  Both ask for the top-5 logprobs of the answer token (P(True) is saved when the provider returns them); a request
+  with logprobs that is refused is sent once more without them.
+* Responses go to <batch>/model_outputs/responses_<model>[_off].jsonl.
 """
 from __future__ import annotations
 
@@ -128,15 +130,15 @@ def main():
     ap.add_argument("--model", required=True)
     ap.add_argument("--workers", default=8, type=int)
     ap.add_argument("--limit", default=None, type=int, help="call at most this many new questions (pilot)")
-    ap.add_argument("--reasoning", default="off", choices=["off", "default"],
-                    help="off: reasoning disabled (default); default: the provider's default reasoning")
+    ap.add_argument("--reasoning", default="default", choices=["default", "off"],
+                    help="default: provider defaults (default); off: reasoning disabled, temperature 0")
     ap.add_argument("--max-tokens", default=None, type=int,
-                    help="default 1024 with reasoning off (enough to see a model that reasons anyway), 32000 otherwise")
+                    help="default 48000 (provider defaults), 1024 with reasoning off")
     a = ap.parse_args()
     key = os.environ.get("OPENROUTER_API_KEY")
     if not key:
         raise SystemExit("OPENROUTER_API_KEY is not set; no call made.")
-    tag = a.model.replace("/", "_") + ("" if a.reasoning == "off" else "_reasoning")
+    tag = a.model.replace("/", "_") + ("_off" if a.reasoning == "off" else "")
     outdir = a.batch / "model_outputs"
     outdir.mkdir(exist_ok=True)
     out = outdir / f"responses_{tag}.jsonl"
@@ -150,20 +152,21 @@ def main():
                 done.add(r["qid"])
     todo = [q for q in files if q not in done][: a.limit]
     print(f"{len(done)} done, {len(todo)} to call ({a.model}, reasoning {a.reasoning})")
-    max_tokens = a.max_tokens or (1024 if a.reasoning == "off" else 32000)
+    max_tokens = a.max_tokens or (1024 if a.reasoning == "off" else 48000)
+    temperature = 0 if a.reasoning == "off" else None
     lock = threading.Lock()
 
     def one(qid):
         body = build_request(files[qid])
-        body.update(model=a.model, temperature=0, max_tokens=max_tokens)
+        body.update(model=a.model, max_tokens=max_tokens)
         if a.reasoning == "off":
-            body["reasoning"] = {"enabled": False}
+            body.update(temperature=0, reasoning={"enabled": False})
         rec = post({**body, "logprobs": True, "top_logprobs": 5}, key)
         used_lp = rec.get("error") is None
         if not used_lp:
             rec = post(body, key)
         rec = {"qid": qid, "inputs_sha": fingerprint(files[qid]), "model_requested": a.model,
-               "reasoning_setting": a.reasoning, "max_tokens": max_tokens, "temperature": 0,
+               "reasoning_setting": a.reasoning, "max_tokens": max_tokens, "temperature": temperature,
                "logprobs_requested": used_lp, **rec}
         with lock, out.open("a") as fh:
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")

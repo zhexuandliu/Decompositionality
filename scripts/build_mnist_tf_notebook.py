@@ -16,8 +16,9 @@ NAME = "58_mnist_tf_single_open_models.ipynb"
 
 INTRO = """# MNIST single operations, rule given in words (True/False) — small open-weight models
 
-Goal: find a recent small open-weight vision model (about 30B) that does this task well **in one forward pass**
-(reasoning off), so that its hidden states can be analysed as in the grid model.
+Goal: find a recent small open-weight vision model (about 30B) that does this task well, so that its hidden states
+can be analysed as in the grid model. This run uses each model's default settings (reasoning as the provider sets
+it); `REASONING = "off"` in cell 5 re-runs with reasoning disabled.
 
 * **Question.** A fixed preamble, one instruction, Image 1 (Before), Image 2 (After): *"Is Image 2 exactly Image 1
   after this transformation? True or False."*
@@ -26,7 +27,8 @@ Goal: find a recent small open-weight vision model (about 30B) that does this ta
 * **80 questions.** 10 digits (4, 7 and 2) × 4 instructions × {True, False}. Every digit is asked with every
   instruction. False Afters: for I a changed digit; for T, R, M the unchanged digit or a near miss (other direction,
   other axis, 180°).
-* **Settings.** Reasoning off, temperature 0, top-5 logprobs when available (P(True)).
+* **Settings.** Provider defaults (no reasoning or temperature override), 48,000-token output cap; top-5 logprobs
+  when available (P(True)).
 * **Location.** `experiments/mnist_tf/single1/` (`viewer.html` shows all 80); answers are only read when scoring.
 
 **Steps.** Cell 5: pilot (2 questions per model) and projected cost. Cell 6: full run (resumable). Cell 7: results
@@ -61,15 +63,14 @@ CALL = r'''# --- 5. Pilot: 2 questions per model, then the projected cost of all
 if IN_COLAB and not os.environ.get("OPENROUTER_API_KEY"):
     from google.colab import userdata
     os.environ["OPENROUTER_API_KEY"] = userdata.get("OPENROUTER_API_KEY")      # never printed
-# Recent open-weight vision models on OpenRouter (list checked 2026-12-01), reasoning off. Models sold as reasoning
-# models (e.g. RadixArk DaisyRose 27B, Kimi K3.1 Pro) are left out for now.
+# Recent dense open-weight vision models on OpenRouter (list checked 2026-12-01).
 MODELS = [
     # dense, 27-31B
     "qwen/qwen3.8-27b",                  # 2026-08
     "meta/muse-glimmer-30b",             # 2026-08
     "google/gemma-4-31b-it",             # 2026-04
 ]
-REASONING = "off"          # reasoning disabled for every model
+REASONING = "default"      # provider defaults; "off" = reasoning disabled, temperature 0 (separate files)
 EVAL = str(TF / "eval_tf.py")
 OUT = BATCH / "model_outputs"
 def run(model, limit=None):
@@ -78,7 +79,7 @@ def run(model, limit=None):
     r = subprocess.run(cmd, capture_output=True, text=True)
     print(f"===== {model}"); print(r.stdout[-1000:]); print(r.stderr[-1000:])
 def resp_file(model):
-    return OUT / f"responses_{model.replace('/', '_')}{'' if REASONING == 'off' else '_reasoning'}.jsonl"
+    return OUT / f"responses_{model.replace('/', '_')}{'_off' if REASONING == 'off' else ''}.jsonl"
 for m in MODELS:
     run(m, limit=2)
 total = 0.0
@@ -90,7 +91,7 @@ for m in MODELS:
         print(f"{m}: no successful call", [str(r.get("error"))[:200] for r in recs][-1:]); continue
     c = sum((r["usage"].get("cost") or 0) for r in ok) / len(ok); total += 80 * c
     rt = (ok[-1]["usage"].get("completion_tokens_details") or {}).get("reasoning_tokens")
-    flag = "   <-- REASONING NOT DISABLED: drop this model or check its settings" if rt else ""
+    flag = "   <-- REASONING NOT DISABLED" if (rt and REASONING == "off") else ""
     print(f"{m:42s} answer={str(ok[-1]['raw_response'])[:12]!r:14} reasoning_tokens={rt} "
           f"logprobs={bool(ok[-1].get('logprobs'))}  cost/question=${c:.5f}  projected 80: ${80 * c:.3f}{flag}")
 print(f"\nprojected total: ${total:.2f}")
