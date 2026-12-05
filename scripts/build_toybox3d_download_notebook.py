@@ -17,8 +17,9 @@ Keeps all six rotation videos (`rxplus`, `rxminus`, `ryplus`, `ryminus`, `rzplus
 cat, duck, giraffe and horse met in the **vehicles** (37 GB) and **animals** (37 GB) archives on Zenodo. Each
 archive stops once 15 of its objects have all six videos (so at least 30 toys), or at its end.
 
-* Zenodo serves these files only as one stream (no byte ranges), and members are in random order. So most of each
-  archive must be read. The two archives are read in parallel.
+* A .tar.gz must be read from the start, and members are in random order, so most of each archive is read. Zenodo
+  limits one connection to about 1 MB/s, so each archive is fetched as consecutive 16 MB byte ranges over 16 parallel
+  connections and decompressed in order. The two archives are read at the same time.
 * Videos go to `MyDrive/decompositionality_results/toybox3d/videos/` (about 30 MB each; expect 10–20 GB on Drive).
   The Mac sees them through Google Drive sync.
 * A progress line per archive is printed every minute. If the session disconnects, run cell 3 again: saved videos
@@ -39,7 +40,7 @@ print("Colab disk free: %.0f GB" % (shutil.disk_usage("/content").free / 1e9))
 WRITE = "%%writefile /content/download.py\n" + SRC
 
 RUN = r'''# --- 3. Download (hours; progress every minute) -----------------------------------------------------------------------
-!python -u /content/download.py --out "$OUT" --target 15 --archives vehicles,animals --categories car,truck,cat,duck,giraffe,horse
+!python -u /content/download.py --out "$OUT" --target 15 --workers 16 --archives vehicles,animals --categories car,truck,cat,duck,giraffe,horse
 '''
 
 SUMMARY = r'''# --- 4. Summary ---------------------------------------------------------------------------------------------------------

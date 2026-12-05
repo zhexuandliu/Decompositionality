@@ -8,7 +8,9 @@ axis/sign contact sheet, which must be checked before any question is built.
 * **Source.** Toybox (Wang et al., 2018) on Zenodo, one ~37 GB `tar.gz` per super-category:
   * vehicles: record 1290757;
   * animals: record 1289936.
-* **No byte ranges.** Zenodo does not serve byte ranges for these archives, so they can only be streamed from the start.
+* **Byte ranges.** Zenodo serves byte ranges but limits one connection to about 1 MB/s. A `.tar.gz` still has to be
+  decompressed from the start, so `download.py` fetches consecutive 16 MB ranges over parallel connections (8
+  connections: about 4.5 MB/s from a home connection) and decompresses them in order.
 * **Member layout.** Members are `<super>/<cat>_<id>_pivothead/<cat>_<id>_pivothead_<action>.mp4`. The actions include:
   * `rxplus`, `rxminus`, `ryplus`, `ryminus`, `rzplus`, `rzminus`;
   * `hodgepodge`, and others. `members_<archive>.tsv`, written by the downloader, lists every member it read.
