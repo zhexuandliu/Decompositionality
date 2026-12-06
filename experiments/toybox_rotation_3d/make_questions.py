@@ -3,7 +3,8 @@
 Usage:  python make_questions.py --videos <dir with the .mp4 files> [--prompt v1|v2] [--out <batch dir>]
         v1 (default, out = this folder): the prompt from the spec. v2 (out = prompt_v2/): the six rotations are
         listed before the images. v3: system prompt + concise options. v4: v3 + hints on telling the six apart.
-        v5: v4 + "first decide the axis, then the direction". v6: as v5, but the answer is "<axis>, <letter>". Same image pairs, same answers; the images are shared (always in ./images).
+        v5: v4 + "first decide the axis, then the direction". v6: as v5, but the answer is "<axis>, <letter>".
+        v7: every option says where parts in Image 1 end up in Image 2 (valid in both orders); symmetric axis hints. Same image pairs, same answers; the images are shared (always in ./images).
 
 * Toys: every toy in check/pairs.json except horse_23 (its two ry videos are turntable turns) and any toy with a
   low-confidence pair. One pair per (toy, rotation video): 6 per toy.
@@ -84,10 +85,26 @@ SYSTEM_V6 = ("You are an expert in 3D spatial reasoning. You will see two photos
              "First name the axis, then give the letter, in exactly the requested form, with no explanation.")
 PROMPT_V6_TAIL = ("First name the axis (turntable, tip or picture-plane), then give the letter. Answer in exactly this "
                   "form, with nothing else: <axis>, <letter>   (for example: tip, D)")
+SYSTEM_V7 = ("You are an expert in 3D spatial reasoning. You will see two photos of the same toy taken by a fixed camera. "
+             "Between the photos the toy was turned 90° in one of six ways. Reply with a single letter only.")
+PROMPT_V7_HEAD = """Image 1 and Image 2 show the same toy, photographed by a fixed camera. Between them the toy was turned 90° in one of six ways. Each option says where parts of the toy in Image 1 end up in Image 2:
+A. Turntable turn (vertical axis): what faced the camera in Image 1 faces the left of the picture in Image 2; what faced the right faces the camera.
+B. Turntable turn (vertical axis): what faced the camera in Image 1 faces the right of the picture in Image 2; what faced the left faces the camera.
+C. Tip (horizontal axis): what faced up in Image 1 faces the camera in Image 2; what faced the camera faces down.
+D. Tip (horizontal axis): what faced the camera in Image 1 faces up in Image 2; what faced down faces the camera.
+E. Picture-plane turn, clockwise: what pointed up in Image 1 points right in Image 2; what pointed left points up.
+F. Picture-plane turn, counter-clockwise: what pointed up in Image 1 points left in Image 2; what pointed right points up.
+How to find the axis:
+- Picture-plane turn (E/F): the same side of the toy faces the camera in both images; the outline is turned like a rotated photo.
+- Turntable turn (A/B): the toy stays upright in both images, but a different side of it faces the camera.
+- Tip (C/D): in one of the two images you see the toy's top or its underside.
+Ignore the hands and where the toy is in the picture.
+First decide the axis, then the direction. Which rotation turns Image 1 into Image 2?"""
 # text before Image 1, text after Image 2, system prompt
 PROMPTS = {"v1": (PROMPT_HEAD, PROMPT_TAIL, None), "v2": (PROMPT_V2_HEAD, PROMPT_V2_TAIL, None),
            "v3": (PROMPT_V3_HEAD, PROMPT_V3_TAIL, SYSTEM_V3), "v4": (PROMPT_V4_HEAD, PROMPT_V3_TAIL, SYSTEM_V3),
-           "v5": (PROMPT_V5_HEAD, PROMPT_V3_TAIL, SYSTEM_V3), "v6": (PROMPT_V5_HEAD, PROMPT_V6_TAIL, SYSTEM_V6)}
+           "v5": (PROMPT_V5_HEAD, PROMPT_V3_TAIL, SYSTEM_V3), "v6": (PROMPT_V5_HEAD, PROMPT_V6_TAIL, SYSTEM_V6),
+           "v7": (PROMPT_V7_HEAD, PROMPT_V3_TAIL, SYSTEM_V7)}
 INVERSE = {"A": "B", "B": "A", "C": "D", "D": "C", "E": "F", "F": "E"}
 AXIS = {"rz": "vertical (turntable)", "rx": "horizontal (tip)", "ry": "picture plane"}
 OUT_SIZE = (1024, 576)

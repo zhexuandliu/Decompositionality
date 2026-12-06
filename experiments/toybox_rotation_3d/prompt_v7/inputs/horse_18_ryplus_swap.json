@@ -1,0 +1,25 @@
+{
+ "system": "You are an expert in 3D spatial reasoning. You will see two photos of the same toy taken by a fixed camera. Between the photos the toy was turned 90° in one of six ways. Reply with a single letter only.",
+ "content": [
+  {
+   "type": "text",
+   "text": "Image 1 and Image 2 show the same toy, photographed by a fixed camera. Between them the toy was turned 90° in one of six ways. Each option says where parts of the toy in Image 1 end up in Image 2:\nA. Turntable turn (vertical axis): what faced the camera in Image 1 faces the left of the picture in Image 2; what faced the right faces the camera.\nB. Turntable turn (vertical axis): what faced the camera in Image 1 faces the right of the picture in Image 2; what faced the left faces the camera.\nC. Tip (horizontal axis): what faced up in Image 1 faces the camera in Image 2; what faced the camera faces down.\nD. Tip (horizontal axis): what faced the camera in Image 1 faces up in Image 2; what faced down faces the camera.\nE. Picture-plane turn, clockwise: what pointed up in Image 1 points right in Image 2; what pointed left points up.\nF. Picture-plane turn, counter-clockwise: what pointed up in Image 1 points left in Image 2; what pointed right points up.\nHow to find the axis:\n- Picture-plane turn (E/F): the same side of the toy faces the camera in both images; the outline is turned like a rotated photo.\n- Turntable turn (A/B): the toy stays upright in both images, but a different side of it faces the camera.\n- Tip (C/D): in one of the two images you see the toy's top or its underside.\nIgnore the hands and where the toy is in the picture.\nFirst decide the axis, then the direction. Which rotation turns Image 1 into Image 2?\nImage 1:"
+  },
+  {
+   "type": "image",
+   "file": "../images/horse_18_pivothead_ryplus_f0120.jpg"
+  },
+  {
+   "type": "text",
+   "text": "Image 2:"
+  },
+  {
+   "type": "image",
+   "file": "../images/horse_18_pivothead_ryplus_f0015.jpg"
+  },
+  {
+   "type": "text",
+   "text": "Answer with one letter (A-F) only."
+  }
+ ]
+}

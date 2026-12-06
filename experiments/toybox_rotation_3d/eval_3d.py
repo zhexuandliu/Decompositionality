@@ -156,6 +156,11 @@ def report():
                   f"invalid replies {int((~d.valid).sum())}; cost ${d.cost.fillna(0).sum():.3f}", ""]
         typ = d.assign(type=d.video_axis.map({"rz": "turntable (A/B)", "rx": "tip (C/D)", "ry": "picture plane (E/F)"}))
         lines += ["Accuracy by rotation type:", "", typ.groupby("type").correct_bool.mean().round(3).to_markdown(), ""]
+        sw = d.swapped.astype(str).str.lower() == "true"
+        lines += [f"Accuracy by image order: original (Image 1 = start pose) {d[~sw].correct_bool.mean():.3f}, "
+                  f"swapped (Image 1 = rotated pose) {d[sw].correct_bool.mean():.3f}; by type and order:", "",
+                  typ.assign(order=np.where(sw, "swapped", "original")).pivot_table(
+                      index="type", columns="order", values="correct_bool", aggfunc="mean").round(3).to_markdown(), ""]
         cm = pd.crosstab(d.correct, d.answer.fillna("invalid")).reindex(index=list(LETTERS))
         lines += ["Confusion (rows = true, columns = chosen):", "", cm.fillna(0).astype(int).to_markdown(), ""]
         lines += ["Accuracy by toy:", "", d.groupby("toy").correct_bool.mean().round(2).to_frame().T.to_markdown(), ""]

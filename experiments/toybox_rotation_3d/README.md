@@ -114,6 +114,22 @@ without the letter bias: accuracy 0.68, axis 0.96, direction 0.68 (25 questions)
   generated before the letter. `eval_3d.py` parses both forms, reads the letter scores at the letter, and reports the
   stated-axis accuracy. Run in notebook 67.
 
+## Prompt v7 (`prompt_v7/`)
+
+Results of notebook 67, reasoning off, 40 questions:
+
+| prompt | accuracy | swap consistency | other |
+|---|---|---|---|
+| v5 | 0.525 | 0.20 | letter scores without the letter bias: accuracy 0.67, axis 0.92, direction 0.71 |
+| v6 | 0.425 | | 12 invalid replies: the model started explaining |
+
+The hints of v4 and v5 describe the change from the upright start pose, so they do not apply to the swapped
+questions, where Image 1 is the rotated pose. Without hints, v2 already scores 0.40 on the original order and 0.20 on
+the swapped order.
+
+v7 states every option as "what faced X in Image 1 faces Y in Image 2", which holds in both orders. Its axis hints are
+symmetric. The report now gives accuracy by image order. Notebook 69 runs v5 and v7.
+
 ## Files
 
 | file | what |

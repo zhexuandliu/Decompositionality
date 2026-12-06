@@ -12,6 +12,14 @@ Accuracy by rotation type:
 | tip (C/D)           |          0.286 |
 | turntable (A/B)     |          0.5   |
 
+Accuracy by image order: original (Image 1 = start pose) 0.400, swapped (Image 1 = rotated pose) 0.200; by type and order:
+
+| type                |   original |   swapped |
+|:--------------------|-----------:|----------:|
+| picture plane (E/F) |      0.167 |     0     |
+| tip (C/D)           |      0.429 |     0.143 |
+| turntable (A/B)     |      0.571 |     0.429 |
+
 Confusion (rows = true, columns = chosen):
 
 | correct   |   A |   B |   C |   D |   E |
@@ -46,6 +54,14 @@ Accuracy by rotation type:
 | picture plane (E/F) |          1     |
 | tip (C/D)           |          0.786 |
 | turntable (A/B)     |          1     |
+
+Accuracy by image order: original (Image 1 = start pose) 0.900, swapped (Image 1 = rotated pose) 0.950; by type and order:
+
+| type                |   original |   swapped |
+|:--------------------|-----------:|----------:|
+| picture plane (E/F) |      1     |     1     |
+| tip (C/D)           |      0.714 |     0.857 |
+| turntable (A/B)     |      1     |     1     |
 
 Confusion (rows = true, columns = chosen):
 
