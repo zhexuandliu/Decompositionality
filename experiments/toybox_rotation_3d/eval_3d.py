@@ -2,6 +2,7 @@
 single letter is logged and scored wrong.
 
 Usage:  OPENROUTER_API_KEY=... python eval_3d.py --model qwen/qwen3.8-27b [--reasoning off|on|default] [--limit N]
+                                                    [--subset subset40.json]   (only the qids listed there)
         python eval_3d.py --report            (scores every responses_*.jsonl into results/ and writes report.md)
 
 * reasoning off (default): reasoning disabled, temperature 0, 64-token cap. on: reasoning enabled, 48,000 cap.
@@ -157,6 +158,7 @@ def main():
     ap.add_argument("--reasoning", default="off", choices=["off", "on", "default"])
     ap.add_argument("--workers", default=8, type=int)
     ap.add_argument("--limit", default=None, type=int)
+    ap.add_argument("--subset", default=None, type=Path, help="JSON file with a list 'qids': call only these")
     ap.add_argument("--report", action="store_true")
     a = ap.parse_args()
     if a.report:
@@ -165,6 +167,9 @@ def main():
     if not key:
         raise SystemExit("OPENROUTER_API_KEY is not set; no call made.")
     qs = load()
+    if a.subset:
+        keep = set(json.loads((a.subset if a.subset.is_absolute() else HERE / a.subset).read_text())["qids"])
+        qs = {k: v for k, v in qs.items() if k in keep}
     res = HERE / "results"
     res.mkdir(exist_ok=True)
     out = res / f"responses_{a.model.replace('/', '_')}{ {'default': '', 'on': '_on', 'off': '_off'}[a.reasoning] }.jsonl"
