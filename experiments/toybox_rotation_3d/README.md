@@ -1,7 +1,7 @@
 # Toybox 3D rotations: name the 90° rotation (behavioural screen) — work in progress
 
-Status: downloading the videos (notebook 62). No questions have been generated yet. The next step is the
-axis/sign contact sheet, which must be checked before any question is built.
+Status: 360 questions built (30 toys × 6 rotations × 2 orders), axis/sign mapping confirmed. Not yet run on any
+model: `notebooks/63_toybox3d_eval.ipynb` (OpenRouter) is ready. Hand-mask control not built yet (see below).
 
 ## Data layout found
 
@@ -21,22 +21,61 @@ axis/sign contact sheet, which must be checked before any question is built.
   * 103 `ry` videos, 3 `rx` and 8 `rz`;
   * no object has all six.
 
-## Axis convention (from the frames, to be confirmed on the contact sheet)
+## Axis convention (checked on the frames; confirmed)
 
-The Toybox names do **not** follow the axis order that the task spec assumed:
-
-| video | motion seen in the frames | prompt options |
+| video | motion seen in the frames | letter |
 |---|---|---|
-| `ry` | in the picture plane (as in the pilot, where `ryminus` = counter-clockwise) | E / F |
-| `rz` | about the vertical axis, like a turntable (`truck_08_rzminus`: side, front, other side, back) | A / B |
-| `rx` | about the horizontal axis, tumbling (`truck_08_rxplus`: side, top, side, underside) | C / D |
+| `rz+` / `rz-` | turntable about the vertical axis: the toy's front / back turns to the camera | B / A |
+| `rx+` / `rx-` | tip about the horizontal axis: the top / the underside turns to the camera | C / D |
+| `ry+` / `ry-` | in the picture plane, clockwise / counter-clockwise | E / F |
 
-* The toy turns about twice per video: roughly 90° every 2–2.5 s, by hand.
-* In `rx`, the hands hold the toy at both ends.
+* **The Toybox names differ from the original spec.** `ry` is the picture-plane rotation and `rz` is the turntable,
+  not the other way round.
+* **The sign means "which end comes to the camera", not a fixed direction.** In the turntable videos the sign says
+  which end of the toy comes to the camera. Every toy starts facing left except car_28, which faces right, so
+  car_28's `rz+` shows A and its `rz-` shows B.
+* **Labels come from the frames.** Every question is labelled with the letter its frames show, which
+  `check_pairs.py` derives from the recorded poses.
+* **One toy has mislabelled videos.** horse_23's two `ry` videos are turntable turns, so the toy is excluded.
+
+## How the questions were built
+
+1. `download.py` / notebook 62 kept the six rotation videos of 44 toys: cars, trucks, cats, ducks, giraffes and horses,
+   none with rotational symmetry. They are stored on Drive at `decompositionality_results/toybox3d/videos/` and copied
+   locally.
+2. `sheets.py` made contact sheets of the first 7 s of each video, one frame every 0.25 s. Frames are picked by eye,
+   one pair per video:
+   * the start frame comes just before the first turn;
+   * the end frame is about 90° later.
+   * The picks record the poses: where the front points, which side faces the camera, and the in-plane sense.
+3. `check_pairs.py` derived the letter of each pair from those poses and built `check/mapping.html` and
+   `check/all_pairs.html`. The thumbnails in `check/img` are for checking only.
+4. Toys kept: 30 of 44.
+   * Excluded: every toy with a low-confidence pick (hands hiding the toy, the toy leaving the frame), and horse_23.
+   * The `pick_confidence` and `pick_notes` of each question are in `questions.json`.
+5. `make_questions.py` wrote one question per pair in each order. Swapping the images turns A↔B, C↔D and E↔F, so every
+   letter is correct 60 times.
+   * **Images.** Each image is the full recorded frame resized to 1024×576. Object-centred crops as in the pilot were
+     tried, but the pilot's colour-based toy locator often picks sleeves, bracelets or parts of the toy in these frames:
+     84 of 180 pairs were badly centred. No answer option involves translation, so the full frame is used.
+   * **Prompt.** The prompt is the one in the spec, unchanged. There is no system prompt.
 
 ## Files
 
 | file | what |
 |---|---|
-| `download.py` | streams the archives and keeps the six rotation videos of the chosen categories; it stops when N objects per archive are complete |
-| `../../notebooks/62_toybox3d_download.ipynb` | runs `download.py` in Colab and writes to `MyDrive/decompositionality_results/toybox3d/videos/` (built by `scripts/build_toybox3d_download_notebook.py`) |
+| `questions.json` | per question: toy, category, video, frame indices, axis, sign, swapped, correct letter, pick notes. Never sent to a model |
+| `inputs/<qid>.json`, `images/` | the exact message parts and images |
+| `viewer.html` | every question with the prompt; answers hidden |
+| `eval_3d.py` | one OpenRouter call per question (resumable); `--report` writes `results/<model>.csv` and `report.md` |
+| `download.py`, `sheets.py`, `check_pairs.py`, `make_questions.py`, `trace.py` | pipeline (trace.py: per-video box traces, tried for automatic frame picking and not used) |
+| `../../notebooks/62_toybox3d_download.ipynb`, `63_toybox3d_eval.ipynb` | Colab: download; evaluation |
+
+## Not done yet
+
+* **Hand-mask control.** It needs a reliable box around the toy in every frame. The pilot's locator is not reliable
+  here. Two options:
+  * a segmentation model in Colab;
+  * boxes drawn by hand.
+* **Local Qwen3.8-27B with logits, and hidden states.** Not requested for now. The OpenRouter runs save the top-10
+  letter logprobs when the provider returns them.
