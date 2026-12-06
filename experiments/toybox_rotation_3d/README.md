@@ -144,6 +144,31 @@ including the 20 original-order questions of `subset40.json`. Notebook 70 runs t
 The report shows the split by image order only when swapped questions are present, and swap consistency only when
 swapped pairs are present.
 
+## Prompt v9 (`prompt_v9/`): 7 clear vehicles
+
+**v8 results** (notebook 70, 42 questions from 30 toys), accuracy 0.571:
+
+| rotation | accuracy |
+|---|---|
+| picture plane | 0.71 |
+| tip | 0.64 |
+| turntable | 0.36 |
+
+On the turntable questions, B was answered A 6 times out of 7. The toys that failed mostly drew a turntable B
+question. A few images are poor: small toys, hands covering the toy, the toy cut off.
+
+**v9** keeps only the 7 toys whose six pairs are all clear, checked by eye: car_07, car_12, car_15, car_22, truck_10,
+truck_14 and truck_23. Each starts upright with its front on the left, which gives 42 questions, 7 per letter
+(`subset_easy42.json`; the same qids exist in `prompt_v8/`).
+
+The options are written for these vehicles:
+* turntable: the back (A) / front (B) now faces the camera;
+* tip: roof / underside;
+* picture plane: the front points up and the roof right (E), or the front down and the roof left (F).
+
+These descriptions were checked against the recorded poses of all 42 pairs. Notebook 71 runs v8 and v9 on these 42
+questions.
+
 ## Files
 
 | file | what |

@@ -5,7 +5,8 @@ Usage:  python make_questions.py --videos <dir with the .mp4 files> [--prompt v1
         listed before the images. v3: system prompt + concise options. v4: v3 + hints on telling the six apart.
         v5: v4 + "first decide the axis, then the direction". v6: as v5, but the answer is "<axis>, <letter>".
         v7: every option says where parts in Image 1 end up in Image 2 (valid in both orders); symmetric axis hints.
-        v8: original order only (Image 1 = the upright start pose; 180 questions); options described from that pose. Same image pairs, same answers; the images are shared (always in ./images).
+        v8: original order only (Image 1 = the upright start pose; 180 questions); options described from that pose.
+        v9: as v8, 7 clear vehicles only (42 questions); turntable = back / front now faces the camera. Same image pairs, same answers; the images are shared (always in ./images).
 
 * Toys: every toy in check/pairs.json except horse_23 (its two ry videos are turntable turns) and any toy with a
   low-confidence pair. One pair per (toy, rotation video): 6 per toy.
@@ -110,12 +111,24 @@ E. Picture-plane turn, clockwise: the same side still faces the camera; the toy'
 F. Picture-plane turn, counter-clockwise: the same side still faces the camera; the toy's top now points to the left, and the part that was on the left now points down.
 Ignore the hands and where the toy is in the picture.
 First decide the axis (turntable: still upright, another side shows; tip: top or underside shows; picture plane: same side, outline turned), then the direction. Which rotation turns Image 1 into Image 2?"""
+PROMPT_V9_HEAD = """Image 1 and Image 2 show the same toy vehicle, photographed by a fixed camera. In Image 1 the toy stands upright on its wheels and is seen from the side, with its front on the left of the picture. Between the two images the toy was turned 90° in one of six ways:
+A. Turntable turn (vertical axis): the toy stays upright on its wheels; its back (rear end) now faces the camera.
+B. Turntable turn (vertical axis): the toy stays upright on its wheels; its front (headlights, grille) now faces the camera.
+C. Tip (horizontal axis): the toy's top (roof) now faces the camera; you look down onto it.
+D. Tip (horizontal axis): the toy's underside now faces the camera; you see its bottom and the wheels from below.
+E. Picture-plane turn, clockwise: the same side still faces the camera; its front points up and its roof points to the right.
+F. Picture-plane turn, counter-clockwise: the same side still faces the camera; its front points down and its roof points to the left.
+Ignore the hands and where the toy is in the picture.
+First decide the axis (turntable: still upright, now seen end-on; tip: roof or underside shows; picture plane: same side, outline turned upright), then the direction. Which rotation turns Image 1 into Image 2?"""
 # text before Image 1, text after Image 2, system prompt
 PROMPTS = {"v1": (PROMPT_HEAD, PROMPT_TAIL, None), "v2": (PROMPT_V2_HEAD, PROMPT_V2_TAIL, None),
            "v3": (PROMPT_V3_HEAD, PROMPT_V3_TAIL, SYSTEM_V3), "v4": (PROMPT_V4_HEAD, PROMPT_V3_TAIL, SYSTEM_V3),
            "v5": (PROMPT_V5_HEAD, PROMPT_V3_TAIL, SYSTEM_V3), "v6": (PROMPT_V5_HEAD, PROMPT_V6_TAIL, SYSTEM_V6),
-           "v7": (PROMPT_V7_HEAD, PROMPT_V3_TAIL, SYSTEM_V7), "v8": (PROMPT_V8_HEAD, PROMPT_V3_TAIL, SYSTEM_V7)}
-ORIGINAL_ONLY = {"v8"}   # Image 1 is always the start pose (toy upright); no swapped questions
+           "v7": (PROMPT_V7_HEAD, PROMPT_V3_TAIL, SYSTEM_V7), "v8": (PROMPT_V8_HEAD, PROMPT_V3_TAIL, SYSTEM_V7),
+           "v9": (PROMPT_V9_HEAD, PROMPT_V3_TAIL, SYSTEM_V7)}
+ORIGINAL_ONLY = {"v8", "v9"}
+# v9: the 7 toys whose six pairs are all clear (checked by eye) and that start with the front on the left
+TOYS_ONLY = {"v9": {"car_07", "car_12", "car_15", "car_22", "truck_10", "truck_14", "truck_23"}}   # Image 1 is always the start pose (toy upright); no swapped questions
 INVERSE = {"A": "B", "B": "A", "C": "D", "D": "C", "E": "F", "F": "E"}
 AXIS = {"rz": "vertical (turntable)", "rx": "horizontal (tip)", "ry": "picture plane"}
 OUT_SIZE = (1024, 576)
@@ -136,6 +149,8 @@ def main():
     pairs = json.loads(a.pairs.read_text())["pairs"]
     low = {p["toy"] for p in pairs if p.get("confidence") == "low"}
     toys = sorted({p["toy"] for p in pairs} - low - EXCLUDE_TOYS)
+    if a.prompt in TOYS_ONLY:
+        toys = sorted(set(toys) & TOYS_ONLY[a.prompt])
     img_dir.mkdir(exist_ok=True)
     (a.out / "inputs").mkdir(parents=True, exist_ok=True)
     qs = []
