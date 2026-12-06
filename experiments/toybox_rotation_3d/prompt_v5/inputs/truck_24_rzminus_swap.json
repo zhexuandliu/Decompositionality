@@ -1,0 +1,25 @@
+{
+ "system": "You are an expert in 3D spatial reasoning. You will see two photos of the same toy taken by a fixed camera. Between the photos the toy was turned by 90 degrees in one of six ways. Identify which one. Reply with a single letter only, with no explanation.",
+ "content": [
+  {
+   "type": "text",
+   "text": "Image 1 and Image 2 show the same toy, photographed by a fixed camera. Between them the toy was turned 90° in one of six ways:\nA. Turntable turn (about the vertical axis): the side facing the camera moves to the left.\nB. Turntable turn (about the vertical axis): the side facing the camera moves to the right.\nC. Tip (about the horizontal axis): the top of the toy comes to face the camera.\nD. Tip (about the horizontal axis): the side facing the camera moves to the top.\nE. Picture-plane turn, clockwise: the top of the toy moves to the right.\nF. Picture-plane turn, counter-clockwise: the top of the toy moves to the left.\nHow to tell them apart:\n- Picture-plane turn (E/F): the same side of the toy still faces the camera; the whole outline is turned like a rotated photo. If the toy's top now points right, it is E; if it points left, it is F.\n- Turntable turn (A/B): the toy stays upright, but you now see a different side of it (for example its front or back instead of its side). If the end of the toy that was on the right of the picture now faces the camera, it is A; if the end that was on the left of the picture now faces the camera, it is B.\n- Tip (C/D): the toy no longer stands upright; you now see its top or its underside. If you now look down on its top, it is C; if you now see its underside, it is D.\n- Ignore the hands and where the toy is in the picture.\nWork in two steps: first decide the axis (picture plane, turntable or tip), then decide the direction within that axis.\nWhich rotation turns Image 1 into Image 2?\nImage 1:"
+  },
+  {
+   "type": "image",
+   "file": "../images/truck_24_pivothead_rzminus_f0082.jpg"
+  },
+  {
+   "type": "text",
+   "text": "Image 2:"
+  },
+  {
+   "type": "image",
+   "file": "../images/truck_24_pivothead_rzminus_f0037.jpg"
+  },
+  {
+   "type": "text",
+   "text": "Answer with one letter (A-F) only."
+  }
+ ]
+}

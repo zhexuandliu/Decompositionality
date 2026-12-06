@@ -2,7 +2,8 @@
 
 Usage:  python make_questions.py --videos <dir with the .mp4 files> [--prompt v1|v2] [--out <batch dir>]
         v1 (default, out = this folder): the prompt from the spec. v2 (out = prompt_v2/): the six rotations are
-        listed before the images. v3: system prompt + concise options. v4: v3 + hints on telling the six apart. Same image pairs, same answers; the images are shared (always in ./images).
+        listed before the images. v3: system prompt + concise options. v4: v3 + hints on telling the six apart.
+        v5: v4 + "first decide the axis, then the direction". v6: as v5, but the answer is "<axis>, <letter>". Same image pairs, same answers; the images are shared (always in ./images).
 
 * Toys: every toy in check/pairs.json except horse_23 (its two ry videos are turntable turns) and any toy with a
   low-confidence pair. One pair per (toy, rotation video): 6 per toy.
@@ -74,9 +75,19 @@ HINTS_V4 = """How to tell them apart:
 PROMPT_V4_HEAD = ("Image 1 and Image 2 show the same toy, photographed by a fixed camera. Between them the toy was "
                   "turned 90° in one of six ways:\n" + OPTIONS_V3 + "\n" + HINTS_V4 + "\nWhich rotation turns Image 1 into Image 2?")
 PROMPT_V3_TAIL = "Answer with one letter (A-F) only."
+STEPS_V5 = ("Work in two steps: first decide the axis (picture plane, turntable or tip), then decide the direction "
+            "within that axis.")
+PROMPT_V5_HEAD = PROMPT_V4_HEAD.replace("\nWhich rotation turns Image 1 into Image 2?",
+                                        "\n" + STEPS_V5 + "\nWhich rotation turns Image 1 into Image 2?")
+SYSTEM_V6 = ("You are an expert in 3D spatial reasoning. You will see two photos of the same toy taken by a fixed camera. "
+             "Between the photos the toy was turned by 90 degrees in one of six ways. Identify which one. "
+             "First name the axis, then give the letter, in exactly the requested form, with no explanation.")
+PROMPT_V6_TAIL = ("First name the axis (turntable, tip or picture-plane), then give the letter. Answer in exactly this "
+                  "form, with nothing else: <axis>, <letter>   (for example: tip, D)")
 # text before Image 1, text after Image 2, system prompt
 PROMPTS = {"v1": (PROMPT_HEAD, PROMPT_TAIL, None), "v2": (PROMPT_V2_HEAD, PROMPT_V2_TAIL, None),
-           "v3": (PROMPT_V3_HEAD, PROMPT_V3_TAIL, SYSTEM_V3), "v4": (PROMPT_V4_HEAD, PROMPT_V3_TAIL, SYSTEM_V3)}
+           "v3": (PROMPT_V3_HEAD, PROMPT_V3_TAIL, SYSTEM_V3), "v4": (PROMPT_V4_HEAD, PROMPT_V3_TAIL, SYSTEM_V3),
+           "v5": (PROMPT_V5_HEAD, PROMPT_V3_TAIL, SYSTEM_V3), "v6": (PROMPT_V5_HEAD, PROMPT_V6_TAIL, SYSTEM_V6)}
 INVERSE = {"A": "B", "B": "A", "C": "D", "D": "C", "E": "F", "F": "E"}
 AXIS = {"rz": "vertical (turntable)", "rx": "horizontal (tip)", "ry": "picture plane"}
 OUT_SIZE = (1024, 576)

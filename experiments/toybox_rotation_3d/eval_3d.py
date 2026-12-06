@@ -76,19 +76,33 @@ def post(body, key):
         return {"error": f"{type(ex).__name__}: {ex}"}
 
 
+AXIS_WORDS = {"turntable": 0, "tip": 1, "picture-plane": 2, "picture plane": 2}
+
+
+def parse_axis_letter(text):
+    """Prompt v6 replies "<axis>, <letter>": (axis index or None, letter or None). Anything else: (None, None)."""
+    m = re.fullmatch(r"[\s*_`]*(turntable|tip|picture[- ]plane)\s*[,:;]?\s*\(?([A-F])\)?[\s.*_`]*", text or "", flags=re.I)
+    return (AXIS_WORDS[m.group(1).lower()], m.group(2).upper()) if m else (None, None)
+
+
 def parse_letter(text):
     """The answer if the reply is exactly one letter A-F (surrounding whitespace, markdown and a trailing period
-    allowed); otherwise None."""
+    allowed), or "<axis>, <letter>" (prompt v6); otherwise None."""
     if not text:
         return None
+    if parse_axis_letter(text)[1]:
+        return parse_axis_letter(text)[1]
     t = re.sub(r"[\s*_`'\".:()\[\]]", "", text.strip())
     t = re.sub(r"^(answer|option)", "", t, flags=re.I)
     return t.upper() if len(t) == 1 and t.upper() in LETTERS else None
 
 
 def letter_probs(logprobs):
-    """Softmax over A-F at the first answer token whose top logprobs contain a letter."""
-    for tok in logprobs or []:
+    """Softmax over A-F at the answer position: the first generated token that IS a letter (prompt v6: after the
+    axis word), else the first token whose top logprobs contain a letter."""
+    toks = logprobs or []
+    own = [t for t in toks if t.get("token", "").strip().strip("*").upper() in LETTERS]
+    for tok in own[:1] + toks:
         cands = [tok] + (tok.get("top_logprobs") or [])
         lp = {}
         for c in cands:
@@ -118,7 +132,8 @@ def score(out_jsonl):
         u = r.get("usage") or {}
         row = {k: q[k] for k in ("qid", "toy", "category", "video", "frame_image1", "frame_image2", "video_axis", "sign",
                                  "swapped", "correct")}
-        row.update(answer=ans, valid=ans is not None, correct_bool=ans == q["correct"],
+        stated_axis = parse_axis_letter(r.get("raw_response"))[0]
+        row.update(answer=ans, valid=ans is not None, correct_bool=ans == q["correct"], stated_axis=stated_axis,
                    argmax=max(probs, key=probs.get) if probs else None,
                    **{f"logit_{k}": (lp or {}).get(k) for k in LETTERS}, **{f"p_{k}": (probs or {}).get(k) for k in LETTERS},
                    reasoning_tokens=(u.get("completion_tokens_details") or {}).get("reasoning_tokens"),
@@ -163,6 +178,12 @@ def report():
                       f"argmax accuracy {acc(g):.3f}, axis {axa(g):.3f}, direction given the true axis {dr(g):.3f}; "
                       f"after removing each letter's mean score (leave-one-out): accuracy {acc(loo):.3f}, axis {axa(loo):.3f}, "
                       f"direction {dr(loo):.3f}. Chance: 0.167 / 0.333 / 0.5.", ""]
+        if d.stated_axis.notna().any():
+            sa = d[d.stated_axis.notna()]
+            tru = sa.correct.map(LETTERS.index) // 2
+            lines += [f"Stated axis (prompt v6): correct {(sa.stated_axis == tru).mean():.3f}; letter on the stated axis "
+                      f"{(sa.answer.map(LETTERS.index) // 2 == sa.stated_axis).mean():.3f}; direction correct when the stated "
+                      f"axis is right {(sa[sa.stated_axis == tru].correct_bool).mean():.3f} (chance 0.5).", ""]
         wrong = d[~d.correct_bool & d.valid]
         top = Counter(zip(wrong.correct, wrong.answer)).most_common(3)
         lines += ["Most common errors (true -> chosen): " + "; ".join(f"{a}->{b} ({n})" for (a, b), n in top), ""]

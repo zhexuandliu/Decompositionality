@@ -102,6 +102,18 @@ The prompt v2 results of notebook 65 are in `prompt_v2/results/`, for Qwen 3.8 2
 With reasoning off, the letter scores were returned for 27 of the 40 questions. After removing each letter's mean
 score, accuracy is 0.556, the axis is right 0.889 of the time, and the direction 0.593.
 
+## Prompts v5 and v6 (`prompt_v5/`, `prompt_v6/`)
+
+Results of notebook 66 (reasoning off, 40 questions): v3 0.425, v4 0.425. The model gets the axis but answers a fixed
+direction per axis (A for turntable, F for picture plane, C for tip); swap consistency 0.05-0.10. v4 letter scores
+without the letter bias: accuracy 0.68, axis 0.96, direction 0.68 (25 questions).
+
+* **v5:** v4 + "Work in two steps: first decide the axis (picture plane, turntable or tip), then decide the direction
+  within that axis." Still a one-letter answer.
+* **v6:** the same user text, but the answer is `<axis>, <letter>` (for example `tip, D`), so the axis word is
+  generated before the letter. `eval_3d.py` parses both forms, reads the letter scores at the letter, and reports the
+  stated-axis accuracy. Run in notebook 67.
+
 ## Files
 
 | file | what |
