@@ -188,6 +188,44 @@ alone, and the v9 options describe what Image 2 looks like.
 **Notebook 72** runs Qwen 3.8 27B and GPT-6.2 Astra without thinking. For OpenAI models, `eval_3d.py` turns thinking
 off with reasoning effort "none". The report gives the mean number of reasoning tokens.
 
+## Easier formats (`format_mc4/`, `format_tf/`): the rotation is given
+
+Results of notebook 72, prompt v10, reasoning off, 84 questions.
+
+Qwen 3.8 27B:
+
+| setting | accuracy | axis right | swap consistency |
+|---|---|---|---|
+| both images | 0.464 | 0.83 | 0.07 |
+| grey Image 1 | 0.262 | about 0.4 | |
+
+* **The axis comes from comparing the two images.** With a grey Image 1 the axis is close to chance.
+* **The direction is guessed.** There is one default answer per axis: A, D and F.
+
+GPT-6.2 Astra was not run: OpenRouter rejects calls with thinking turned off ("Reasoning is mandatory"). GPT-6
+Astra and GPT-6.2 Sol work the same way, and their least thinking is effort "low". GPT-6 Luna accepts "none".
+`eval_3d.py --reasoning low` sends effort "low".
+
+`make_formats.py` builds two formats on the 7 vehicles, 40 questions each. The rotation is stated in words, as in
+v10.
+
+* **mc4 (pick the image).**
+  * Image 0 shows the toy upright; the question states a rotation and asks which of Images A–D is the result.
+  * The candidates are the correct result, the same axis turned the opposite way, and two other axes.
+  * Image 0 is the start frame of a video none of the candidates come from.
+  * Each position is correct 10 times.
+* **tf (true / false).**
+  * Two images and a stated rotation.
+  * 20 claims are true. Of the 20 false ones, 10 give the opposite direction and 10 another axis.
+  * Half of each have Image 1 upright, half swapped.
+
+The questions carry `"format"` in `questions.json`. `eval_3d.py` parses the answers (A–D, or True / False), reads the
+token scores for those labels, and writes a format-specific report:
+* mc4: which kind of candidate was chosen;
+* tf: accuracy by kind and image order, the rate of "True", and the AUC of P(True).
+
+Notebook 73 runs both.
+
 ## Files
 
 | file | what |

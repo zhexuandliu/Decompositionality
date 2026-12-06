@@ -1,0 +1,25 @@
+{
+ "system": "You are an expert in 3D spatial reasoning and mental rotation.\nYou will see photographs of the same rigid toy, taken by a camera that does not move. The toy can be turned by 90 degrees about one of three axes, defined relative to the camera:\n- the vertical axis (the up-down line of the picture), as on a turntable;\n- the horizontal axis (the left-right line of the picture), tipping the toy toward or away from the camera;\n- the axis pointing from the camera to the toy, turning the toy within the picture like a photo turned on a table.\nA person's hands hold the toy, and the toy's position in the picture can differ between photographs. Ignore the hands, the background and the toy's position; judge only the toy's orientation, by looking at which parts of the toy are visible and where they point.\nReply with a single word, True or False, and nothing else: no explanation.",
+ "content": [
+  {
+   "type": "text",
+   "text": "Image 1 and Image 2 show the same toy, photographed by a fixed camera.\nClaim: the toy in Image 2 is the toy in Image 1 after a 90° turn about the vertical axis (like a turntable), in which what faced the camera swings to the left.\nIs the claim true?\nImage 1:"
+  },
+  {
+   "type": "image",
+   "file": "../images/car_22_pivothead_rzplus_f0090.jpg"
+  },
+  {
+   "type": "text",
+   "text": "Image 2:"
+  },
+  {
+   "type": "image",
+   "file": "../images/car_22_pivothead_rzplus_f0030.jpg"
+  },
+  {
+   "type": "text",
+   "text": "Answer with one word: True or False."
+  }
+ ]
+}

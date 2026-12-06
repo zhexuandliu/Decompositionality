@@ -7,7 +7,8 @@ Usage:  OPENROUTER_API_KEY=... python eval_3d.py --model qwen/qwen3.8-27b [--rea
         --batch prompt_v2                     (the same questions with prompt v2; results go to prompt_v2/results)
 
 * reasoning off (default): reasoning disabled (OpenAI models: effort "none"), temperature 0, 64-token cap. on: reasoning enabled, 48,000 cap.
-  default: provider settings, 48,000 cap.
+  default: provider settings, 48,000 cap. low: reasoning effort "low" (for models where thinking is mandatory, such
+  as GPT-6 / GPT-6.2 Astra), 48,000 cap.
 * Top-10 logprobs are requested for the answer token; when returned, the softmax over the six letters is saved
   (letters missing from the top 10 get probability 0 before renormalising).
 * Raw responses: results/responses_<model>[_on|_off].jsonl; scores: results/<model>[_on|_off].csv.
@@ -36,6 +37,27 @@ LETTERS = "ABCDEF"
 
 def load():
     return {q["qid"]: q for q in json.loads((BATCH / "questions.json").read_text())["questions"]}
+
+
+def fmt():
+    """Question format of the batch: "six" (A-F rotation names), "mc4" (pick image A-D) or "tf" (True / False)."""
+    return json.loads((BATCH / "questions.json").read_text()).get("format", "six")
+
+
+def labels():
+    return {"six": list(LETTERS), "mc4": list("ABCD"), "tf": ["True", "False"]}[fmt()]
+
+
+def parse_answer(text):
+    """The answer if the reply is exactly one allowed label (whitespace, markdown, quotes and a final period allowed)."""
+    f = fmt()
+    if f == "six":
+        return parse_letter(text)
+    t = re.sub(r"[\s*_`'\".:()\[\]]", "", (text or "").strip())
+    if f == "tf":
+        return {"true": "True", "false": "False"}.get(t.lower())
+    t = re.sub(r"^(answer|option|image)", "", t, flags=re.I)
+    return t.upper() if len(t) == 1 and t.upper() in "ABCD" else None
 
 
 def build_request(qid):
@@ -97,22 +119,24 @@ def parse_letter(text):
     return t.upper() if len(t) == 1 and t.upper() in LETTERS else None
 
 
-def letter_probs(logprobs):
-    """Softmax over A-F at the answer position: the first generated token that IS a letter (prompt v6: after the
-    axis word), else the first token whose top logprobs contain a letter."""
+def letter_probs(logprobs, labs=None):
+    """Softmax over the answer labels (A-F, A-D or True/False) at the answer position: the first generated token that
+    IS a label (prompt v6: after the axis word), else the first token whose top logprobs contain a label."""
+    labs = labs or list(LETTERS)
+    norm = {l.upper(): l for l in labs}
+    key = lambda tok: norm.get(tok.get("token", "").strip().strip("*").upper())
     toks = logprobs or []
-    own = [t for t in toks if t.get("token", "").strip().strip("*").upper() in LETTERS]
+    own = [t for t in toks if key(t)]
     for tok in own[:1] + toks:
-        cands = [tok] + (tok.get("top_logprobs") or [])
         lp = {}
-        for c in cands:
-            k = c.get("token", "").strip().strip("*").upper()
-            if k in LETTERS:
+        for c in [tok] + (tok.get("top_logprobs") or []):
+            k = key(c)
+            if k:
                 lp[k] = max(lp.get(k, -1e9), c["logprob"])
         if lp:
             m = max(lp.values())
             z = sum(math.exp(v - m) for v in lp.values())
-            return {k: (math.exp(lp[k] - m) / z if k in lp else 0.0) for k in LETTERS}, lp
+            return {k: (math.exp(lp[k] - m) / z if k in lp else 0.0) for k in labs}, lp
     return None, None
 
 
@@ -125,11 +149,23 @@ def score(out_jsonl):
         if r.get("error") is None and r["qid"] in qs and r.get("inputs_sha") == fingerprint(r["qid"]):
             recs[r["qid"]] = r
     rows = []
+    labs = labels()
     for qid, r in recs.items():
         q = qs[qid]
-        ans = parse_letter(r.get("raw_response"))
-        probs, lp = letter_probs(r.get("logprobs"))
+        ans = parse_answer(r.get("raw_response"))
+        probs, lp = letter_probs(r.get("logprobs"), labs)
         u = r.get("usage") or {}
+        if fmt() != "six":
+            row = {k: v for k, v in q.items() if not isinstance(v, (list, dict))}
+            row.update(answer=ans, valid=ans is not None, correct_bool=ans == q["correct"],
+                       argmax=max(probs, key=probs.get) if probs else None,
+                       **{f"logit_{k}": (lp or {}).get(k) for k in labs}, **{f"p_{k}": (probs or {}).get(k) for k in labs},
+                       reasoning_tokens=(u.get("completion_tokens_details") or {}).get("reasoning_tokens"),
+                       cost=u.get("cost"), raw=r.get("raw_response"))
+            if fmt() == "mc4":
+                row["chosen_kind"] = q["candidate_kinds"].get(ans) if ans else None
+            rows.append(row)
+            continue
         row = {k: q[k] for k in ("qid", "toy", "category", "video", "frame_image1", "frame_image2", "video_axis", "sign",
                                  "swapped", "correct")}
         stated_axis = parse_axis_letter(r.get("raw_response"))[0]
@@ -152,6 +188,9 @@ def report():
         if d.empty:
             continue
         d.to_csv(res / f"{tag}.csv", index=False)
+        if fmt() != "six":
+            lines += report_format(tag, d)
+            continue
         lines += [f"## {tag}", "", f"{len(d)} questions; accuracy {d.correct_bool.mean():.3f} (chance 0.167); "
                   f"invalid replies {int((~d.valid).sum())}; cost ${d.cost.fillna(0).sum():.3f}; "
                   f"reasoning tokens: mean {pd.to_numeric(d.reasoning_tokens, errors='coerce').fillna(0).mean():.0f}, "
@@ -200,10 +239,54 @@ def report():
     print("\n".join(lines))
 
 
+def report_format(tag, d):
+    """Report for the mc4 (pick the image) and tf (true / false) batches."""
+    import pandas as pd
+    f = fmt()
+    rt = pd.to_numeric(d.reasoning_tokens, errors="coerce").fillna(0)
+    lines = [f"## {tag}", "", f"{len(d)} questions; accuracy {d.correct_bool.mean():.3f} (chance "
+             f"{0.25 if f == 'mc4' else 0.5}); invalid replies {int((~d.valid).sum())}; cost ${d.cost.fillna(0).sum():.3f}; "
+             f"reasoning tokens: mean {rt.mean():.0f}, max {rt.max():.0f}", ""]
+    lines += ["Accuracy by rotation axis:", "", d.groupby("axis").correct_bool.mean().round(3).to_markdown(), ""]
+    if f == "mc4":
+        lines += ["Answers given (correct position is A, B, C, D 10 times each): "
+                  + ", ".join(f"{k} {v}" for k, v in sorted(d.answer.fillna("invalid").value_counts().items())), ""]
+        lines += ["Which candidate was chosen (correct / same axis, opposite direction / another axis):", "",
+                  d.chosen_kind.fillna("invalid").value_counts().to_markdown(), ""]
+        lines += ["Chosen candidate by axis:", "", pd.crosstab(d.axis, d.chosen_kind.fillna("invalid")).to_markdown(), ""]
+        lg = d[[f"logit_{k}" for k in "ABCD"]].to_numpy(float)
+        full = np.isfinite(lg).all(1)
+        if full.sum() >= 10:
+            g, y = lg[full], d.correct[full].map("ABCD".index).to_numpy()
+            loo = np.array([g[i] - np.delete(g, i, 0).mean(0) for i in range(len(g))])
+            lines += [f"Letter scores (all four returned for {full.sum()} questions): argmax accuracy "
+                      f"{(g.argmax(1) == y).mean():.3f}; after removing each letter's mean score (leave-one-out) "
+                      f"{(loo.argmax(1) == y).mean():.3f} (chance 0.25).", ""]
+    else:
+        lines += [f"Answered True: {(d.answer == 'True').mean():.3f} of questions (half are true).", ""]
+        lines += ["Accuracy by kind (true claim / false with the opposite direction / false with another axis):", "",
+                  d.groupby("kind").correct_bool.mean().round(3).to_markdown(), ""]
+        lines += ["Accuracy by kind and image order (swapped = Image 1 is the rotated pose):", "",
+                  d.pivot_table(index="kind", columns="swapped", values="correct_bool", aggfunc="mean").round(3)
+                  .to_markdown(), ""]
+        pt = pd.to_numeric(d.p_True, errors="coerce")
+        ok = pt.notna()
+        if ok.sum() >= 10:
+            thr = pt[ok].median()
+            bal = ((pt[ok] > thr) == (d.correct[ok] == "True")).mean()
+            from itertools import product
+            pos, neg = pt[ok & (d.correct == "True")], pt[ok & (d.correct == "False")]
+            auc = np.mean([(a > b) + 0.5 * (a == b) for a, b in product(pos, neg)]) if len(pos) and len(neg) else float("nan")
+            lines += [f"P(True) from the token scores ({ok.sum()} questions): mean {pt[ok][d.correct[ok] == 'True'].mean():.3f} "
+                      f"on true claims, {pt[ok][d.correct[ok] == 'False'].mean():.3f} on false ones; AUC {auc:.3f}; "
+                      f"accuracy when thresholded at its median {bal:.3f} (chance 0.5).", ""]
+    return lines
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model")
-    ap.add_argument("--reasoning", default="off", choices=["off", "on", "default"])
+    ap.add_argument("--reasoning", default="off", choices=["off", "on", "default", "low"])
     ap.add_argument("--workers", default=8, type=int)
     ap.add_argument("--limit", default=None, type=int)
     ap.add_argument("--subset", default=None, type=Path, help="JSON file with a list 'qids': call only these")
@@ -223,7 +306,7 @@ def main():
         qs = {k: v for k, v in qs.items() if k in keep}
     res = BATCH / "results"
     res.mkdir(exist_ok=True)
-    out = res / f"responses_{a.model.replace('/', '_')}{ {'default': '', 'on': '_on', 'off': '_off'}[a.reasoning] }.jsonl"
+    out = res / f"responses_{a.model.replace('/', '_')}{ {'default': '', 'on': '_on', 'off': '_off', 'low': '_low'}[a.reasoning] }.jsonl"
     done = set()
     if out.exists():
         for l in out.read_text().splitlines():
@@ -244,6 +327,8 @@ def main():
             body.update(temperature=0, reasoning=off)
         elif a.reasoning == "on":
             body["reasoning"] = {"enabled": True}
+        elif a.reasoning == "low":            # least thinking for models where it cannot be turned off (GPT-6 Astra)
+            body["reasoning"] = {"effort": "low"}
         rec = post({**body, "logprobs": True, "top_logprobs": 10}, key)
         used_lp = rec.get("error") is None
         if not used_lp:
