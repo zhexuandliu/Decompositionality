@@ -6,7 +6,7 @@ Usage:  OPENROUTER_API_KEY=... python eval_3d.py --model qwen/qwen3.8-27b [--rea
         python eval_3d.py --report            (scores every responses_*.jsonl into results/ and writes report.md)
         --batch prompt_v2                     (the same questions with prompt v2; results go to prompt_v2/results)
 
-* reasoning off (default): reasoning disabled, temperature 0, 64-token cap. on: reasoning enabled, 48,000 cap.
+* reasoning off (default): reasoning disabled (OpenAI models: effort "none"), temperature 0, 64-token cap. on: reasoning enabled, 48,000 cap.
   default: provider settings, 48,000 cap.
 * Top-10 logprobs are requested for the answer token; when returned, the softmax over the six letters is saved
   (letters missing from the top 10 get probability 0 before renormalising).
@@ -153,7 +153,9 @@ def report():
             continue
         d.to_csv(res / f"{tag}.csv", index=False)
         lines += [f"## {tag}", "", f"{len(d)} questions; accuracy {d.correct_bool.mean():.3f} (chance 0.167); "
-                  f"invalid replies {int((~d.valid).sum())}; cost ${d.cost.fillna(0).sum():.3f}", ""]
+                  f"invalid replies {int((~d.valid).sum())}; cost ${d.cost.fillna(0).sum():.3f}; "
+                  f"reasoning tokens: mean {pd.to_numeric(d.reasoning_tokens, errors='coerce').fillna(0).mean():.0f}, "
+                  f"max {pd.to_numeric(d.reasoning_tokens, errors='coerce').fillna(0).max():.0f}", ""]
         typ = d.assign(type=d.video_axis.map({"rz": "turntable (A/B)", "rx": "tip (C/D)", "ry": "picture plane (E/F)"}))
         lines += ["Accuracy by rotation type:", "", typ.groupby("type").correct_bool.mean().round(3).to_markdown(), ""]
         sw = d.swapped.astype(str).str.lower() == "true"
@@ -237,7 +239,9 @@ def main():
         body = build_request(qid)
         body.update(model=a.model, max_tokens=max_tokens)
         if a.reasoning == "off":
-            body.update(temperature=0, reasoning={"enabled": False})
+            # OpenAI reasoning models turn thinking off with effort "none"; others with enabled: false
+            off = {"effort": "none"} if a.model.startswith("openai/") else {"enabled": False}
+            body.update(temperature=0, reasoning=off)
         elif a.reasoning == "on":
             body["reasoning"] = {"enabled": True}
         rec = post({**body, "logprobs": True, "top_logprobs": 10}, key)

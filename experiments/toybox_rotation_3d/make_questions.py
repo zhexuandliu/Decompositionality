@@ -6,7 +6,9 @@ Usage:  python make_questions.py --videos <dir with the .mp4 files> [--prompt v1
         v5: v4 + "first decide the axis, then the direction". v6: as v5, but the answer is "<axis>, <letter>".
         v7: every option says where parts in Image 1 end up in Image 2 (valid in both orders); symmetric axis hints.
         v8: original order only (Image 1 = the upright start pose; 180 questions); options described from that pose.
-        v9: as v8, 7 clear vehicles only (42 questions); turntable = back / front now faces the camera. Same image pairs, same answers; the images are shared (always in ./images).
+        v9: as v8, 7 clear vehicles only (42 questions); turntable = back / front now faces the camera.
+        v10: 7 clear vehicles, both orders (84); detailed system prompt; options say only how the toy moves.
+        v10_img2only: v10 with Image 1 replaced by a grey image (control: can Image 2 alone give the answer?). Same image pairs, same answers; the images are shared (always in ./images).
 
 * Toys: every toy in check/pairs.json except horse_23 (its two ry videos are turntable turns) and any toy with a
   low-confidence pair. One pair per (toy, rotation video): 6 per toy.
@@ -120,15 +122,36 @@ E. Picture-plane turn, clockwise: the same side still faces the camera; its fron
 F. Picture-plane turn, counter-clockwise: the same side still faces the camera; its front points down and its roof points to the left.
 Ignore the hands and where the toy is in the picture.
 First decide the axis (turntable: still upright, now seen end-on; tip: roof or underside shows; picture plane: same side, outline turned upright), then the direction. Which rotation turns Image 1 into Image 2?"""
+SYSTEM_V10 = """You are an expert in 3D spatial reasoning and mental rotation.
+You will see two photographs, Image 1 and Image 2, of the same rigid toy, taken by a camera that does not move. Between the two photographs a person turned the toy by exactly 90 degrees about one of three axes, defined relative to the camera:
+- the vertical axis (the up-down line of the picture), as on a turntable;
+- the horizontal axis (the left-right line of the picture), tipping the toy toward or away from the camera;
+- the axis pointing from the camera to the toy, turning the toy within the picture like a photo turned on a table.
+The person's hands hold the toy, and the toy may also shift a little within the picture. Ignore the hands, the background and the toy's position; judge only how the toy's orientation changed from Image 1 to Image 2, by comparing which parts of the toy are visible in each image and where they point.
+Reply with a single letter and nothing else: no words, no explanation."""
+PROMPT_V10_HEAD = """Image 1 and Image 2 show the same toy, photographed by a fixed camera. Between them the toy was rotated 90° in one of six ways:
+A. Vertical axis (turntable): what faced the camera swings to the left.
+B. Vertical axis (turntable): what faced the camera swings to the right.
+C. Horizontal axis (tip): what faced up tips toward the camera.
+D. Horizontal axis (tip): what faced the camera tips up.
+E. Axis through the camera (like turning a photo): clockwise.
+F. Axis through the camera (like turning a photo): counter-clockwise.
+Which rotation turns Image 1 into Image 2?"""
 # text before Image 1, text after Image 2, system prompt
 PROMPTS = {"v1": (PROMPT_HEAD, PROMPT_TAIL, None), "v2": (PROMPT_V2_HEAD, PROMPT_V2_TAIL, None),
            "v3": (PROMPT_V3_HEAD, PROMPT_V3_TAIL, SYSTEM_V3), "v4": (PROMPT_V4_HEAD, PROMPT_V3_TAIL, SYSTEM_V3),
            "v5": (PROMPT_V5_HEAD, PROMPT_V3_TAIL, SYSTEM_V3), "v6": (PROMPT_V5_HEAD, PROMPT_V6_TAIL, SYSTEM_V6),
            "v7": (PROMPT_V7_HEAD, PROMPT_V3_TAIL, SYSTEM_V7), "v8": (PROMPT_V8_HEAD, PROMPT_V3_TAIL, SYSTEM_V7),
-           "v9": (PROMPT_V9_HEAD, PROMPT_V3_TAIL, SYSTEM_V7)}
+           "v9": (PROMPT_V9_HEAD, PROMPT_V3_TAIL, SYSTEM_V7),
+           "v10": (PROMPT_V10_HEAD, PROMPT_V3_TAIL, SYSTEM_V10),
+           "v10_img2only": (PROMPT_V10_HEAD, PROMPT_V3_TAIL, SYSTEM_V10)}
+# control: Image 1 is replaced by a plain grey image of the same size (same text), so only Image 2 carries information
+BLANK_IMAGE1 = {"v10_img2only"}
+BLANK = "blank_grey.jpg"
 ORIGINAL_ONLY = {"v8", "v9"}
 # v9: the 7 toys whose six pairs are all clear (checked by eye) and that start with the front on the left
-TOYS_ONLY = {"v9": {"car_07", "car_12", "car_15", "car_22", "truck_10", "truck_14", "truck_23"}}   # Image 1 is always the start pose (toy upright); no swapped questions
+EASY7 = {"car_07", "car_12", "car_15", "car_22", "truck_10", "truck_14", "truck_23"}
+TOYS_ONLY = {"v9": EASY7, "v10": EASY7, "v10_img2only": EASY7}   # Image 1 is always the start pose (toy upright); no swapped questions
 INVERSE = {"A": "B", "B": "A", "C": "D", "D": "C", "E": "F", "F": "E"}
 AXIS = {"rz": "vertical (turntable)", "rx": "horizontal (tip)", "ry": "picture plane"}
 OUT_SIZE = (1024, 576)
@@ -152,6 +175,8 @@ def main():
     if a.prompt in TOYS_ONLY:
         toys = sorted(set(toys) & TOYS_ONLY[a.prompt])
     img_dir.mkdir(exist_ok=True)
+    if not (img_dir / BLANK).exists():
+        Image.new("RGB", OUT_SIZE, (128, 128, 128)).save(img_dir / BLANK, quality=85)
     (a.out / "inputs").mkdir(parents=True, exist_ok=True)
     qs = []
     for p in sorted((p for p in pairs if p["toy"] in toys), key=lambda p: p["video"]):
@@ -174,7 +199,8 @@ def main():
                      image1=files[order[0]], image2=files[order[1]],
                      correct=INVERSE[p["letter"]] if swapped else p["letter"])
             qs.append(q)
-            content = [{"type": "text", "text": head + "\nImage 1:"}, {"type": "image", "file": f"{rel}/{q['image1']}"},
+            img1 = BLANK if a.prompt in BLANK_IMAGE1 else q["image1"]
+            content = [{"type": "text", "text": head + "\nImage 1:"}, {"type": "image", "file": f"{rel}/{img1}"},
                        {"type": "text", "text": "Image 2:"}, {"type": "image", "file": f"{rel}/{q['image2']}"},
                        {"type": "text", "text": tail}]
             msg = {"content": content} if system is None else {"system": system, "content": content}

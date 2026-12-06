@@ -169,6 +169,25 @@ The options are written for these vehicles:
 These descriptions were checked against the recorded poses of all 42 pairs. Notebook 71 runs v8 and v9 on these 42
 questions.
 
+## Prompt v10 (`prompt_v10/`, `prompt_v10_img2only/`): both orders, movement-only options
+
+**v9 results** (notebook 71, reasoning off, 42 questions): 0.810, against 0.595 for v8 on the same questions. By
+rotation: turntable 0.93, tip 0.93, picture plane 0.57 (F answered E 5 times out of 7).
+
+**The shortcut.** In v8 and v9 Image 1 is always the upright start pose. The answer can then be read off Image 2
+alone, and the v9 options describe what Image 2 looks like.
+
+**What v10 changes.**
+* It uses the same 7 vehicles, in both image orders: 84 questions.
+* The system prompt is detailed. It defines the three axes and says to ignore the hands and the toy's position.
+* The options say only how the toy moves, for example "what faced the camera swings to the left" or "clockwise".
+
+**Control.** `prompt_v10_img2only/` holds the same 84 questions with Image 1 replaced by a grey image
+(`images/blank_grey.jpg`).
+
+**Notebook 72** runs Qwen 3.8 27B and GPT-6.2 Astra without thinking. For OpenAI models, `eval_3d.py` turns thinking
+off with reasoning effort "none". The report gives the mean number of reasoning tokens.
+
 ## Files
 
 | file | what |
