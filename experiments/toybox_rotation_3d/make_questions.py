@@ -4,7 +4,8 @@ Usage:  python make_questions.py --videos <dir with the .mp4 files> [--prompt v1
         v1 (default, out = this folder): the prompt from the spec. v2 (out = prompt_v2/): the six rotations are
         listed before the images. v3: system prompt + concise options. v4: v3 + hints on telling the six apart.
         v5: v4 + "first decide the axis, then the direction". v6: as v5, but the answer is "<axis>, <letter>".
-        v7: every option says where parts in Image 1 end up in Image 2 (valid in both orders); symmetric axis hints. Same image pairs, same answers; the images are shared (always in ./images).
+        v7: every option says where parts in Image 1 end up in Image 2 (valid in both orders); symmetric axis hints.
+        v8: original order only (Image 1 = the upright start pose; 180 questions); options described from that pose. Same image pairs, same answers; the images are shared (always in ./images).
 
 * Toys: every toy in check/pairs.json except horse_23 (its two ry videos are turntable turns) and any toy with a
   low-confidence pair. One pair per (toy, rotation video): 6 per toy.
@@ -100,11 +101,21 @@ How to find the axis:
 - Tip (C/D): in one of the two images you see the toy's top or its underside.
 Ignore the hands and where the toy is in the picture.
 First decide the axis, then the direction. Which rotation turns Image 1 into Image 2?"""
+PROMPT_V8_HEAD = """Image 1 and Image 2 show the same toy, photographed by a fixed camera. In Image 1 the toy stands upright, in its usual pose. Between the two images the toy was turned 90° in one of six ways:
+A. Turntable turn (vertical axis): the toy stays upright; the side that faced the camera now faces the left of the picture, and the part that was on the right of the picture now faces the camera.
+B. Turntable turn (vertical axis): the toy stays upright; the side that faced the camera now faces the right of the picture, and the part that was on the left of the picture now faces the camera.
+C. Tip (horizontal axis): the toy's top now faces the camera; you look down onto its top.
+D. Tip (horizontal axis): the toy's underside now faces the camera; you see its bottom (for example its wheels, feet or base).
+E. Picture-plane turn, clockwise: the same side still faces the camera; the toy's top now points to the right, and the part that was on the left now points up.
+F. Picture-plane turn, counter-clockwise: the same side still faces the camera; the toy's top now points to the left, and the part that was on the left now points down.
+Ignore the hands and where the toy is in the picture.
+First decide the axis (turntable: still upright, another side shows; tip: top or underside shows; picture plane: same side, outline turned), then the direction. Which rotation turns Image 1 into Image 2?"""
 # text before Image 1, text after Image 2, system prompt
 PROMPTS = {"v1": (PROMPT_HEAD, PROMPT_TAIL, None), "v2": (PROMPT_V2_HEAD, PROMPT_V2_TAIL, None),
            "v3": (PROMPT_V3_HEAD, PROMPT_V3_TAIL, SYSTEM_V3), "v4": (PROMPT_V4_HEAD, PROMPT_V3_TAIL, SYSTEM_V3),
            "v5": (PROMPT_V5_HEAD, PROMPT_V3_TAIL, SYSTEM_V3), "v6": (PROMPT_V5_HEAD, PROMPT_V6_TAIL, SYSTEM_V6),
-           "v7": (PROMPT_V7_HEAD, PROMPT_V3_TAIL, SYSTEM_V7)}
+           "v7": (PROMPT_V7_HEAD, PROMPT_V3_TAIL, SYSTEM_V7), "v8": (PROMPT_V8_HEAD, PROMPT_V3_TAIL, SYSTEM_V7)}
+ORIGINAL_ONLY = {"v8"}   # Image 1 is always the start pose (toy upright); no swapped questions
 INVERSE = {"A": "B", "B": "A", "C": "D", "D": "C", "E": "F", "F": "E"}
 AXIS = {"rz": "vertical (turntable)", "rx": "horizontal (tip)", "ry": "picture plane"}
 OUT_SIZE = (1024, 576)
@@ -140,7 +151,7 @@ def main():
         base = {"toy": p["toy"], "category": p["toy"].split("_")[0], "video": video, "axis": AXIS[p["axis"]],
                 "video_axis": p["axis"], "sign": p["sign"], "pick_confidence": p.get("confidence"),
                 "pick_notes": p.get("notes"), "image_size": list(OUT_SIZE)}
-        for swapped in (False, True):
+        for swapped in ((False,) if a.prompt in ORIGINAL_ONLY else (False, True)):
             order = ("end", "start") if swapped else ("start", "end")
             fr = (f2, f1) if swapped else (f1, f2)
             qid = f"{p['toy']}_{p['axis']}{p['sign']}_{'swap' if swapped else 'orig'}"

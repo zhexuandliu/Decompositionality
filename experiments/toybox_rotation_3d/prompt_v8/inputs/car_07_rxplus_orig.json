@@ -1,0 +1,25 @@
+{
+ "system": "You are an expert in 3D spatial reasoning. You will see two photos of the same toy taken by a fixed camera. Between the photos the toy was turned 90° in one of six ways. Reply with a single letter only.",
+ "content": [
+  {
+   "type": "text",
+   "text": "Image 1 and Image 2 show the same toy, photographed by a fixed camera. In Image 1 the toy stands upright, in its usual pose. Between the two images the toy was turned 90° in one of six ways:\nA. Turntable turn (vertical axis): the toy stays upright; the side that faced the camera now faces the left of the picture, and the part that was on the right of the picture now faces the camera.\nB. Turntable turn (vertical axis): the toy stays upright; the side that faced the camera now faces the right of the picture, and the part that was on the left of the picture now faces the camera.\nC. Tip (horizontal axis): the toy's top now faces the camera; you look down onto its top.\nD. Tip (horizontal axis): the toy's underside now faces the camera; you see its bottom (for example its wheels, feet or base).\nE. Picture-plane turn, clockwise: the same side still faces the camera; the toy's top now points to the right, and the part that was on the left now points up.\nF. Picture-plane turn, counter-clockwise: the same side still faces the camera; the toy's top now points to the left, and the part that was on the left now points down.\nIgnore the hands and where the toy is in the picture.\nFirst decide the axis (turntable: still upright, another side shows; tip: top or underside shows; picture plane: same side, outline turned), then the direction. Which rotation turns Image 1 into Image 2?\nImage 1:"
+  },
+  {
+   "type": "image",
+   "file": "../images/car_07_pivothead_rxplus_f0007.jpg"
+  },
+  {
+   "type": "text",
+   "text": "Image 2:"
+  },
+  {
+   "type": "image",
+   "file": "../images/car_07_pivothead_rxplus_f0112.jpg"
+  },
+  {
+   "type": "text",
+   "text": "Answer with one letter (A-F) only."
+  }
+ ]
+}

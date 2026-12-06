@@ -130,6 +130,20 @@ the swapped order.
 v7 states every option as "what faced X in Image 1 faces Y in Image 2", which holds in both orders. Its axis hints are
 symmetric. The report now gives accuracy by image order. Notebook 69 runs v5 and v7.
 
+## Prompt v8 (`prompt_v8/`): Image 1 always upright
+
+There are no swapped questions: Image 1 is always the start pose, with the toy upright. That makes 180 questions,
+each letter 30 times. The options are described from that pose:
+* turntable: still upright, the part on the right / left now faces the camera;
+* tip: the top / the underside now faces the camera;
+* picture plane: the top now points right / left.
+
+`make_questions.py --prompt v8` builds it. `subset_orig42.json` has 42 of these questions: 7 per letter, 30 toys,
+including the 20 original-order questions of `subset40.json`. Notebook 70 runs them.
+
+The report shows the split by image order only when swapped questions are present, and swap consistency only when
+swapped pairs are present.
+
 ## Files
 
 | file | what |
