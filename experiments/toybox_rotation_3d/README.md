@@ -60,6 +60,27 @@ model: `notebooks/63_toybox3d_eval.ipynb` (OpenRouter) is ready. Hand-mask contr
      84 of 180 pairs were badly centred. No answer option involves translation, so the full frame is used.
    * **Prompt.** The prompt is the one in the spec, unchanged. There is no system prompt.
 
+## Prompt v2 (`prompt_v2/`)
+
+The same 360 questions, with the same images and answers, but a clearer prompt:
+1. The three axes and the six 90° rotations come first.
+2. Then: "Look at the two images below and choose the rotation that turns Image 1 into Image 2."
+3. Then the two images.
+4. Then: "Answer with exactly one letter (A, B, C, D, E or F) and nothing else."
+
+The exact text is in `make_questions.py` (`PROMPT_V2_HEAD`, `PROMPT_V2_TAIL`) and in `prompt_v2/viewer.html`.
+To build it, run `python make_questions.py --videos <dir> --prompt v2`. To run it, add `eval_3d.py --batch prompt_v2`
+(see notebook 65).
+
+The prompt was changed because of the results with v1 on the 40-question subset (notebook 64), for Qwen 3.8 27B:
+
+| setting | accuracy | invalid replies |
+|---|---|---|
+| reasoning off | 0.225 | 18 of 40 |
+| reasoning on | 0.525 | 12 of 40 |
+
+With reasoning on, the errors were all direction errors within the right axis, mostly on the picture-plane questions.
+
 ## Files
 
 | file | what |

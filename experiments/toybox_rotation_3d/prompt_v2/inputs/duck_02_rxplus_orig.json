@@ -1,0 +1,24 @@
+{
+ "content": [
+  {
+   "type": "text",
+   "text": "Image 1 and Image 2 show the same toy. The camera does not move; the toy is rotated between the two images.\nThe rotation is one of these six. Each is a 90° turn about one of three axes:\nthe vertical axis (the up-down line of the picture), the horizontal axis (the left-right line of the picture),\nor the axis pointing at the camera.\nA. 90° about the vertical axis, like a turntable: the side that faced the camera turns to face the left of the picture.\nB. 90° about the vertical axis, like a turntable: the side that faced the camera turns to face the right of the picture.\nC. 90° about the horizontal axis, tipping the toy: the side that faced up turns to face the camera.\nD. 90° about the horizontal axis, tipping the toy: the side that faced the camera turns to face up.\nE. 90° clockwise about the axis pointing at the camera, like turning a photo: the top of the toy turns to point to the right of the picture.\nF. 90° counter-clockwise about the axis pointing at the camera, like turning a photo: the top of the toy turns to point to the left of the picture.\nLook at the two images below and choose the rotation that turns Image 1 into Image 2.\nImage 1:"
+  },
+  {
+   "type": "image",
+   "file": "../images/duck_02_pivothead_rxplus_f0037.jpg"
+  },
+  {
+   "type": "text",
+   "text": "Image 2:"
+  },
+  {
+   "type": "image",
+   "file": "../images/duck_02_pivothead_rxplus_f0090.jpg"
+  },
+  {
+   "type": "text",
+   "text": "Answer with exactly one letter (A, B, C, D, E or F) and nothing else."
+  }
+ ]
+}

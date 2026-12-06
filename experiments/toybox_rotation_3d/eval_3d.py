@@ -4,6 +4,7 @@ single letter is logged and scored wrong.
 Usage:  OPENROUTER_API_KEY=... python eval_3d.py --model qwen/qwen3.8-27b [--reasoning off|on|default] [--limit N]
                                                     [--subset subset40.json]   (only the qids listed there)
         python eval_3d.py --report            (scores every responses_*.jsonl into results/ and writes report.md)
+        --batch prompt_v2                     (the same questions with prompt v2; results go to prompt_v2/results)
 
 * reasoning off (default): reasoning disabled, temperature 0, 64-token cap. on: reasoning enabled, 48,000 cap.
   default: provider settings, 48,000 cap.
@@ -26,31 +27,32 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+BATCH = HERE          # question folder: HERE (prompt v1) or HERE / "prompt_v2"; set by --batch
 URL = "https://openrouter.ai/api/v1/chat/completions"
 LETTERS = "ABCDEF"
 
 
 def load():
-    return {q["qid"]: q for q in json.loads((HERE / "questions.json").read_text())["questions"]}
+    return {q["qid"]: q for q in json.loads((BATCH / "questions.json").read_text())["questions"]}
 
 
 def build_request(qid):
     content = []
-    for item in json.loads((HERE / "inputs" / f"{qid}.json").read_text())["content"]:
+    for item in json.loads((BATCH / "inputs" / f"{qid}.json").read_text())["content"]:
         if item["type"] == "text":
             content.append({"type": "text", "text": item["text"]})
         else:
-            b64 = base64.b64encode((HERE / item["file"]).read_bytes()).decode()
+            b64 = base64.b64encode((BATCH / item["file"]).read_bytes()).decode()
             content.append({"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}})
     return {"messages": [{"role": "user", "content": content}], "usage": {"include": True}}
 
 
 def fingerprint(qid):
-    p = HERE / "inputs" / f"{qid}.json"
+    p = BATCH / "inputs" / f"{qid}.json"
     h = hashlib.sha256(p.read_bytes())
     for item in json.loads(p.read_text())["content"]:
         if item["type"] == "image":
-            h.update((HERE / item["file"]).read_bytes())
+            h.update((BATCH / item["file"]).read_bytes())
     return h.hexdigest()[:16]
 
 
@@ -123,8 +125,8 @@ def score(out_jsonl):
 
 def report():
     import pandas as pd
-    res = HERE / "results"
-    lines = ["# Toybox 3D rotations: results", ""]
+    res = BATCH / "results"
+    lines = [f"# Toybox 3D rotations: results (prompt {json.loads((BATCH / 'questions.json').read_text()).get('prompt_version', 'v1')})", ""]
     for f in sorted(res.glob("responses_*.jsonl")):
         tag = f.stem[len("responses_"):]
         d = score(f)
@@ -148,7 +150,7 @@ def report():
         wrong = d[~d.correct_bool & d.valid]
         top = Counter(zip(wrong.correct, wrong.answer)).most_common(3)
         lines += ["Most common errors (true -> chosen): " + "; ".join(f"{a}->{b} ({n})" for (a, b), n in top), ""]
-    (HERE / "report.md").write_text("\n".join(lines))
+    (BATCH / "report.md").write_text("\n".join(lines))
     print("\n".join(lines))
 
 
@@ -160,7 +162,10 @@ def main():
     ap.add_argument("--limit", default=None, type=int)
     ap.add_argument("--subset", default=None, type=Path, help="JSON file with a list 'qids': call only these")
     ap.add_argument("--report", action="store_true")
+    ap.add_argument("--batch", default=".", help="question folder relative to this script: . (v1) or prompt_v2")
     a = ap.parse_args()
+    global BATCH
+    BATCH = (HERE / a.batch).resolve()
     if a.report:
         return report()
     key = os.environ.get("OPENROUTER_API_KEY")
@@ -170,7 +175,7 @@ def main():
     if a.subset:
         keep = set(json.loads((a.subset if a.subset.is_absolute() else HERE / a.subset).read_text())["qids"])
         qs = {k: v for k, v in qs.items() if k in keep}
-    res = HERE / "results"
+    res = BATCH / "results"
     res.mkdir(exist_ok=True)
     out = res / f"responses_{a.model.replace('/', '_')}{ {'default': '', 'on': '_on', 'off': '_off'}[a.reasoning] }.jsonl"
     done = set()

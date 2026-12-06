@@ -1,4 +1,5 @@
 {
+ "prompt_version": "v1",
  "prompt_head": "Image 1 and Image 2 show the same toy. The camera does not move; the toy is rotated between the two images.",
  "prompt_tail": "How was the toy rotated?\nA. Turned 90° about the vertical axis, like a turntable: the side that faced the camera now faces the left of the picture.\nB. Turned 90° about the vertical axis, like a turntable: the side that faced the camera now faces the right of the picture.\nC. Tipped 90° about the horizontal axis: the side that faced up now faces the camera.\nD. Tipped 90° about the horizontal axis: the side that faced the camera now faces up.\nE. Rotated 90° clockwise in the picture plane, like turning a photo: the side that faced up now faces the right of the picture.\nF. Rotated 90° counter-clockwise in the picture plane, like turning a photo: the side that faced up now faces the left of the picture.\nAnswer with exactly one letter.",
  "toys": [
