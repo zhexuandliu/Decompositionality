@@ -1,0 +1,25 @@
+{
+ "system": "You are an expert in 3D spatial reasoning. You will see two photos of the same toy taken by a fixed camera. Between the photos the toy was turned by 90 degrees in one of six ways. Identify which one. Reply with a single letter only, with no explanation.",
+ "content": [
+  {
+   "type": "text",
+   "text": "Image 1 and Image 2 show the same toy, photographed by a fixed camera. Between them the toy was turned 90° in one of six ways:\nA. Turntable turn (about the vertical axis): the side facing the camera moves to the left.\nB. Turntable turn (about the vertical axis): the side facing the camera moves to the right.\nC. Tip (about the horizontal axis): the top of the toy comes to face the camera.\nD. Tip (about the horizontal axis): the side facing the camera moves to the top.\nE. Picture-plane turn, clockwise: the top of the toy moves to the right.\nF. Picture-plane turn, counter-clockwise: the top of the toy moves to the left.\nWhich rotation turns Image 1 into Image 2?\nImage 1:"
+  },
+  {
+   "type": "image",
+   "file": "../images/duck_24_pivothead_ryplus_f0112.jpg"
+  },
+  {
+   "type": "text",
+   "text": "Image 2:"
+  },
+  {
+   "type": "image",
+   "file": "../images/duck_24_pivothead_ryplus_f0037.jpg"
+  },
+  {
+   "type": "text",
+   "text": "Answer with one letter (A-F) only."
+  }
+ ]
+}

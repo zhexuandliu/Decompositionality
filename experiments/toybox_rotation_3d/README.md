@@ -81,6 +81,27 @@ The prompt was changed because of the results with v1 on the 40-question subset 
 
 With reasoning on, the errors were all direction errors within the right axis, mostly on the picture-plane questions.
 
+## Prompts v3 and v4 (`prompt_v3/`, `prompt_v4/`)
+
+The goal is better answers with reasoning off.
+* **v3:** a system prompt (expert in 3D spatial reasoning; reply with a single letter) and shorter options.
+* **v4:** v3 plus hints on how to tell the six apart:
+  * picture plane: the same side still faces the camera;
+  * turntable: the toy stays upright and a different side faces the camera;
+  * tip: you now see the top or the underside.
+
+The texts are in `make_questions.py`. Both are run in notebook 66.
+
+The prompt v2 results of notebook 65 are in `prompt_v2/results/`, for Qwen 3.8 27B on the 40-question subset:
+
+| setting | accuracy | invalid replies | notes |
+|---|---|---|---|
+| reasoning on | 0.925 | 0 | |
+| reasoning off | 0.300 | 0 | mostly "A" |
+
+With reasoning off, the letter scores were returned for 27 of the 40 questions. After removing each letter's mean
+score, accuracy is 0.556, the axis is right 0.889 of the time, and the direction 0.593.
+
 ## Files
 
 | file | what |

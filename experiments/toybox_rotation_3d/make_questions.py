@@ -2,7 +2,7 @@
 
 Usage:  python make_questions.py --videos <dir with the .mp4 files> [--prompt v1|v2] [--out <batch dir>]
         v1 (default, out = this folder): the prompt from the spec. v2 (out = prompt_v2/): the six rotations are
-        listed before the images. Same image pairs, same answers; the images are shared (always in ./images).
+        listed before the images. v3: system prompt + concise options. v4: v3 + hints on telling the six apart. Same image pairs, same answers; the images are shared (always in ./images).
 
 * Toys: every toy in check/pairs.json except horse_23 (its two ry videos are turntable turns) and any toy with a
   low-confidence pair. One pair per (toy, rotation video): 6 per toy.
@@ -55,8 +55,28 @@ E. 90° clockwise about the axis pointing at the camera, like turning a photo: t
 F. 90° counter-clockwise about the axis pointing at the camera, like turning a photo: the top of the toy turns to point to the left of the picture.
 Look at the two images below and choose the rotation that turns Image 1 into Image 2."""
 PROMPT_V2_TAIL = "Answer with exactly one letter (A, B, C, D, E or F) and nothing else."
-# text before Image 1, text after Image 2
-PROMPTS = {"v1": (PROMPT_HEAD, PROMPT_TAIL), "v2": (PROMPT_V2_HEAD, PROMPT_V2_TAIL)}
+SYSTEM_V3 = ("You are an expert in 3D spatial reasoning. You will see two photos of the same toy taken by a fixed camera. "
+             "Between the photos the toy was turned by 90 degrees in one of six ways. Identify which one. "
+             "Reply with a single letter only, with no explanation.")
+OPTIONS_V3 = """A. Turntable turn (about the vertical axis): the side facing the camera moves to the left.
+B. Turntable turn (about the vertical axis): the side facing the camera moves to the right.
+C. Tip (about the horizontal axis): the top of the toy comes to face the camera.
+D. Tip (about the horizontal axis): the side facing the camera moves to the top.
+E. Picture-plane turn, clockwise: the top of the toy moves to the right.
+F. Picture-plane turn, counter-clockwise: the top of the toy moves to the left."""
+PROMPT_V3_HEAD = ("Image 1 and Image 2 show the same toy, photographed by a fixed camera. Between them the toy was "
+                  "turned 90° in one of six ways:\n" + OPTIONS_V3 + "\nWhich rotation turns Image 1 into Image 2?")
+HINTS_V4 = """How to tell them apart:
+- Picture-plane turn (E/F): the same side of the toy still faces the camera; the whole outline is turned like a rotated photo. If the toy's top now points right, it is E; if it points left, it is F.
+- Turntable turn (A/B): the toy stays upright, but you now see a different side of it (for example its front or back instead of its side). If the end of the toy that was on the right of the picture now faces the camera, it is A; if the end that was on the left of the picture now faces the camera, it is B.
+- Tip (C/D): the toy no longer stands upright; you now see its top or its underside. If you now look down on its top, it is C; if you now see its underside, it is D.
+- Ignore the hands and where the toy is in the picture."""
+PROMPT_V4_HEAD = ("Image 1 and Image 2 show the same toy, photographed by a fixed camera. Between them the toy was "
+                  "turned 90° in one of six ways:\n" + OPTIONS_V3 + "\n" + HINTS_V4 + "\nWhich rotation turns Image 1 into Image 2?")
+PROMPT_V3_TAIL = "Answer with one letter (A-F) only."
+# text before Image 1, text after Image 2, system prompt
+PROMPTS = {"v1": (PROMPT_HEAD, PROMPT_TAIL, None), "v2": (PROMPT_V2_HEAD, PROMPT_V2_TAIL, None),
+           "v3": (PROMPT_V3_HEAD, PROMPT_V3_TAIL, SYSTEM_V3), "v4": (PROMPT_V4_HEAD, PROMPT_V3_TAIL, SYSTEM_V3)}
 INVERSE = {"A": "B", "B": "A", "C": "D", "D": "C", "E": "F", "F": "E"}
 AXIS = {"rz": "vertical (turntable)", "rx": "horizontal (tip)", "ry": "picture plane"}
 OUT_SIZE = (1024, 576)
@@ -71,7 +91,7 @@ def main():
     ap.add_argument("--out", default=None, type=Path, help="default: this folder (v1), prompt_v2/ (v2)")
     a = ap.parse_args()
     a.out = a.out or (HERE if a.prompt == "v1" else HERE / f"prompt_{a.prompt}")
-    head, tail = PROMPTS[a.prompt]
+    head, tail, system = PROMPTS[a.prompt]
     img_dir = HERE / "images"
     rel = os.path.relpath(img_dir, a.out)
     pairs = json.loads(a.pairs.read_text())["pairs"]
@@ -103,9 +123,10 @@ def main():
             content = [{"type": "text", "text": head + "\nImage 1:"}, {"type": "image", "file": f"{rel}/{q['image1']}"},
                        {"type": "text", "text": "Image 2:"}, {"type": "image", "file": f"{rel}/{q['image2']}"},
                        {"type": "text", "text": tail}]
-            (a.out / "inputs" / f"{qid}.json").write_text(json.dumps({"content": content}, indent=1, ensure_ascii=False))
+            msg = {"content": content} if system is None else {"system": system, "content": content}
+            (a.out / "inputs" / f"{qid}.json").write_text(json.dumps(msg, indent=1, ensure_ascii=False))
     (a.out / "questions.json").write_text(json.dumps({
-        "prompt_version": a.prompt, "prompt_head": head, "prompt_tail": tail, "toys": toys,
+        "prompt_version": a.prompt, "system_prompt": system, "prompt_head": head, "prompt_tail": tail, "toys": toys,
         "excluded_toys": {"low-confidence pair": sorted(low), "ry videos are turntable turns": sorted(EXCLUDE_TOYS)},
         "questions": qs}, indent=1, ensure_ascii=False))
 
@@ -118,7 +139,7 @@ def main():
             "padding:8px 0}pre{background:#f4f4f4;padding:8px;white-space:pre-wrap}</style>"
             f"<h1>Toybox 3D rotations: {len(qs)} questions ({len(toys)} toys)</h1><p>Answers are not shown "
             "(they are in questions.json). Every question uses this prompt, with Image 1 (left) and Image 2 (right):</p>"
-            f"<pre>{html.escape(head)}\nImage 1: [image]\nImage 2: [image]\n{html.escape(tail)}</pre>"
+            + (f"<p>System prompt:</p><pre>{html.escape(system)}</pre><p>User message:</p>" if system else "") + f"<pre>{html.escape(head)}\nImage 1: [image]\nImage 2: [image]\n{html.escape(tail)}</pre>"
             + "".join(cards))
     (a.out / "viewer.html").write_text(page)
     print(len(qs), "questions,", len(toys), "toys ->", a.out)

@@ -22,6 +22,8 @@ import math
 import os
 import re
 import threading
+
+import numpy as np
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -38,13 +40,15 @@ def load():
 
 def build_request(qid):
     content = []
-    for item in json.loads((BATCH / "inputs" / f"{qid}.json").read_text())["content"]:
+    msg = json.loads((BATCH / "inputs" / f"{qid}.json").read_text())
+    for item in msg["content"]:
         if item["type"] == "text":
             content.append({"type": "text", "text": item["text"]})
         else:
             b64 = base64.b64encode((BATCH / item["file"]).read_bytes()).decode()
             content.append({"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}})
-    return {"messages": [{"role": "user", "content": content}], "usage": {"include": True}}
+    system = [{"role": "system", "content": msg["system"]}] if msg.get("system") else []
+    return {"messages": system + [{"role": "user", "content": content}], "usage": {"include": True}}
 
 
 def fingerprint(qid):
@@ -147,6 +151,18 @@ def report():
         cons = (both.answer_o.map(inv) == both.answer_s).mean() if len(both) else float("nan")
         lines += [f"Swap consistency (answer to the swapped pair is the inverse of the answer to the original): "
                   f"{cons:.3f} over {len(both)} pairs.", ""]
+        lg = d[[f"logit_{k}" for k in LETTERS]].to_numpy(float)
+        full = np.isfinite(lg).all(1)
+        if full.sum() >= 10:
+            g, y = lg[full], d.correct[full].map(LETTERS.index).to_numpy()
+            loo = np.array([g[i] - np.delete(g, i, 0).mean(0) for i in range(len(g))])
+            acc = lambda s: (s.argmax(1) == y).mean()
+            axa = lambda s: (s.argmax(1) // 2 == y // 2).mean()
+            dr = lambda s: np.mean([s[i, y[i]] > s[i, y[i] ^ 1] for i in range(len(y))])
+            lines += [f"Letter scores (top-10 logprobs returned with all six letters for {full.sum()} of {len(d)} questions): "
+                      f"argmax accuracy {acc(g):.3f}, axis {axa(g):.3f}, direction given the true axis {dr(g):.3f}; "
+                      f"after removing each letter's mean score (leave-one-out): accuracy {acc(loo):.3f}, axis {axa(loo):.3f}, "
+                      f"direction {dr(loo):.3f}. Chance: 0.167 / 0.333 / 0.5.", ""]
         wrong = d[~d.correct_bool & d.valid]
         top = Counter(zip(wrong.correct, wrong.answer)).most_common(3)
         lines += ["Most common errors (true -> chosen): " + "; ".join(f"{a}->{b} ({n})" for (a, b), n in top), ""]
